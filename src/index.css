@@ -247,3 +247,58 @@ body {
     display: none;
   }
 }
+
+/* ── Carousel (Carousel.tsx) ── */
+.carousel-stage {
+  --peek: 0.95;
+}
+@media (min-width: 640px) {
+  .carousel-stage {
+    --peek: 0.98;
+  }
+}
+.carousel-slide {
+  transform: translateX(calc(var(--rel) * var(--peek) * 100% + var(--drag, 0px))) scale(var(--scale));
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.carousel-stage.is-dragging .carousel-slide {
+  transition: none;
+}
+.carousel-progress {
+  animation-name: carousel-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.carousel-fade {
+  animation: carousel-fade 400ms ease both;
+}
+@keyframes carousel-fade {
+  from {
+    opacity: 0;
+  }
+}
+.moments-dialog::backdrop {
+  background: rgb(10 15 42 / 0.85);
+  backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Instant moves, gentle fades */
+  .carousel-slide {
+    transition: opacity 250ms ease;
+  }
+  .carousel-fade {
+    animation-duration: 250ms;
+  }
+}

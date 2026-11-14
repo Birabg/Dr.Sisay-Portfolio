@@ -35,6 +35,7 @@ export const ui = {
     { href: '#about', label: 'About' },
     { href: '#journey', label: 'Journey' },
     { href: '#experience', label: 'Experience' },
+    { href: '#moments', label: 'Moments' },
     { href: '#now', label: 'Now' },
     { href: '#contact', label: 'Contact' },
   ],
@@ -63,8 +64,9 @@ export const sections = {
   about: { number: '01', label: 'About' },
   journey: { number: '02', label: 'Journey' },
   experience: { number: '03', label: 'Experience' },
-  now: { number: '04', label: 'Now' },
-  contact: { number: '05', label: 'Contact' },
+  moments: { number: '04', label: 'Proud moments' },
+  now: { number: '05', label: 'Now' },
+  contact: { number: '06', label: 'Contact' },
 }
 
 // Statement styles: 'normal' | 'bold' (semibold navy) |
@@ -181,6 +183,73 @@ export const experience: ExperienceItem[] = [
     org: 'Arsi University, Asella Teaching and Referral Hospital', short: 'AU',
     roles: [{ title: 'General Surgery Resident', start: '2019-10', end: '2023-12' }],
     location: 'Asella, Oromia Region, Ethiopia', type: 'Full-time', skills: [],
+  },
+]
+
+// ── Proud moments (image carousel) ───────────────────────────────────
+// Photos live in /public. srcSmall is used for small screens; both point to the
+// original for now (no image optimiser installed). `focus` is the CSS
+// object-position used when the photo is cropped to the 16:10 slide.
+export type Moment = {
+  src: string
+  srcSmall: string
+  width: number
+  height: number
+  alt: string // describes only what is visible
+  title: string
+  caption: string
+  date: string
+  focus?: string
+}
+
+export const momentsIntro = {
+  heading: "Moments I'm",
+  headingAccent: 'proud of', // semibold navy
+  subtitle: 'Milestones, people and days that stayed with me.',
+  label: 'Proud moments', // carousel aria-label
+  prev: 'Previous moment',
+  next: 'Next moment',
+  pause: 'Pause autoplay',
+  play: 'Play autoplay',
+  open: 'Open photo in full screen',
+  close: 'Close',
+  slide: 'Slide', // "Slide 2 of 3"
+  of: 'of',
+}
+
+export const moments: Moment[] = [
+  {
+    src: '/5971783740688547788.jpg',
+    srcSmall: '/5971783740688547788.jpg',
+    width: 853,
+    height: 1280,
+    alt: 'Dr. Sisay Girma smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
+    title: '[What happened]',
+    caption: '[One line about why it mattered]',
+    date: '[Month Year]',
+    focus: '50% 18%',
+  },
+  {
+    src: '/5971783740688547790.jpg',
+    srcSmall: '/5971783740688547790.jpg',
+    width: 853,
+    height: 1280,
+    alt: 'Dr. Sisay Girma seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
+    title: '[What happened]',
+    caption: '[One line about why it mattered]',
+    date: '[Month Year]',
+    focus: '50% 28%',
+  },
+  {
+    src: '/5971783740688547795.jpg',
+    srcSmall: '/5971783740688547795.jpg',
+    width: 853,
+    height: 1280,
+    alt: 'Dr. Sisay Girma in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
+    title: '[What happened]',
+    caption: '[One line about why it mattered]',
+    date: '[Month Year]',
+    focus: '50% 34%',
   },
 ]
 

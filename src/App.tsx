@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Journey from './components/Journey'
 import Experience from './components/Experience'
+import Moments from './components/Moments'
 import Now from './components/Now'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -25,6 +26,7 @@ export default function App() {
         <About />
         <Journey />
         <Experience />
+        <Moments />
         <Now />
         <Contact />
       </main>
