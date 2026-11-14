@@ -36,7 +36,7 @@ Anything below is **hidden on the live site** (it only shows in `npm run dev`, w
 
 | File | Setting | Current value | What it does |
 | --- | --- | --- | --- |
-| src/site.ts | `SITE_URL` | https://dr-sisay-portfolio.vercel.app | Canonical URL, Open Graph/Twitter image URLs, JSON-LD, robots.txt and sitemap.xml. **Set it to the real domain before launch.** |
+| src/site.ts | `SITE_URL` | https://dr-sisay-portfolio-qm5e.vercel.app | Canonical URL, Open Graph/Twitter image URLs, JSON-LD, robots.txt and sitemap.xml. **Set it to the real domain before launch.** |
 
 ## Notes
 
