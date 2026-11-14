@@ -193,3 +193,57 @@ body {
     animation: none;
   }
 }
+
+/* ── Stethoscope cursor (public/cursors). Hotspot = chest-piece centre. ── */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url('/cursors/stethoscope.svg') 9 9, auto;
+  }
+  :is(a, button, summary, label, [role='button']):not(:disabled) {
+    cursor: url('/cursors/stethoscope-hover.svg') 9 9, pointer;
+  }
+  :is(input, textarea, [contenteditable='true']) {
+    cursor: text;
+  }
+}
+
+/* Click ripple (ClickRipple.tsx): two quick rings, like a heartbeat */
+.click-ripple {
+  position: fixed;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.click-ripple::before,
+.click-ripple::after {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid rgb(142 162 245 / 0.9);
+  box-shadow: 0 0 12px rgb(142 162 245 / 0.5);
+  opacity: 0;
+  animation: click-ripple 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.click-ripple::after {
+  animation-delay: 0.16s;
+}
+@keyframes click-ripple {
+  0% {
+    opacity: 1;
+    scale: 0.2;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .click-ripple {
+    display: none;
+  }
+}

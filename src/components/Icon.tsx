@@ -30,6 +30,7 @@ const paths = {
   arrowUpRight: ['M7 17 17 7', 'M7 7h10v10'],
   arrowUp: ['M12 19V5', 'm5 12 7-7 7 7'],
   download: ['M12 4v11', 'm7 10 5 5 5-5', 'M5 20h14'],
+  award: ['M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm15.48 12.89 1.52 8.56-4.7-2.82a.6.6 0 0 0-.6 0L7 21.45l1.51-8.56'],
 } as const
 
 export type IconName = keyof typeof paths

@@ -70,9 +70,11 @@ export default function Now() {
                   </span>
                 </div>
 
-                <h3 className="mt-10 font-display text-[clamp(32px,3.2vw,44px)] leading-[1.1] tracking-[-0.01em] lg:mt-14">
+                <h3 className="mt-10 font-display text-[clamp(28px,2.6vw,40px)] leading-[1.12] tracking-[-0.01em] lg:mt-14">
                   <span className="block font-semibold text-ink">{current.position}</span>
-                  <span className="block font-light text-brand-600">{current.place}</span>
+                  <span className="block font-light text-brand-600">
+                    {now.atLabel} {current.place}
+                  </span>
                 </h3>
                 {current.text && <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-body">{current.text}</p>}
 

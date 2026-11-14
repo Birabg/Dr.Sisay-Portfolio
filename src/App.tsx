@@ -2,10 +2,12 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
 import Journey from './components/Journey'
+import Experience from './components/Experience'
 import Now from './components/Now'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { PageSwooshes } from './components/Swooshes'
+import ClickRipple from './components/ClickRipple'
 
 export default function App() {
   return (
@@ -22,10 +24,12 @@ export default function App() {
         <Hero />
         <About />
         <Journey />
+        <Experience />
         <Now />
         <Contact />
       </main>
       <Footer />
+      <ClickRipple />
     </div>
   )
 }

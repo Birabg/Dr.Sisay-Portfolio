@@ -1,4 +1,4 @@
-import { about, sections, type StatementSegment } from '../content'
+import { about, contact, sections, type StatementSegment } from '../content'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -98,7 +98,24 @@ export default function About() {
                 </span>
                 <h3 className={`mt-8 ${tileLabel} text-muted`}>{about.credentialsLabel}</h3>
                 <p className="mt-2 font-display text-[34px] leading-tight font-semibold text-ink">{about.credentials.title}</p>
-                {about.credentials.org && <p className="mt-1 text-base text-body">{about.credentials.org}</p>}
+                {about.credentials.org && (
+                  <p className="mt-1 text-base text-body">
+                    {about.credentials.orgUrl ? (
+                      <a
+                        href={about.credentials.orgUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-600 hover:decoration-brand-600"
+                      >
+                        {about.credentials.org}
+                        <Icon name="arrowUpRight" size={15} />
+                        <span className="sr-only"> {contact.labels.newTab}</span>
+                      </a>
+                    ) : (
+                      about.credentials.org
+                    )}
+                  </p>
+                )}
                 {about.credentials.items.length > 0 && (
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {about.credentials.items.map((c) => (

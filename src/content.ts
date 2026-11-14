@@ -8,17 +8,17 @@ export const profile = {
   name: 'Dr. Sisay Girma',
   shortName: 'Dr. Sisay',
   // Small italic line above the headline, e.g. 'General Practitioner'.
-  role: 'M.D. · Assistant Professor of Surgery',
-  location: '[City], Ethiopia',
+  role: 'General Surgeon',
+  location: 'Arsi Negelle, Ethiopia',
   // Big hero headline. The accent part is shown in navy.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
   // Short subtitle under the headline. Keep it to ~90 characters (2 lines).
-  intro: 'Surgeon and educator at [Hospital name], [City]. Focused on safe, patient-centred surgical care.',
+  intro: 'General surgeon at NAGHMC, Arsi Negelle, with a strong interest in HPB and minimal access surgery.',
   // Quote shown on the right of the hero (below the text on tablet/mobile).
   // Leave quote as '' to hide it.
   quote:
-    '[A short line in his own words: why he practises medicine, or what he hopes every patient feels when they leave his clinic.]',
+    'With a dedication to surgical excellence and continuous professional development, I aim to contribute meaningfully to patient care and surgical innovation.',
   quoteAuthor: 'Dr. Sisay Girma',
   // Transparent-background PNG in /public, cropped so the coat touches the
   // bottom edge. Leave '' to show a placeholder.
@@ -34,6 +34,7 @@ export const ui = {
   nav: [
     { href: '#about', label: 'About' },
     { href: '#journey', label: 'Journey' },
+    { href: '#experience', label: 'Experience' },
     { href: '#now', label: 'Now' },
     { href: '#contact', label: 'Contact' },
   ],
@@ -52,17 +53,18 @@ export type HeroBadge = { icon: HeroBadgeIcon; title: string; text: string }
 // Small floating cards around the hero photo (shown on screens 1280px+). Up to 3.
 // Order sets position: 1 = upper left, 2 = lower right, 3 = lower left.
 export const heroBadges: HeroBadge[] = [
-  { icon: 'graduation', title: 'M.D.', text: 'Assistant Professor of Surgery' },
+  { icon: 'hospital', title: 'Currently at', text: 'NAGHMC, Arsi Negelle' },
   { icon: 'shieldCheck', title: 'Associate Fellow', text: 'American College of Surgeons' },
-  { icon: 'stethoscope', title: 'ATLS Instructor', text: 'FLS certified' },
+  { icon: 'stethoscope', title: 'ATLS Instructor', text: 'ACLS · FLS certified' },
 ]
 
 // Numbered section eyebrows: "01 ── ABOUT · Why I became a doctor".
 export const sections = {
   about: { number: '01', label: 'About' },
   journey: { number: '02', label: 'Journey' },
-  now: { number: '03', label: 'Now' },
-  contact: { number: '04', label: 'Contact' },
+  experience: { number: '03', label: 'Experience' },
+  now: { number: '04', label: 'Now' },
+  contact: { number: '05', label: 'Contact' },
 }
 
 // Statement styles: 'normal' | 'bold' (semibold navy) |
@@ -70,20 +72,20 @@ export const sections = {
 export type StatementSegment = { text: string; style: 'normal' | 'bold' | 'highlight' | 'muted' }
 
 export const about = {
-  heading: 'Why I became a doctor', // shown after the eyebrow label
+  heading: 'Who I am', // shown after the eyebrow label
   statement: [
     { text: "I'm ", style: 'normal' },
     { text: 'Dr. Sisay Girma', style: 'bold' },
-    { text: ', a surgeon and Assistant Professor of Surgery in [City]. I chose medicine because ', style: 'normal' },
-    { text: '[the moment he decided]', style: 'highlight' },
-    { text: ' — and I still believe every patient deserves ', style: 'muted' },
-    { text: '[what he believes]', style: 'bold' },
+    { text: ', a general surgeon trained at the University of Gondar and Arsi University, now preparing for ', style: 'normal' },
+    { text: 'subspecialty training in HPB or Minimal Access Surgery', style: 'highlight' },
+    { text: ' — because every patient deserves ', style: 'muted' },
+    { text: 'surgical excellence', style: 'bold' },
     { text: '.', style: 'normal' },
   ] as StatementSegment[],
   storyLabel: 'My story',
   paragraphs: [
-    '[Two or three warm sentences in his own voice: where he grew up, the moment he decided on medicine, and what keeps him going.]',
-    '[One sentence about how he works with patients and colleagues.]',
+    'I am a medical doctor and General Surgeon with a solid academic and clinical background. I earned my Doctor of Medicine (MD) degree from the University of Gondar and served as a lecturer at Madda Walabu University. I then pursued and successfully completed a residency in General Surgery at Arsi University.',
+    'I am now seeking to advance my career through subspecialty training in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS), areas in which I have a strong clinical interest and long-term commitment.',
   ],
   languagesLabel: 'Languages',
   languagesValue: 'Speaks', // shown as "Speaks 3" (the number is counted from the list)
@@ -92,7 +94,8 @@ export const about = {
   credentials: {
     title: 'Associate Fellow',
     org: 'American College of Surgeons',
-    items: ['ATLS Instructor', 'FLS certified'], // shown as chips with a check mark
+    orgUrl: 'https://www.facs.org/', // optional link on the organisation name
+    items: ['ATLS Instructor', 'ACLS certified', 'FLS certified'], // shown as chips with a check mark
   },
 }
 
@@ -114,19 +117,70 @@ export type JourneyItem = {
   current?: boolean // highlights the item as where he is now (use on the last item)
 }
 
-// Oldest first, ending with the current role.
+// Education and training, oldest first. (Work history lives in `experience` below.)
+// Mark an item `current: true` to highlight it as ongoing.
 export const journey: JourneyItem[] = [
   { period: '[Year]', title: 'Secondary school', place: '[School name, City]', icon: 'school' },
-  { period: '[Year] — [Year]', title: 'Doctor of Medicine (MD)', place: '[Medical school, University]', icon: 'graduation' },
+  { period: '[Year] — [Year]', title: 'Doctor of Medicine (MD)', place: 'University of Gondar', icon: 'graduation' },
   { period: '[Year] — [Year]', title: 'Internship', place: '[Hospital]', icon: 'stethoscope' },
-  { period: '[Year] — [Year]', title: 'Residency in Surgery', place: '[Hospital / University]', icon: 'stethoscope' },
   {
-    period: '[Year] — Present',
-    title: 'Assistant Professor of Surgery',
-    place: '[University / Hospital]',
-    note: 'Associate Fellow of the American College of Surgeons, ATLS instructor and FLS certified.',
+    period: 'Oct 2019 — Dec 2023',
+    title: 'General Surgery Residency',
+    place: 'Arsi University, Asella Teaching and Referral Hospital',
     icon: 'hospital',
-    current: true,
+  },
+]
+
+// ── Experience (work history), newest first ─────────────────────────
+// Dates are 'YYYY-MM'; end: null means the role is ongoing. Durations are
+// computed at runtime. 'short' is used for the monogram tile.
+export type ExperienceRole = { title: string; start: string; end: string | null; mode?: string }
+export type ExperienceItem = {
+  org: string
+  short: string
+  roles: ExperienceRole[] // newest first
+  location: string
+  type: string
+  skills: string[]
+  highlight?: boolean // professional honour, shown as the featured credential card
+  url?: string // optional website, linked from the organisation name
+}
+
+export const experienceIntro = {
+  heading: 'Where I',
+  headingAccent: 'work', // shown in semibold navy
+  subtitle: 'Surgeon, educator and clinical leader across Oromia.',
+  stats: { years: 'years in practice', institutions: 'institutions', current: 'current roles' },
+  presentLabel: 'Present',
+  listLabel: 'Work history',
+}
+
+export const experience: ExperienceItem[] = [
+  {
+    org: 'American College of Surgeons', short: 'ACS', url: 'https://www.facs.org/',
+    roles: [{ title: 'Associate Fellow', start: '2025-12', end: null }],
+    location: '', type: 'Fellowship', skills: [],
+    highlight: true, // professional honour, shown as a featured credential
+  },
+  {
+    org: 'Negele Arsi General Hospital and Medical College (NAGHMC)', short: 'NAGHMC',
+    roles: [{ title: 'General Surgery Faculty and Chief Clinical Director', start: '2024-04', end: null }],
+    location: 'Arsi Negelle, Oromia Region, Ethiopia', type: 'Full-time · On-site',
+    skills: ['General Surgery', 'Laparoscopic Surgery'],
+  },
+  {
+    org: 'Madda Walabu University', short: 'MWU',
+    roles: [
+      { title: 'MD, Assistant Professor of Surgery', start: '2024-01', end: '2025-02', mode: 'Hybrid' },
+      { title: 'Lecturer', start: '2017-09', end: '2020-08' },
+    ],
+    location: 'Goba, Oromia Region, Ethiopia', type: 'Full-time',
+    skills: ['General Surgery', 'Higher Education Teaching'],
+  },
+  {
+    org: 'Arsi University, Asella Teaching and Referral Hospital', short: 'AU',
+    roles: [{ title: 'General Surgery Resident', start: '2019-10', end: '2023-12' }],
+    location: 'Asella, Oromia Region, Ethiopia', type: 'Full-time', skills: [],
   },
 ]
 
@@ -142,20 +196,21 @@ export const now = {
   currentBadge: 'Current',
   // Featured card. `since`: its first 4-digit year is also shown as a large outlined number.
   current: {
-    position: 'Assistant Professor of Surgery',
-    place: 'at [Hospital name]', // second line of the title
-    location: '[City], Ethiopia',
-    since: '[Year]',
+    position: 'General Surgery Faculty & Chief Clinical Director',
+    place: 'Negele Arsi General Hospital and Medical College', // second line, after now.atLabel
+    location: 'Arsi Negelle, Ethiopia',
+    since: '2024',
     text: '[One or two lines on what the role involves day to day.]',
   },
   sinceLabel: 'Since', // shown as "Since [Year]"
+  atLabel: 'at', // shown before current.place
   items: [
     {
       label: 'Working on',
       icon: 'flask',
-      title: '[Focus area]',
-      text: "[A research project, a specialty he's building, or exam prep]",
-      tags: ['[Topic]', '[Topic]'],
+      title: 'Subspecialty training',
+      text: 'Pursuing a fellowship in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS).',
+      tags: ['HPB Surgery', 'Minimal Access Surgery'],
     },
     {
       label: 'Currently learning',
@@ -177,7 +232,7 @@ export const contact = {
   telegram: '', // e.g. 'https://t.me/username'
   // Put the CV in /public as cv.pdf. Set to '' to hide the button.
   cv: '/cv.pdf',
-  status: 'Open to [opportunities]', // shown with a green dot on the profile card; '' hides it
+  status: 'Seeking HPB or MAS subspecialty training', // shown with a green dot on the profile card; '' hides it
   labels: {
     copy: 'Copy',
     copied: 'Copied',
