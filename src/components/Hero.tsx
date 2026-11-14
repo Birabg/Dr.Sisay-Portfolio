@@ -133,10 +133,10 @@ export default function Hero() {
               <Rise delay={330}>
                 <h1
                   id="hero-title"
-                  className="mt-4 font-display text-[clamp(2.25rem,9.5vw,3rem)] leading-[1.02] font-light tracking-[-0.02em] text-balance text-ink md:text-[clamp(2.5rem,5.4vw,3.5rem)] lg:text-[clamp(40px,min(5.6vw,10.9cqi),92px)] lg:whitespace-nowrap"
+                  className="mt-4 font-display text-[clamp(2.25rem,9.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-ink md:text-[clamp(2.5rem,5.4vw,3.5rem)] lg:text-[clamp(40px,min(5.6vw,10.9cqi),92px)] lg:whitespace-nowrap"
                 >
                   {profile.headline}{' '}
-                  <span className="font-normal text-brand-600 lg:block">{profile.headlineAccent}</span>
+                  <span className="text-brand-600 lg:block">{profile.headlineAccent}</span>
                 </h1>
               </Rise>
               {profile.intro && (
