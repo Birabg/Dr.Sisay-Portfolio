@@ -1,22 +1,25 @@
 // ─────────────────────────────────────────────────────────────
-//  ALL of the site's text lives here.
+//  ALL of the site's text lives here (source of truth: Dr. Sisay's CV).
 //  Anything still in [brackets] (or an example.com address) is a
 //  placeholder: it is hidden on the live site and shown with a dashed
 //  "placeholder" outline in dev (npm run dev). See PLACEHOLDERS.md.
 //  Leave a field as '' to hide it.
+//  Never add: phone numbers, date of birth, home address, references.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
   name: 'Dr. Sisay Girma',
+  fullName: 'Sisay Girma Feyisa',
+  postNominals: 'MD, A-FACS',
   shortName: 'Dr. Sisay',
-  // Small italic line above the headline, e.g. 'General Practitioner'.
+  // Small italic line above the headline.
   role: 'General Surgeon',
-  location: 'Arsi Negelle, Ethiopia',
+  // Line under the hero headline.
+  subtitle: 'Consultant General Surgeon · Assistant Professor of Surgery',
+  location: 'Negele Arsi, Oromia, Ethiopia',
   // Big hero headline. The accent part is shown in navy.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
-  // Short subtitle under the headline. Keep it to ~90 characters (2 lines).
-  intro: 'General surgeon at NAGHMC, Arsi Negelle, with a strong interest in HPB and minimal access surgery.',
   // Career goal: the ONE source for this message. Shown in full in Now
   // ("Working on") and as the short status on the Contact card.
   goal: {
@@ -42,19 +45,37 @@ export const profile = {
     'Dr. Sisay Girma smiling with arms crossed, wearing a white coat over navy scrubs with a stethoscope around his neck',
 }
 
+/** "Dr. Sisay Girma, MD, A-FACS" */
+export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
+
+// Search engines and link previews (title, description, JSON-LD).
+export const seo = {
+  title: `${nameWithPostNominals} — ${profile.role}`,
+  description:
+    'Dr. Sisay Girma, MD, A-FACS: Consultant General Surgeon at Negele Arsi General Hospital and Medical College (NAGHMC), Oromia, Ethiopia, and Associate Fellow of the American College of Surgeons.',
+  imageAlt: `${nameWithPostNominals}, ${profile.role}, Negele Arsi, Ethiopia`,
+  jobTitle: 'Consultant General Surgeon',
+  alumniOf: ['University of Gondar', 'Arsi University'],
+}
+
 // Labels for the header, buttons and other small interface text.
 export const ui = {
   nav: [
     { href: '#about', label: 'About' },
     { href: '#journey', label: 'Journey' },
     { href: '#experience', label: 'Experience' },
+    { href: '#certifications', label: 'Certifications' },
+    { href: '#impact', label: 'Impact' },
     { href: '#moments', label: 'Moments' },
     { href: '#now', label: 'Now' },
     { href: '#contact', label: 'Contact' },
   ],
+  // On mid-size screens (1024–1279px) only these show in the header; the rest go under "More".
+  navPrimary: ['#about', '#experience', '#certifications', '#moments', '#contact'],
+  navMore: 'More',
   headerCta: 'Get in touch',
   heroCta: 'View my journey',
-  heroCvCta: 'Download CV', // shown only when contact.cv is set
+  heroCvCta: 'Download CV', // shown only when public/cv.pdf exists
   heroBadgesLabel: 'Highlights',
   scrollLabel: 'Scroll down to the About section',
   menuOpen: 'Open menu',
@@ -70,9 +91,9 @@ export type HeroBadge = { icon: HeroBadgeIcon; title: string; text: string }
 // Small floating cards around the hero photo (shown on screens 1280px+). Up to 3.
 // Order sets position: 1 = upper left, 2 = lower right, 3 = lower left.
 export const heroBadges: HeroBadge[] = [
-  { icon: 'hospital', title: 'Currently at', text: 'NAGHMC, Arsi Negelle' },
-  { icon: 'shieldCheck', title: 'Associate Fellow', text: 'American College of Surgeons' },
-  { icon: 'stethoscope', title: 'ATLS Instructor', text: 'ACLS · FLS certified' },
+  { icon: 'graduation', title: 'MD', text: 'University of Gondar' },
+  { icon: 'hospital', title: 'Currently at', text: 'NAGHMC, Negele Arsi' },
+  { icon: 'shieldCheck', title: 'A-FACS', text: 'American College of Surgeons' },
 ]
 
 // Section eyebrows: "01 ── ABOUT · Who I am". Numbers are automatic (hidden sections leave no gap).
@@ -80,6 +101,8 @@ export const sections = {
   about: { label: 'About' },
   journey: { label: 'Journey' },
   experience: { label: 'Experience' },
+  certifications: { label: 'Certifications' },
+  impact: { label: 'Impact' },
   moments: { label: 'Proud moments' },
   now: { label: 'Now' },
   contact: { label: 'Contact' },
@@ -89,31 +112,38 @@ export const sections = {
 // 'highlight' (semibold navy with a marker underline) | 'muted' (soft grey).
 export type StatementSegment = { text: string; style: 'normal' | 'bold' | 'highlight' | 'muted' }
 
+export type Language = { name: string; level: string }
+
 export const about = {
   heading: 'Who I am', // shown after the eyebrow label
   statement: [
     { text: "I'm ", style: 'normal' },
     { text: 'Dr. Sisay Girma', style: 'bold' },
-    { text: ', a general surgeon trained at the University of Gondar and Arsi University, now ', style: 'normal' },
-    { text: 'leading clinical care at NAGHMC', style: 'highlight' },
-    { text: ', where every patient deserves ', style: 'muted' },
-    { text: 'surgical excellence', style: 'bold' },
+    { text: ', a ', style: 'normal' },
+    { text: 'general surgeon', style: 'highlight' },
+    { text: ' and assistant professor of surgery in Oromia, ', style: 'normal' },
+    { text: 'committed to ', style: 'muted' },
+    { text: 'safe surgery, strong teams and the next generation of surgeons', style: 'bold' },
     { text: '.', style: 'normal' },
   ] as StatementSegment[],
   storyLabel: 'My story',
   paragraphs: [
-    'I am a medical doctor and General Surgeon with a solid academic and clinical background. I earned my Doctor of Medicine (MD) degree from the University of Gondar and served as a lecturer at Madda Walabu University. I then pursued and successfully completed a residency in General Surgery at Arsi University.',
-    'Today I serve as General Surgery Faculty and Chief Clinical Director at Negele Arsi General Hospital and Medical College (NAGHMC) in Arsi Negelle, where I operate, teach and lead clinical services.',
+    "I'm a medical doctor and specialist in general surgery, trained at the University of Gondar and Arsi University. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, as well as laparoscopic surgery.",
+    "Alongside clinical practice, I'm deeply committed to surgical education, leadership and mentorship: teaching medical students and residents in the operating room and the classroom, and always working toward the highest standard of patient care.",
   ],
   languagesLabel: 'Languages',
-  languagesValue: 'Speaks', // shown as "Speaks 3" (the number is counted from the list)
-  languages: ['Afaan Oromo', 'Amharic', 'English'],
-  credentialsLabel: 'Credentials',
-  credentials: {
-    title: 'Associate Fellow',
-    org: 'American College of Surgeons',
-    orgUrl: 'https://www.facs.org/', // optional link on the organisation name
-    items: ['ATLS Instructor', 'ACLS certified', 'FLS certified'], // shown as chips with a check mark
+  languagesValue: 'Speaks', // shown as "Speaks 4" (the number is counted from the list)
+  languages: [
+    { name: 'Afaan Oromo', level: 'native' },
+    { name: 'Amharic', level: 'fluent' },
+    { name: 'English', level: 'fluent' },
+    { name: 'Kiswahili', level: 'basic' },
+  ] as Language[],
+  certifiedIn: {
+    label: 'Certified in',
+    items: ['ATLS', 'ACLS', 'BLS', 'PALS', 'FLS', 'TEAM'],
+    linkLabel: 'View all',
+    href: '#certifications',
   },
 }
 
@@ -124,7 +154,7 @@ export const journeyIntro = {
   nowLabel: 'Now', // badge on the current item
 }
 
-export type JourneyIcon = 'school' | 'graduation' | 'stethoscope' | 'hospital'
+export type JourneyIcon = 'school' | 'graduation' | 'stethoscope' | 'hospital' | 'award'
 
 export type JourneyItem = {
   period: string // the first 4-digit year is shown as a large outlined number on desktop
@@ -136,29 +166,27 @@ export type JourneyItem = {
 }
 
 // Education and training, oldest first. (Work history lives in `experience` below.)
-// Mark an item `current: true` to highlight it as ongoing.
 export const journey: JourneyItem[] = [
-  { period: '2004 — [Year]', title: 'Secondary school', place: 'Shashamane preparatory school, Oromia, Ethiopia', icon: 'school' },
-  { period: '2009 — 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar', icon: 'graduation' },
-  { period: '2015 — [Year]', title: 'Internship', place: '[Hospital]', icon: 'stethoscope' },
+  { period: 'Jul 2010 — Jul 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar, Gondar', icon: 'graduation' },
   {
-    period: 'Oct 2019 — Dec 2023',
-    title: 'General Surgery Residency',
+    period: 'Nov 2019 — Jan 2024',
+    title: 'MMed, Specialty Certificate in General Surgery',
     place: 'Arsi University, Asella Teaching and Referral Hospital',
-    icon: 'hospital',
+    icon: 'stethoscope',
   },
+  { period: 'Dec 2025 — Present', title: 'Associate Fellow (A-FACS)', place: 'American College of Surgeons', icon: 'award', current: true },
 ]
 
 // ── Experience (work history), newest first ─────────────────────────
 // Dates are 'YYYY-MM'; end: null means the role is ongoing. Durations are
 // computed at runtime. 'short' is used for the monogram tile.
-export type ExperienceRole = { title: string; start: string; end: string | null; mode?: string }
+export type ExperienceRole = { title: string; start: string; end: string | null; highlights?: string[] }
 export type ExperienceItem = {
   org: string
   short: string
   roles: ExperienceRole[] // newest first
   location: string
-  type: string
+  type?: string
   skills: string[]
   highlight?: boolean // professional honour, shown as the featured credential card
   url?: string // optional website, linked from the organisation name
@@ -169,8 +197,12 @@ export const experienceIntro = {
   headingAccent: 'work', // shown in semibold navy
   subtitle: 'Surgeon, educator and clinical leader across Oromia.',
   stats: { years: 'years in practice', institutions: 'institutions', current: 'current roles' },
+  // Fourth stat tile (a fixed number from the CV)
+  extraStat: { value: '72', label: 'staff led as Dean' },
   presentLabel: 'Present',
   listLabel: 'Work history',
+  showMore: 'Show more',
+  showLess: 'Show less',
 }
 
 export const experience: ExperienceItem[] = [
@@ -181,26 +213,149 @@ export const experience: ExperienceItem[] = [
     highlight: true, // professional honour, shown as a featured credential
   },
   {
-    org: 'Negele Arsi General Hospital and Medical College (NAGHMC)', short: 'NAGHMC',
-    roles: [{ title: 'General Surgery Faculty and Chief Clinical Director', start: '2024-04', end: null }],
-    location: 'Arsi Negelle, Oromia Region, Ethiopia', type: 'Full-time · On-site',
-    skills: ['General Surgery', 'Laparoscopic Surgery'],
+    org: 'Negele Arsi General Hospital and Medical College', short: 'NAGHMC',
+    location: 'Negele Arsi, Oromia, Ethiopia',
+    roles: [
+      {
+        title: 'Consultant General Surgeon', start: '2024-06', end: null,
+        highlights: [
+          'Oversees all surgical activities in the hospital, ensuring quality, safety and efficiency of care.',
+          'Member of the senior management team, shaping standards of care and short- and long-term strategy.',
+          'Trains surgical residents in the operating room and through structured workshops; lectures and runs skills sessions for medical students.',
+          'Member of the Institutional Review Board (IRB) and the hospital emergency response team, including community health education broadcasts.',
+        ],
+      },
+    ],
+    skills: ['General Surgery', 'Laparoscopic Surgery', 'Trauma Surgery', 'Surgical Education'],
   },
   {
     org: 'Madda Walabu University', short: 'MWU',
+    location: 'Goba, Oromia, Ethiopia',
     roles: [
-      { title: 'MD, Assistant Professor of Surgery', start: '2024-01', end: '2025-02', mode: 'Hybrid' },
-      { title: 'Lecturer', start: '2017-09', end: '2020-08' },
+      {
+        title: 'Assistant Professor of Surgery & General Surgeon', start: '2024-02', end: '2025-02',
+        highlights: [
+          'Taught and mentored medical students and surgical residents in the Department of Surgery.',
+          'Hospital lead for an international study on patterns of cholecystectomy, and for the Global Surgical Case Mapping Initiative (MAGPIS).',
+          'Supervised surgical and medical services across health institutions in the Bale Zone.',
+          'Member of the College of Health Sciences Examination Committee; designed written exams, OSCEs and practical assessments.',
+        ],
+      },
+      {
+        title: 'General Practitioner & Lecturer', start: '2017-09', end: '2019-10',
+        highlights: [
+          'Served as Dean of the School of Medicine, leading 72 staff across four departments.',
+          'Head of the Department of Surgery, managing 22 staff.',
+          'Contributed to national curriculum development for the New Innovative Medical Education Initiative (NIMEI).',
+          "Delivered surgical care at rural hospitals under the Federal Ministry of Health's Saving Lives through Safe Surgery (SaLTS) initiative.",
+        ],
+      },
     ],
-    location: 'Goba, Oromia Region, Ethiopia', type: 'Full-time',
-    skills: ['General Surgery', 'Higher Education Teaching'],
+    skills: ['General Surgery', 'Higher Education Teaching', 'Academic Leadership'],
   },
   {
     org: 'Arsi University, Asella Teaching and Referral Hospital', short: 'AU',
-    roles: [{ title: 'General Surgery Resident', start: '2019-10', end: '2023-12' }],
-    location: 'Asella, Oromia Region, Ethiopia', type: 'Full-time', skills: [],
+    location: 'Asella, Oromia, Ethiopia',
+    roles: [
+      {
+        title: 'General Surgery Resident', start: '2019-10', end: '2024-01',
+        highlights: [
+          'Performed a wide range of emergency and elective surgical procedures.',
+          'Organised and led biweekly Morbidity & Mortality (M&M) educational sessions.',
+          'First responder during mass-casualty events, coordinating emergency surgical care and triage.',
+          'Taught medical students through bedside teaching, lectures and case-based discussions.',
+        ],
+      },
+    ],
+    skills: [],
   },
 ]
+
+// ── Certifications ───────────────────────────────────────────────────
+// short: monogram on the card. date: '' hides the date pill.
+export type Certification = {
+  short: string
+  title: string
+  detail?: string // optional second line (e.g. what the abbreviations stand for)
+  issuer: string
+  date: string
+  featured?: boolean // navy card spanning two columns
+}
+
+export const certificationsIntro = {
+  heading: 'Training &',
+  headingAccent: 'certifications', // semibold navy
+  subtitle: '', // optional line under the heading
+  listLabel: 'Certifications',
+}
+
+export const certifications: Certification[] = [
+  { short: 'A-FACS', title: 'Associate Fellow', issuer: 'American College of Surgeons', date: 'Dec 2025', featured: true },
+  { short: 'ATLS', title: 'Advanced Trauma Life Support', issuer: 'American College of Surgeons', date: 'Jul 2024' },
+  {
+    short: 'AHA',
+    title: 'BLS · ACLS · PALS',
+    detail: 'Basic, Advanced Cardiovascular & Pediatric Advanced Life Support',
+    issuer: 'American Heart Association',
+    date: 'Sep 2025',
+  },
+  { short: 'FLS', title: 'Fundamentals of Laparoscopic Surgery', issuer: 'SAGES', date: '2024–2025' },
+  { short: 'BoL', title: 'Basics of Laparoscopy', issuer: 'Minimal Invasive Africa with MEDSURG France', date: 'Apr 2024' },
+  {
+    short: 'TEAM',
+    title: 'Trauma Evaluation and Management',
+    issuer: 'Canadian Orthopaedic Association with Broken Earth Foundation',
+    date: 'Apr 2019',
+  },
+  { short: 'HPM', title: 'Healthcare Project Management', issuer: 'ONESTEP Consult', date: '' },
+]
+
+// ── Leadership, research & service ───────────────────────────────────
+export type ImpactIcon = 'briefcase' | 'flask' | 'heart'
+
+export const impact = {
+  heading: 'Leadership, research',
+  headingAccent: '& service', // semibold navy
+  // The only two headline numbers (from the CV).
+  numbers: [
+    { value: '72', label: 'staff led as Dean of Medicine' },
+    { value: '4', label: 'hospitals served', note: 'NAGHMC, Madda Walabu, Asella, rural SaLTS sites' },
+  ],
+  columns: [
+    {
+      icon: 'briefcase',
+      title: 'Leadership',
+      items: [
+        'Dean, School of Medicine, Madda Walabu University (72 staff)',
+        'Head, Department of Surgery (22 staff)',
+        'Senior management team, NAGHMC',
+        'Institutional Review Board member',
+        'Academic Commission and Examination Committee member',
+        'National NIMEI curriculum development',
+      ],
+    },
+    {
+      icon: 'flask',
+      title: 'Research',
+      items: [
+        'Hospital lead, international study on patterns of cholecystectomy',
+        'Hospital lead, Global Surgical Case Mapping Initiative (MAGPIS)',
+        'Research advisor to final-year medical students (proposal to thesis)',
+        'Represented the university at national clinical, leadership and research conferences',
+      ],
+    },
+    {
+      icon: 'heart',
+      title: 'Community & service',
+      items: [
+        'SaLTS (Saving Lives through Safe Surgery): surgical services at Delomena General Hospital and Jara Primary Hospital',
+        'Coordinator, Beraqa IDP camp (2018), supporting internally displaced people',
+        'Volunteer medical care and health education in prisons, orphanages and health centres',
+        'Hospital emergency response team and public health broadcasts',
+      ],
+    },
+  ] as { icon: ImpactIcon; title: string; items: string[] }[],
+}
 
 // ── Proud moments (image carousel) ───────────────────────────────────
 // src / srcSmall are WebP (853px / 480px wide) in /public/moments; fallback is the
@@ -281,18 +436,18 @@ export const now = {
   currentBadge: 'Current',
   // Featured card. `since`: its first 4-digit year is also shown as a large outlined number.
   current: {
-    position: 'General Surgery Faculty & Chief Clinical Director',
+    position: 'Consultant General Surgeon',
     place: 'Negele Arsi General Hospital and Medical College', // second line, after now.atLabel
-    location: 'Arsi Negelle, Ethiopia',
-    since: '2024',
-    text: '[One or two lines on what the role involves day to day.]',
+    location: 'Negele Arsi, Ethiopia',
+    since: 'Jun 2024',
+    text: '', // optional: one or two lines on the role day to day ('' hides it)
   },
-  sinceLabel: 'Since', // shown as "Since [Year]"
+  sinceLabel: 'Since', // shown as "Since Jun 2024"
   atLabel: 'at', // shown before current.place
   items: [
     { label: 'Working on', icon: 'flask', ...profile.goal }, // from profile.goal
     {
-      label: 'Currently learning',
+      label: 'Currently learning', // hidden until filled in
       icon: 'book',
       title: '[Topic or course]',
       text: '[One line on why it matters to him]',
@@ -306,11 +461,13 @@ export const contact = {
   headingAccent: 'connect.', // shown in semibold
   text: 'For professional enquiries, collaborations or opportunities.',
   replyTime: 'I usually reply within [2 days].', // leave '' to hide
-  email: 'name@example.com',
-  linkedin: 'https://www.linkedin.com/in/sisay-girma-feyisa-6b539419a/',
+  // sisaygirm@gmail.com, stored in two parts and joined in the browser after the page
+  // loads, so the full address never appears as one string for spam scrapers.
+  email: { user: 'sisaygirm', domain: 'gmail.com' },
+  linkedin: 'https://www.linkedin.com/in/sisay-girma-6b539419a',
   telegram: '', // e.g. 'https://t.me/username'
-  // Put the CV in /public as cv.pdf, then set cv: '/cv.pdf'. '' hides the buttons.
-  cv: '',
+  // The Download CV buttons appear automatically once this file exists in /public.
+  cv: '/cv.pdf',
   status: profile.goal.short, // shown with a green dot on the profile card; '' hides it
   labels: {
     copy: 'Copy',

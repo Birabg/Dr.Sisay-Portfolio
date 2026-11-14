@@ -1,7 +1,9 @@
+import { useId, useState } from 'react'
 import { contact, experience, experienceIntro, sections, type ExperienceItem, type ExperienceRole } from '../content'
 import { formatDuration, formatMonth, monthsBetween } from '../lib/dates'
-import { yearsInPractice as years, sectionNo } from '../lib/visible'
+import { institutions, yearsInPractice as years, sectionNo } from '../lib/visible'
 import Icon from './Icon'
+import Monogram from './Monogram'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
@@ -19,25 +21,68 @@ function DateRange({ role }: { role: ExperienceRole }) {
   )
 }
 
-function Monogram({ short, light = false, size = 56 }: { short: string; light?: boolean; size?: number }) {
-  // Shrink the type for longer abbreviations so they always fit the tile.
-  const fontSize = short.length <= 2 ? 20 : short.length <= 3 ? 17 : short.length <= 4 ? 14 : short.length <= 5 ? 12 : 10.5
+const VISIBLE_HIGHLIGHTS = 2
+
+function Bullet({ text }: { text: string }) {
   return (
-    <span
-      aria-hidden="true"
-      style={{ width: size, height: size, fontSize }}
-      className={`grid shrink-0 place-items-center rounded-2xl font-display font-semibold ${short.length > 4 ? "tracking-normal" : "tracking-[0.04em]"} ${
-        light ? 'bg-white text-brand-600' : 'bg-brand-600 text-white'
-      }`}
-    >
-      {short}
-    </span>
+    <li className="relative pl-5">
+      <span aria-hidden="true" className="absolute top-[0.6em] left-0 h-1.5 w-1.5 rounded-full bg-brand-600" />
+      {text}
+    </li>
+  )
+}
+
+/** A role's highlights: the first two, then "Show more" reveals the rest with a smooth height animation. */
+function Highlights({ items = [] }: { items?: string[] }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  if (!items.length) return null
+  const first = items.slice(0, VISIBLE_HIGHLIGHTS)
+  const rest = items.slice(VISIBLE_HIGHLIGHTS)
+  return (
+    <div className="mt-3 text-base leading-relaxed text-body">
+      <ul className="space-y-2">
+        {first.map((t) => (
+          <Bullet key={t} text={t} />
+        ))}
+      </ul>
+      {rest.length > 0 && (
+        <>
+          <div
+            id={id}
+            className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+              open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            }`}
+          >
+            <div className="overflow-hidden" inert={!open}>
+              <ul className="space-y-2 pt-2">
+                {rest.map((t) => (
+                  <Bullet key={t} text={t} />
+                ))}
+              </ul>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setOpen((v) => !v)}
+            className="mt-3 inline-flex min-h-9 items-center gap-1 rounded-full text-sm font-medium text-brand-600 hover:text-brand-700"
+          >
+            {open ? experienceIntro.showLess : `${experienceIntro.showMore} (${rest.length})`}
+            <span className={`transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
+              <Icon name="chevronDown" size={16} strokeWidth={2} />
+            </span>
+          </button>
+        </>
+      )}
+    </div>
   )
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className={`flex flex-col-reverse rounded-2xl border border-[#E6E9F4] bg-white p-4 ${cardShadow}`}>
+    <div className={`flex flex-col-reverse justify-end rounded-2xl border border-[#E6E9F4] bg-white p-4 ${cardShadow}`}>
       <dt className="mt-2 text-sm leading-snug text-muted">{label}</dt>
       <dd className="font-display text-[32px] leading-none font-semibold text-brand-600">{value}</dd>
     </div>
@@ -133,7 +178,7 @@ function OrgCard({ item }: { item: ExperienceItem }) {
       </div>
 
       {/* Roles (newest first); several roles are joined by a thin line, LinkedIn-style */}
-      <ul className={`relative mt-6 space-y-5 ${multi ? 'pl-6' : ''}`}>
+      <ul className={`relative mt-6 space-y-7 ${multi ? 'pl-6' : ''}`}>
         {multi && <span aria-hidden="true" className="absolute top-2.5 bottom-2.5 left-[4px] w-px bg-[#D9DFF6]" />}
         {item.roles.map((role) => (
           <li key={`${role.title}-${role.start}`} className="relative">
@@ -151,14 +196,8 @@ function OrgCard({ item }: { item: ExperienceItem }) {
               <span aria-hidden="true"> · </span>
               <span className="sr-only">, </span>
               {formatDuration(monthsBetween(role.start, role.end))}
-              {role.mode && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  <span className="sr-only">, </span>
-                  {role.mode}
-                </>
-              )}
             </p>
+            <Highlights items={role.highlights} />
           </li>
         ))}
       </ul>
@@ -200,10 +239,13 @@ export default function Experience() {
           </Reveal>
 
           <Reveal delay={100}>
-            <dl className="mt-10 grid grid-cols-3 gap-3">
+            <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
               <Stat value={`${years}+`} label={experienceIntro.stats.years} />
-              <Stat value={String(experience.length)} label={experienceIntro.stats.institutions} />
+              <Stat value={String(institutions)} label={experienceIntro.stats.institutions} />
               <Stat value={String(currentCount)} label={experienceIntro.stats.current} />
+              {experienceIntro.extraStat.value && (
+                <Stat value={experienceIntro.extraStat.value} label={experienceIntro.extraStat.label} />
+              )}
             </dl>
           </Reveal>
 

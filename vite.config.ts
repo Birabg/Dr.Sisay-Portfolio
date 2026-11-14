@@ -2,18 +2,26 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL as DEFAULT_SITE_URL } from './src/site'
-import { contact, experience, journey, profile } from './src/content'
-import { isFilled } from './src/lib/filled'
+import { about, contact, experience, nameWithPostNominals, profile, seo as meta } from './src/content'
+
+// Node APIs without @types/node: reached through globalThis.process.
+type NodeProcess = { env: Record<string, string | undefined>; getBuiltinModule?: (id: string) => unknown }
+const proc = (globalThis as { process?: NodeProcess }).process
+const env = proc?.env ?? {}
+const fs = proc?.getBuiltinModule?.('node:fs') as { existsSync(path: string): boolean } | undefined
+
+// "Download CV" appears only once the file is in /public (checked when the build / dev server starts).
+const CV_AVAILABLE = !!contact.cv && !!fs?.existsSync(`public${contact.cv}`)
 
 // A SITE_URL env var (if set) overrides src/site.ts, e.g. for a local preview audit.
-const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {}
 const SITE_URL = (env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 
-/** schema.org Person + Physician, built from content.ts (filled values only). */
+const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+/** schema.org Person + Physician, built from content.ts. */
 function jsonLd() {
   const work = experience.find((e) => e.short === 'NAGHMC')
   const acs = experience.find((e) => e.short === 'ACS')
-  const alumni = [...new Set(journey.map((j) => j.place).filter(isFilled))]
   const city = profile.location.split(',')[0].trim()
   const address = { '@type': 'PostalAddress', addressLocality: city, addressRegion: 'Oromia', addressCountry: 'ET' }
   const data = {
@@ -21,20 +29,22 @@ function jsonLd() {
     '@type': ['Person', 'Physician'],
     '@id': `${SITE_URL}/#person`,
     name: profile.name,
+    alternateName: profile.fullName,
     givenName: 'Sisay',
-    familyName: 'Girma',
     honorificPrefix: 'Dr.',
-    jobTitle: profile.role,
-    description: profile.intro,
+    honorificSuffix: profile.postNominals,
+    jobTitle: meta.jobTitle,
+    description: meta.description,
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/og-image.jpg`,
     address,
     ...(work && {
-      worksFor: { '@type': 'Hospital', name: work.org.replace(/\s*\(.*\)$/, ''), alternateName: work.short, address },
+      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.short, address },
     }),
-    alumniOf: alumni.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    alumniOf: meta.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     ...(acs && { memberOf: { '@type': 'Organization', name: acs.org, ...(acs.url ? { url: acs.url } : {}) } }),
-    ...(isFilled(contact.linkedin) && { sameAs: [contact.linkedin] }),
+    knowsLanguage: about.languages.map((l) => l.name),
+    ...(contact.linkedin && { sameAs: [contact.linkedin] }),
   }
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
@@ -66,6 +76,10 @@ function seo(): Plugin {
       handler(html, ctx) {
         let out = html
           .replaceAll('__SITE_URL__', SITE_URL)
+          .replaceAll('__TITLE__', escapeHtml(meta.title))
+          .replaceAll('__DESCRIPTION__', escapeHtml(meta.description))
+          .replaceAll('__IMAGE_ALT__', escapeHtml(meta.imageAlt))
+          .replaceAll('__SITE_NAME__', escapeHtml(nameWithPostNominals))
           // ?splash=1 (force the intro) only works on the dev server
           .replaceAll('__SPLASH_DEV__', ctx.server ? 'true' : 'false')
           .replace('<!-- JSON-LD -->', `<script type="application/ld+json">${jsonLd()}</script>`)
@@ -98,4 +112,5 @@ function seo(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), seo()],
+  define: { __CV_AVAILABLE__: JSON.stringify(CV_AVAILABLE) },
 })

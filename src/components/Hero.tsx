@@ -1,5 +1,6 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { contact, heroBadges, profile, ui } from '../content'
+import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { heroBadges, profile, ui } from '../content'
+import { cvHref } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { BandSwooshes } from './Swooshes'
@@ -22,6 +23,8 @@ function Quote() {
     </figure>
   )
 }
+
+const subtitleParts = profile.subtitle.split(' · ').filter(Boolean)
 
 /* ── Entrance ───────────────────────────────────────── */
 
@@ -139,9 +142,20 @@ export default function Hero() {
                   <span className="text-brand-600 lg:block">{profile.headlineAccent}</span>
                 </h1>
               </Rise>
-              {profile.intro && (
+              {profile.subtitle && (
                 <Rise delay={410}>
-                  <p className="mt-6 max-w-[28rem] text-base leading-relaxed text-muted sm:text-[17px]">{profile.intro}</p>
+                  {/* Each title stays whole; if the line wraps, it breaks after a "·" */}
+                  <p className="mt-6 max-w-[28rem] text-base leading-relaxed text-muted sm:text-[17px]">
+                    {subtitleParts.map((part, i) => (
+                      <Fragment key={part}>
+                        <span className="whitespace-nowrap">
+                          {part}
+                          {i < subtitleParts.length - 1 && ' ·'}
+                        </span>
+                        {i < subtitleParts.length - 1 && ' '}
+                      </Fragment>
+                    ))}
+                  </p>
                 </Rise>
               )}
               <Rise delay={490}>
@@ -160,9 +174,9 @@ export default function Hero() {
                       </svg>
                     </span>
                   </a>
-                  {contact.cv && (
+                  {cvHref && (
                     <a
-                      href={contact.cv}
+                      href={cvHref}
                       download
                       className="inline-flex min-h-12 items-center gap-2 rounded-full border border-brand-200 bg-white/60 px-6 text-[15px] font-medium text-brand-600 transition-colors hover:border-brand-600"
                     >

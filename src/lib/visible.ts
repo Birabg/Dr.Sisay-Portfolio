@@ -34,7 +34,7 @@ export const nowItems = now.items
   .map((item) => ({ ...item, filled: isFilled(item.title) && isFilled(item.text) }))
   .filter((item) => keep(item.filled))
 
-export const languages = keepFilled(about.languages)
+export const languages = about.languages.filter((l) => keep(isFilled(l.name)))
 
 // Sections that disappear when they have nothing to show, and the nav that follows them.
 export const sectionVisible: Record<string, boolean> = {
@@ -46,10 +46,14 @@ export const navItems = ui.nav.filter((l) => sectionVisible[l.href] ?? true)
 const firstStart = earliest(experience.flatMap((e) => e.roles.map((r) => r.start)))
 export const yearsInPractice = firstStart ? fullYearsSince(firstStart) : 0
 
-export const contactEmail = isFilled(contact.email) ? contact.email : SHOW_PLACEHOLDERS ? contact.email : ''
+// "Download CV" shows only once the file is actually in /public (checked at build time).
+export const cvHref = contact.cv && __CV_AVAILABLE__ ? contact.cv : ''
+
+// Institutions in the work history (the ACS fellowship is a credential, not a workplace).
+export const institutions = experience.filter((e) => !e.highlight).length
 
 // Section numbers ("01", "02"…) follow the sections actually shown, so hiding one leaves no gap.
-const order = ['about', 'journey', 'experience', 'moments', 'now', 'contact'] as const
+const order = ['about', 'journey', 'experience', 'certifications', 'impact', 'moments', 'now', 'contact'] as const
 export const sectionNo = Object.fromEntries(
   order.filter((key) => sectionVisible[`#${key}`] ?? true).map((key, i) => [key, String(i + 1).padStart(2, '0')]),
 ) as Record<(typeof order)[number], string>

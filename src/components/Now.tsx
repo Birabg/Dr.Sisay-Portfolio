@@ -87,7 +87,7 @@ export default function Now() {
                     {now.atLabel} {current.place}
                   </span>
                 </h3>
-                {keep(textFilled) && (
+                {current.text !== '' && keep(textFilled) && (
                   <p className={`mt-5 max-w-[34rem] text-[17px] leading-relaxed text-body ${mark(textFilled)}`}>{current.text}</p>
                 )}
 

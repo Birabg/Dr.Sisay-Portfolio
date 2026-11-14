@@ -1,6 +1,6 @@
 // Lists every unfilled value in src/content.ts and writes PLACEHOLDERS.md.
 // Run: npm run placeholders   (Node strips the TypeScript types; no build step)
-import { writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import * as content from '../src/content.ts'
 import { isFilled } from '../src/lib/filled.ts'
 import { SITE_URL } from '../src/site.ts'
@@ -11,7 +11,8 @@ const optional: Row[] = []
 
 // Where each top-level export shows up on the site.
 const where: Record<string, string> = {
-  profile: 'Hero', about: 'About', journey: 'Journey', moments: 'Proud moments', now: 'Now', contact: 'Contact',
+  profile: 'Hero', heroBadges: 'Hero', about: 'About', journey: 'Journey', experience: 'Experience',
+  certifications: 'Certifications', impact: 'Impact', moments: 'Proud moments', now: 'Now', contact: 'Contact',
 }
 
 function walk(value: unknown, path: string) {
@@ -26,7 +27,12 @@ function walk(value: unknown, path: string) {
 for (const [name, value] of Object.entries(content)) walk(value, name)
 
 // Intentionally empty fields that hide a feature until set.
-if (!content.contact.cv) optional.push({ field: 'contact.cv', value: "''", note: "Add public/cv.pdf, then set '/cv.pdf' (shows Download CV in Hero + Contact)" })
+if (content.contact.cv && !existsSync(`public${content.contact.cv}`))
+  optional.push({
+    field: 'contact.cv',
+    value: content.contact.cv,
+    note: `File not in /public yet: add public${content.contact.cv} (a version without personal details) and the Download CV buttons appear on the next build`,
+  })
 if (!content.contact.telegram) optional.push({ field: 'contact.telegram', value: "''", note: 'e.g. https://t.me/username (shows a Telegram button)' })
 
 const esc = (s: string) => s.replace(/\|/g, '\|')
@@ -58,8 +64,7 @@ ${table(optional)}
 
 - When every Proud moments slide is still a placeholder, the whole section and its nav link are hidden on the live site.
 - Journey items need a real period or place to show; a period with a [Year] left in it is hidden until it is completed.
-- To check: his bio says he lectured at Madda Walabu University for two years, but \`experience[2].roles[1]\`
-  (Sep 2017 – Aug 2020) is three years.
+- Never add phone numbers, date of birth, home address or references (per the CV brief).
 `
 writeFileSync('PLACEHOLDERS.md', md)
 console.log(`PLACEHOLDERS.md: ${rows.length} unfilled, ${optional.length} optional`)

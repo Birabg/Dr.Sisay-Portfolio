@@ -5,6 +5,8 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Journey from './components/Journey'
 import Experience from './components/Experience'
+import Certifications from './components/Certifications'
+import Impact from './components/Impact'
 import Moments from './components/Moments'
 import Now from './components/Now'
 import Contact from './components/Contact'
@@ -43,6 +45,8 @@ export default function App() {
           <About />
           <Journey />
           <Experience />
+          <Certifications />
+          <Impact />
           <Moments />
           <Now />
           <Contact />

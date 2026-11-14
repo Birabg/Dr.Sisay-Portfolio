@@ -51,7 +51,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center gap-5 border-t border-line py-8 text-sm text-muted md:flex-row md:justify-between">
           <p>
-            © {year} {profile.name}
+            © {year} {profile.fullName}, {profile.postNominals}
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">

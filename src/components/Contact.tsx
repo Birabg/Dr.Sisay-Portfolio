@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact, profile, sections } from '../content'
 import { isFilled } from '../lib/filled'
-import { keep, mark, SHOW_PLACEHOLDERS, yearsInPractice, sectionNo } from '../lib/visible'
+import { cvHref, keep, mark, SHOW_PLACEHOLDERS, yearsInPractice, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -32,13 +32,26 @@ async function copyText(text: string) {
   }
 }
 
+const emailParts = contact.email
+const hasEmail = isFilled(emailParts.user) && isFilled(emailParts.domain)
+
+/** The address is joined in the browser after mount, so it is never one plain string in the HTML or bundle. */
+function useEmail() {
+  const [email, setEmail] = useState('')
+  useEffect(() => {
+    if (hasEmail) setEmail([emailParts.user, emailParts.domain].join(String.fromCharCode(64)))
+  }, [])
+  return email
+}
+
 function EmailPill() {
+  const email = useEmail()
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const onCopy = async () => {
-    if (!(await copyText(contact.email))) return
+    if (!email || !(await copyText(email))) return
     setCopied(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setCopied(false), 2000)
@@ -50,10 +63,10 @@ function EmailPill() {
         <Icon name="mail" size={20} />
       </span>
       <a
-        href={`mailto:${contact.email}`}
+        href={email ? `mailto:${email}` : undefined}
         className="min-w-0 flex-1 basis-[12rem] py-2 text-base font-medium text-ink [overflow-wrap:anywhere] hover:text-brand-600 sm:text-lg"
       >
-        {contact.email}
+        {email || ' '}
       </a>
       <button
         type="button"
@@ -156,7 +169,7 @@ export default function Contact() {
                   )}
                 </p>
 
-                {isFilled(contact.email) ? (
+                {hasEmail ? (
                   <EmailPill />
                 ) : (
                   SHOW_PLACEHOLDERS && (
@@ -166,14 +179,14 @@ export default function Contact() {
                   )
                 )}
 
-                <ul className={`flex flex-wrap gap-3 ${isFilled(contact.email) ? 'mt-6' : 'mt-10'}`}>
+                <ul className={`flex flex-wrap gap-3 ${hasEmail ? 'mt-6' : 'mt-10'}`}>
                   {contact.linkedin && (
                     <li>
                       <a
                         href={contact.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={isFilled(contact.email) ? outlinePill : primaryPill}
+                        className={hasEmail ? outlinePill : primaryPill}
                       >
                         {contact.labels.linkedin}
                         <Icon name="arrowUpRight" size={16} />
@@ -190,9 +203,9 @@ export default function Contact() {
                       </a>
                     </li>
                   )}
-                  {contact.cv && (
+                  {cvHref && (
                     <li>
-                      <a href={contact.cv} download className={outlinePill}>
+                      <a href={cvHref} download className={outlinePill}>
                         <Icon name="download" size={16} />
                         {contact.labels.cv}
                       </a>

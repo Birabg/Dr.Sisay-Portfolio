@@ -1,6 +1,89 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { profile, ui } from '../content'
 import { navItems } from '../lib/visible'
+import Icon from './Icon'
+
+type NavLink = (typeof navItems)[number]
+const isPrimary = (l: NavLink) => ui.navPrimary.includes(l.href)
+const linkClass = (active: boolean) =>
+  `relative inline-block py-1 whitespace-nowrap transition-colors hover:text-brand-600 after:absolute after:-bottom-1.5 after:left-1/2 after:h-1.5 after:w-1.5 after:-translate-x-1/2 after:rounded-full after:bg-brand-600 after:transition-[opacity,scale] after:duration-300 ${
+    active ? 'font-medium text-brand-600 after:scale-100 after:opacity-100' : 'after:scale-0 after:opacity-0'
+  }`
+
+/** "More ▾" dropdown for the links that don't fit on mid-size screens (1024–1279px). */
+function MoreMenu({ items, active }: { items: NavLink[]; active: string | null }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const wrap = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const hasActive = items.some((l) => l.href.slice(1) === active)
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close()
+        button.current?.focus()
+      }
+    }
+    const onPointer = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) close()
+    }
+    const wide = window.matchMedia('(min-width: 1280px)')
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    wide.addEventListener('change', close)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+      wide.removeEventListener('change', close)
+    }
+  }, [open])
+
+  return (
+    <div ref={wrap} className="relative">
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className={`${linkClass(hasActive)} inline-flex items-center gap-1`}
+      >
+        {ui.navMore}
+        <span className={`transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
+          <Icon name="chevronDown" size={16} strokeWidth={2} />
+        </span>
+      </button>
+      {open && (
+        <ul
+          id={id}
+          className="absolute top-full right-0 z-10 mt-4 min-w-[12rem] rounded-2xl bg-white p-2 shadow-[0_20px_48px_-16px_rgba(27,42,107,0.35)] ring-1 ring-[#E6E9F4]"
+        >
+          {items.map((l) => {
+            const isActive = active === l.href.slice(1)
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 whitespace-nowrap hover:bg-brand-50 hover:text-brand-600 ${
+                    isActive ? 'font-medium text-brand-600' : 'text-ink'
+                  }`}
+                >
+                  {l.label}
+                  {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 /** Scrollspy: the id of the section crossing the middle band of the viewport. */
 function useActiveSection(ids: string[]) {
@@ -97,7 +180,7 @@ export default function Header() {
     }
     const startY = window.scrollY
     const onScroll = () => Math.abs(window.scrollY - startY) > 80 && close()
-    const wide = window.matchMedia('(min-width: 768px)')
+    const wide = window.matchMedia('(min-width: 1024px)')
     window.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -140,24 +223,24 @@ export default function Header() {
                 {profile.name}
               </a>
 
-              <nav aria-label="Main" className="hidden md:block">
-                <ul className="flex gap-6 text-[15px] text-ink xl:gap-9">
+              {/* Desktop nav: all links from 1280px; on 1024–1279px the secondary ones move under "More". Never wraps. */}
+              <nav aria-label="Main" className="hidden lg:block">
+                <ul className="flex items-center gap-6 text-[15px] whitespace-nowrap text-ink xl:gap-7 2xl:gap-9">
                   {navItems.map((l) => {
                     const isActive = active === l.href.slice(1)
                     return (
-                      <li key={l.href}>
-                        <a
-                          href={l.href}
-                          aria-current={isActive ? 'location' : undefined}
-                          className={`relative inline-block py-1 transition-colors hover:text-brand-600 after:absolute after:-bottom-1.5 after:left-1/2 after:h-1.5 after:w-1.5 after:-translate-x-1/2 after:rounded-full after:bg-brand-600 after:transition-[opacity,scale] after:duration-300 ${
-                            isActive ? 'font-medium text-brand-600 after:scale-100 after:opacity-100' : 'after:scale-0 after:opacity-0'
-                          }`}
-                        >
+                      <li key={l.href} className={isPrimary(l) ? '' : 'hidden xl:block'}>
+                        <a href={l.href} aria-current={isActive ? 'location' : undefined} className={linkClass(isActive)}>
                           {l.label}
                         </a>
                       </li>
                     )
                   })}
+                  {navItems.some((l) => !isPrimary(l)) && (
+                    <li className="xl:hidden">
+                      <MoreMenu items={navItems.filter((l) => !isPrimary(l))} active={active} />
+                    </li>
+                  )}
                 </ul>
               </nav>
 
@@ -170,7 +253,7 @@ export default function Header() {
                 </a>
                 <button
                   type="button"
-                  className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 md:hidden"
+                  className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 lg:hidden"
                   aria-label={open ? ui.menuClose : ui.menuOpen}
                   aria-expanded={open}
                   aria-controls="mobile-nav"
@@ -184,7 +267,7 @@ export default function Header() {
             </div>
 
             {open && (
-              <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line md:hidden">
+              <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line lg:hidden">
                 <ul className="flex flex-col px-5 py-2">
                   {navItems.map((l) => {
                     const isActive = active === l.href.slice(1)

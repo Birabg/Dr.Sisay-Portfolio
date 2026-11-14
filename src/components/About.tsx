@@ -1,4 +1,4 @@
-import { about, contact, sections, type StatementSegment } from '../content'
+import { about, sections, type StatementSegment } from '../content'
 import { isFilled } from '../lib/filled'
 import { languages, mark, sectionNo } from '../lib/visible'
 import Icon from './Icon'
@@ -74,7 +74,7 @@ export default function About() {
           {/* Languages */}
           {languages.length > 0 && (
             <Reveal delay={100}>
-              <article className={`${tileLight} ${mark(isFilled(about.languages))}`}>
+              <article className={tileLight}>
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-brand-600 text-white">
                   <Icon name="globe" size={24} />
                 </span>
@@ -84,8 +84,17 @@ export default function About() {
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {languages.map((l) => (
-                    <li key={l} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-sm text-brand-600">
-                      {l}
+                    <li
+                      key={l.name}
+                      className={`inline-flex items-baseline gap-1.5 rounded-full bg-brand-50 px-3.5 py-1.5 text-sm text-brand-600 ${mark(isFilled(l.name))}`}
+                    >
+                      <span className="font-medium">{l.name}</span>
+                      {l.level && (
+                        <span className="text-[13px] text-[#5A6488]">
+                          <span className="sr-only">, </span>
+                          {l.level}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -93,46 +102,36 @@ export default function About() {
             </Reveal>
           )}
 
-          {/* Credentials */}
-          {about.credentials.title && (
+          {/* Certified in → full list in the Certifications section */}
+          {about.certifiedIn.items.length > 0 && (
             <Reveal delay={200}>
-              <article className={tileLight}>
+              <article className={`${tileLight} flex flex-col`}>
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-brand-600 text-white">
                   <Icon name="shieldCheck" size={24} />
                 </span>
-                <h3 className={`mt-8 ${tileLabel} text-muted`}>{about.credentialsLabel}</h3>
-                <p className="mt-2 font-display text-[34px] leading-tight font-semibold text-ink">{about.credentials.title}</p>
-                {about.credentials.org && (
-                  <p className="mt-1 text-base text-body">
-                    {about.credentials.orgUrl ? (
-                      <a
-                        href={about.credentials.orgUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-600 hover:decoration-brand-600"
-                      >
-                        {about.credentials.org}
-                        <Icon name="arrowUpRight" size={15} />
-                        <span className="sr-only"> {contact.labels.newTab}</span>
-                      </a>
-                    ) : (
-                      about.credentials.org
-                    )}
-                  </p>
-                )}
-                {about.credentials.items.length > 0 && (
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {about.credentials.items.map((c) => (
-                      <li
-                        key={c}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F6EE] px-3 py-1.5 text-sm font-medium text-[#146C43]"
-                      >
-                        <Icon name="check" size={15} strokeWidth={2.4} />
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <h3 className="mt-8 font-display text-[34px] leading-tight font-semibold text-ink">{about.certifiedIn.label}</h3>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {about.certifiedIn.items.map((c) => (
+                    <li
+                      key={c}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F6EE] px-3 py-1.5 text-sm font-medium text-[#146C43]"
+                    >
+                      <Icon name="check" size={15} strokeWidth={2.4} />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={about.certifiedIn.href}
+                  className="group mt-auto inline-flex items-center gap-1.5 self-start pt-8 text-[15px] font-medium text-brand-600 hover:text-brand-700"
+                >
+                  <span className="underline decoration-brand-200 underline-offset-4 group-hover:decoration-brand-600">
+                    {about.certifiedIn.linkLabel}
+                  </span>
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </a>
               </article>
             </Reveal>
           )}
