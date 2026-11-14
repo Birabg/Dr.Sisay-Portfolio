@@ -50,6 +50,28 @@ body {
   opacity: 1;
   transform: none;
 }
+@media (min-width: 1024px) {
+  .reveal.from-left:not(.is-visible) {
+    transform: translateX(-40px);
+  }
+  .reveal.from-right:not(.is-visible) {
+    transform: translateX(40px);
+  }
+}
+
+/* Journey: pulsing "Now" dot */
+@keyframes now-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+}
+.now-dot {
+  animation: now-pulse 1.8s ease-out infinite;
+}
 
 /* Scroll-down mouse icon */
 @keyframes mouse-wheel {
@@ -154,11 +176,14 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .reveal.from-left:not(.is-visible),
+  .reveal.from-right:not(.is-visible) {
     opacity: 1;
     transform: none;
     transition: none;
   }
+  .now-dot,
   .mouse-wheel,
   .anim-photo,
   .anim-circle,

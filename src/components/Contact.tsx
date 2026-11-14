@@ -1,4 +1,4 @@
-import { contact, profile } from '../content'
+import { contact, profile, sections } from '../content'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -10,9 +10,9 @@ export default function Contact() {
 
   return (
     <footer id="contact" aria-labelledby="contact-title" className="on-dark bg-ink text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-20 sm:py-24 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-[1432px] flex-col gap-10 px-6 py-20 sm:px-10 sm:py-24 xl:px-14 md:flex-row md:items-end md:justify-between">
         <Reveal className="max-w-xl">
-          <SectionHeading id="contact-title" eyebrow="Contact" title={contact.heading} light />
+          <SectionHeading id="contact-title" number={sections.contact.number} eyebrow={sections.contact.label} title={contact.heading} light />
           <p className="mt-4 text-lg leading-relaxed text-[#c9cee0]">{contact.text}</p>
         </Reveal>
 
@@ -60,7 +60,7 @@ export default function Contact() {
         </Reveal>
       </div>
 
-      <div className="mx-auto max-w-6xl border-t border-[#2a3150] px-6 py-6 text-sm text-[#a9afc6]">
+      <div className="mx-auto max-w-[1432px] border-t border-[#2a3150] px-6 py-6 sm:px-10 xl:px-14 text-sm text-[#a9afc6]">
         © {year} {profile.name}
       </div>
     </footer>

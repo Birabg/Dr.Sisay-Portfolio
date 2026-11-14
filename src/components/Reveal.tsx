@@ -4,10 +4,12 @@ type Props = {
   children: ReactNode
   className?: string
   delay?: number
+  /** Slide in from a side on desktop (lg+); fades up on smaller screens. */
+  from?: 'left' | 'right'
 }
 
 /** Fades content in once it scrolls into view. Respects reduced motion via CSS. */
-export default function Reveal({ children, className = '', delay = 0 }: Props) {
+export default function Reveal({ children, className = '', delay = 0, from }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -34,7 +36,7 @@ export default function Reveal({ children, className = '', delay = 0 }: Props) {
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`reveal ${from ? `from-${from}` : ''} ${visible ? 'is-visible' : ''} ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

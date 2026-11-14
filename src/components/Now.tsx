@@ -1,13 +1,13 @@
-import { now } from '../content'
+import { now, sections } from '../content'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
 export default function Now() {
   return (
     <section id="now" aria-labelledby="now-title">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-[1432px] px-6 py-20 sm:px-10 sm:py-24 lg:py-[150px] xl:px-14">
         <Reveal>
-          <SectionHeading id="now-title" eyebrow="Now" title="What I'm doing right now" />
+          <SectionHeading id="now-title" number={sections.now.number} eyebrow={sections.now.label} title="What I'm doing right now" />
         </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">

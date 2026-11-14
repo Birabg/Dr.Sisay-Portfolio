@@ -1,24 +1,8 @@
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
-import { contact, heroBadges, profile, ui, type HeroBadgeIcon } from '../content'
+import { contact, heroBadges, profile, ui } from '../content'
+import Icon from './Icon'
 import Reveal from './Reveal'
 import { BandSwooshes } from './Swooshes'
-
-/* ── Icons ─────────────────────────────────────────────── */
-
-function BadgeIcon({ name }: { name: HeroBadgeIcon }) {
-  const paths: Record<HeroBadgeIcon, string[]> = {
-    graduation: ['M22 10 12 5 2 10l10 5 10-5Z', 'M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5', 'M22 10v6'],
-    hospital: ['M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16', 'M2 21h20', 'M12 7v6M9 10h6', 'M10 21v-4h4v4'],
-    languages: ['m5 8 6 6', 'm4 14 6-6 2-3', 'M2 5h12', 'M7 2h1', 'm22 22-5-10-5 10', 'M14 18h6'],
-  }
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths[name].map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
-  )
-}
 
 /* ── Quote ─────────────────────────────────────────────── */
 
@@ -239,7 +223,7 @@ export default function Hero() {
                             style={{ '--float-dur': `${5 + i}s`, '--float-delay': `${-i * 1.7}s` } as CSSProperties}
                           >
                             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
-                              <BadgeIcon name={b.icon} />
+                              <Icon name={b.icon} />
                             </span>
                             <span className="min-w-0 leading-snug">
                               <span className="block text-sm font-medium text-ink">{b.title}</span>

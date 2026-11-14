@@ -57,31 +57,73 @@ export const heroBadges: HeroBadge[] = [
   { icon: 'languages', title: '[3] languages', text: '[Afaan Oromo · Amharic · English]' },
 ]
 
+// Numbered section eyebrows: "01 ── ABOUT · Why I became a doctor".
+export const sections = {
+  about: { number: '01', label: 'About' },
+  journey: { number: '02', label: 'Journey' },
+  now: { number: '03', label: 'Now' },
+  contact: { number: '04', label: 'Contact' },
+}
+
+// Statement styles: 'normal' | 'bold' (semibold navy) |
+// 'highlight' (semibold navy with a marker underline) | 'muted' (soft grey).
+export type StatementSegment = { text: string; style: 'normal' | 'bold' | 'highlight' | 'muted' }
+
 export const about = {
-  heading: 'Why I became a doctor',
+  heading: 'Why I became a doctor', // shown after the eyebrow label
+  statement: [
+    { text: "I'm ", style: 'normal' },
+    { text: 'Dr. [Full Name]', style: 'bold' },
+    { text: ', a [specialty] in [City]. I chose medicine because ', style: 'normal' },
+    { text: '[the moment he decided]', style: 'highlight' },
+    { text: ' — and I still believe every patient deserves ', style: 'muted' },
+    { text: '[what he believes]', style: 'bold' },
+    { text: '.', style: 'normal' },
+  ] as StatementSegment[],
+  storyLabel: 'My story',
   paragraphs: [
     '[Two or three warm sentences in his own voice: where he grew up, the moment he decided on medicine, and what keeps him going.]',
     '[One sentence about how he works with patients and colleagues.]',
   ],
-  facts: [
-    { label: 'Languages', value: '[Afaan Oromo, Amharic, English]' },
-    { label: 'Licensed', value: '[Licensing body, year]' },
-  ],
+  languagesLabel: 'Languages',
+  languagesValue: 'Speaks', // shown as "Speaks 3" (the number is counted from the list)
+  languages: ['[Afaan Oromo]', '[Amharic]', '[English]'],
+  licenseLabel: 'Licensed',
+  license: { body: '[Licensing body]', since: '[year]' },
+  licenseSince: 'Since', // shown as "✓ Since [year]"
 }
 
+export const journeyIntro = {
+  heading: 'Where I',
+  headingAccent: 'learned', // shown in semibold navy
+  subtitle: 'From the classroom to the ward: the places that shaped how I practise.',
+  nowLabel: 'Now', // badge on the current item
+}
+
+export type JourneyIcon = 'school' | 'graduation' | 'stethoscope' | 'hospital'
+
 export type JourneyItem = {
-  period: string
+  period: string // the first 4-digit year is shown as a large outlined number on desktop
   title: string
   place: string
   note?: string
+  icon?: JourneyIcon
+  current?: boolean // highlights the item as where he is now (use on the last item)
 }
 
-// Newest first.
+// Oldest first, ending with the current role.
 export const journey: JourneyItem[] = [
-  { period: '[Year] — [Year]', title: 'Residency in [Specialty]', place: '[Hospital / University]' },
-  { period: '[Year] — [Year]', title: 'Internship', place: '[Hospital]' },
-  { period: '[Year] — [Year]', title: 'Doctor of Medicine (MD)', place: '[Medical school, University]' },
-  { period: '[Year]', title: 'Secondary school', place: '[School name, City]' },
+  { period: '[Year]', title: 'Secondary school', place: '[School name, City]', icon: 'school' },
+  { period: '[Year] — [Year]', title: 'Doctor of Medicine (MD)', place: '[Medical school, University]', icon: 'graduation' },
+  { period: '[Year] — [Year]', title: 'Internship', place: '[Hospital]', icon: 'stethoscope' },
+  {
+    period: '[Year] — Present',
+    title: 'Residency in [Specialty]',
+    place: '[Hospital / University]',
+    note: '[Optional: one line on what he focuses on here.]',
+    icon: 'hospital',
+    current: true,
+  },
 ]
 
 export type NowItem = { label: string; title: string; text: string }
