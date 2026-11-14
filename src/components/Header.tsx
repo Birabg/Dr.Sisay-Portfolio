@@ -87,11 +87,27 @@ export default function Header() {
   const stuck = useStuck()
   const active = useActiveSection(navItems.map((l) => l.href.slice(1)))
 
+  // Mobile menu closes on Escape, a tap outside the header, scrolling away, or widening to the desktop nav.
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const close = () => setOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) close()
+    }
+    const startY = window.scrollY
+    const onScroll = () => Math.abs(window.scrollY - startY) > 80 && close()
+    const wide = window.matchMedia('(min-width: 768px)')
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    wide.addEventListener('change', close)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('scroll', onScroll)
+      wide.removeEventListener('change', close)
+    }
   }, [open])
 
   // Remember the header's in-flow height while it is in place.
@@ -107,17 +123,17 @@ export default function Header() {
     <>
       <ScrollProgress />
       <header ref={headerRef} className="relative px-3 pt-3 sm:px-6 sm:pt-6" style={stuck ? { height: flowHeight } : undefined}>
-        <div className={stuck ? 'header-stuck fixed inset-x-0 top-0 z-[60] px-3 pt-2 sm:px-6 sm:pt-3' : ''}>
+        <div className={stuck ? 'header-stuck fixed inset-x-0 top-0 z-[60]' : ''}>
           <div
             className={`bg-white ${
               stuck
-                ? 'rounded-[20px] shadow-[0_1px_2px_rgba(18,23,43,0.06),0_12px_32px_-12px_rgba(27,42,107,0.28)] ring-1 ring-[#E6E9F4] sm:rounded-[24px]'
+                ? 'border-b border-[#E6E9F4] px-3 shadow-[0_10px_30px_-14px_rgba(27,42,107,0.3)] sm:px-6'
                 : 'rounded-t-[28px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(27,42,107,0.18)] sm:rounded-t-[40px]'
             }`}
           >
             <div
               className={`mx-auto flex max-w-[1432px] items-center justify-between gap-4 px-5 sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] xl:px-14 ${
-                stuck ? 'py-2.5 sm:py-3' : 'py-4 sm:py-6'
+                stuck ? 'py-3' : 'py-4 sm:py-6'
               }`}
             >
               <a href="#top" className="justify-self-start font-display text-xl font-semibold whitespace-nowrap text-brand-600 no-underline">
