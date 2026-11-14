@@ -12,7 +12,7 @@ export default function Moments() {
   const items: CarouselItem[] = momentItems.map((m) => ({
     ...m,
     markClass: mark(m.filled),
-    showDate: keep(isFilled(m.date)),
+    showDate: m.date !== '' && keep(isFilled(m.date)), // an empty date is simply left off
     dateMarkClass: mark(isFilled(m.date)),
   }))
   return (

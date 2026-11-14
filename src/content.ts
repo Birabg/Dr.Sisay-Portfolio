@@ -238,9 +238,9 @@ export const moments: Moment[] = [
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
-    title: '[What happened]',
-    caption: '[One line about why it mattered]',
-    date: '[Month Year]',
+    title: 'Completed General Surgery residency',
+    caption: '',
+    date: '', // e.g. 'June 2024'
   },
   {
     src: '/moments/5971783740688547790.webp',
@@ -249,9 +249,9 @@ export const moments: Moment[] = [
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
-    title: '[What happened]',
-    caption: '[One line about why it mattered]',
-    date: '[Month Year]',
+    title: 'Graduation day at Arsi University',
+    caption: '',
+    date: '', // e.g. 'June 2024'
   },
   {
     src: '/moments/5971783740688547795.webp',
@@ -260,9 +260,9 @@ export const moments: Moment[] = [
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
-    title: '[What happened]',
-    caption: '[One line about why it mattered]',
-    date: '[Month Year]',
+    title: 'Becoming a General Surgeon',
+    caption: '',
+    date: '', // e.g. 'June 2024'
   },
 ]
 
