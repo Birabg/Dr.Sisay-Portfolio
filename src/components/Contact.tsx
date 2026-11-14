@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { about, contact, profile, sections } from '../content'
+import { contact, profile, sections } from '../content'
+import { isFilled } from '../lib/filled'
+import { keep, mark, SHOW_PLACEHOLDERS, yearsInPractice, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
 const outlinePill =
   'inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-5 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white/10'
+
+// Solid white pill: used for LinkedIn when there is no email to lead with.
+const primaryPill =
+  'inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-brand-600 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)] transition-colors hover:bg-brand-50'
 
 async function copyText(text: string) {
   try {
@@ -68,12 +74,23 @@ function EmailPill() {
 function ProfileCard() {
   const city = profile.location.split(',')[0].trim()
   return (
-    <div className="rounded-[28px] border border-white/[0.18] bg-white/10 p-7 backdrop-blur-md sm:p-8">
+    <div className="rounded-[28px] border border-white/[0.18] bg-[#121D4D]/30 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-8">
       <div className="flex items-center gap-5">
         {/* Avatar: face crop from the hero cutout */}
         <div aria-hidden="true" className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full bg-[linear-gradient(160deg,#D9DFF6,#9FAEE6)] ring-4 ring-white">
           {profile.photo && (
-            <img src={profile.photo} alt="" loading="lazy" decoding="async" className="absolute top-[-20%] left-[-50%] w-[200%] max-w-none" />
+            <picture>
+              <source srcSet={profile.photoWebpSmall} type="image/webp" />
+              <img
+                src={profile.photo}
+                alt=""
+                width={profile.photoWidth}
+                height={profile.photoHeight}
+                loading="lazy"
+                decoding="async"
+                className="absolute top-[-20%] left-[-50%] h-auto w-[200%] max-w-none"
+              />
+            </picture>
           )}
         </div>
         <div className="min-w-0">
@@ -99,8 +116,10 @@ function ProfileCard() {
           </dd>
         </div>
         <div className="rounded-2xl border border-white/[0.12] bg-white/[0.06] p-4">
-          <dt className="text-xs tracking-[0.1em] text-brand-50 uppercase">{contact.labels.languages}</dt>
-          <dd className="mt-1 font-display text-lg font-semibold text-white">{about.languages.length}</dd>
+          <dt className="text-xs tracking-[0.1em] text-brand-50 uppercase">{contact.labels.experience}</dt>
+          <dd className="mt-1 font-display text-lg font-semibold text-white">
+            {yearsInPractice}+ {contact.labels.years}
+          </dd>
         </div>
       </dl>
     </div>
@@ -120,7 +139,7 @@ export default function Contact() {
 
             <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
               <div className="min-w-0">
-                <Eyebrow light number={sections.contact.number} label={sections.contact.label} />
+                <Eyebrow light number={sectionNo.contact} label={sections.contact.label} />
                 <h2
                   id="contact-title"
                   className="mt-6 font-display text-[clamp(44px,5.4vw,76px)] leading-[1.02] font-light tracking-[-0.02em]"
@@ -129,20 +148,33 @@ export default function Contact() {
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#D5DBF5]">
                   {contact.text}
-                  {contact.replyTime && (
+                  {keep(isFilled(contact.replyTime)) && (
                     <>
                       <br />
-                      <span className="text-white">{contact.replyTime}</span>
+                      <span className={`text-white ${mark(isFilled(contact.replyTime))}`}>{contact.replyTime}</span>
                     </>
                   )}
                 </p>
 
-                {contact.email && <EmailPill />}
+                {isFilled(contact.email) ? (
+                  <EmailPill />
+                ) : (
+                  SHOW_PLACEHOLDERS && (
+                    <p className="is-placeholder mt-10 max-w-xl rounded-[28px] bg-white/10 px-6 py-4 text-base text-white">
+                      Email pill: set contact.email in content.ts (hidden on the live site until then)
+                    </p>
+                  )
+                )}
 
-                <ul className="mt-6 flex flex-wrap gap-3">
+                <ul className={`flex flex-wrap gap-3 ${isFilled(contact.email) ? 'mt-6' : 'mt-10'}`}>
                   {contact.linkedin && (
                     <li>
-                      <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={outlinePill}>
+                      <a
+                        href={contact.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={isFilled(contact.email) ? outlinePill : primaryPill}
+                      >
                         {contact.labels.linkedin}
                         <Icon name="arrowUpRight" size={16} />
                         <span className="sr-only"> {contact.labels.newTab}</span>

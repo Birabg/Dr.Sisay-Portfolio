@@ -1,4 +1,6 @@
 import { about, contact, sections, type StatementSegment } from '../content'
+import { isFilled } from '../lib/filled'
+import { languages, mark, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -37,7 +39,7 @@ export default function About() {
 
       <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
         <Reveal>
-          <Eyebrow id="about-title" asHeading number={sections.about.number} label={sections.about.label} suffix={about.heading} />
+          <Eyebrow id="about-title" asHeading number={sectionNo.about} label={sections.about.label} suffix={about.heading} />
         </Reveal>
 
         <Reveal delay={80}>
@@ -48,9 +50,11 @@ export default function About() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div
+          className={`mt-16 grid gap-6 md:grid-cols-2 lg:mt-20 ${languages.length > 0 ? 'lg:grid-cols-[1.5fr_1fr_1fr]' : 'lg:grid-cols-[1.5fr_1fr]'}`}
+        >
           {/* My story */}
-          <Reveal className="md:col-span-2 lg:col-span-1">
+          <Reveal className={languages.length > 0 ? 'md:col-span-2 lg:col-span-1' : ''}>
             <article className={`${tileBase} relative overflow-hidden border-brand-600 bg-brand-600 p-8 text-white sm:p-10 lg:p-12`}>
               <svg aria-hidden="true" viewBox="0 0 52 40" className="absolute top-8 right-8 w-28 text-white/[0.07]" fill="currentColor">
                 <path d="M0 40V24.6C0 10.9 6.6 2.7 19.7 0l2.4 5.2C15 7.6 11.4 12.1 11.1 18.7h9.6V40H0Zm29.3 0V24.6C29.3 10.9 35.9 2.7 49 0l2.4 5.2c-7.1 2.4-10.7 6.9-11 13.5H50V40H29.3Z" />
@@ -68,18 +72,18 @@ export default function About() {
           </Reveal>
 
           {/* Languages */}
-          {about.languages.length > 0 && (
+          {languages.length > 0 && (
             <Reveal delay={100}>
-              <article className={tileLight}>
+              <article className={`${tileLight} ${mark(isFilled(about.languages))}`}>
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-brand-600 text-white">
                   <Icon name="globe" size={24} />
                 </span>
                 <h3 className={`mt-8 ${tileLabel} text-muted`}>{about.languagesLabel}</h3>
                 <p className="mt-2 font-display text-[34px] leading-tight font-semibold text-ink">
-                  {about.languagesValue} {about.languages.length}
+                  {about.languagesValue} {languages.length}
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {about.languages.map((l) => (
+                  {languages.map((l) => (
                     <li key={l} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-sm text-brand-600">
                       {l}
                     </li>

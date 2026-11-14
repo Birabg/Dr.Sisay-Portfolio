@@ -1,4 +1,6 @@
 import { now, sections } from '../content'
+import { isFilled } from '../lib/filled'
+import { keep, keepFilled, mark, nowItems, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -8,6 +10,15 @@ const firstYear = (s: string) => s.match(/\b(\d{4})\b/)?.[1]
 export default function Now() {
   const { current } = now
   const ghostYear = firstYear(current.since)
+  const updatedFilled = isFilled(now.updated)
+  const textFilled = isFilled(current.text)
+  // Bento: featured card spans two rows only when there are two side cards.
+  const grid =
+    nowItems.length >= 2
+      ? 'lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_auto]'
+      : nowItems.length === 1
+        ? 'lg:grid-cols-[1.25fr_1fr]'
+        : ''
 
   return (
     <section id="now" aria-labelledby="now-title" className="bg-white px-3 sm:px-6">
@@ -17,14 +28,14 @@ export default function Now() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] bg-center [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-56 -left-48 -z-10 h-[640px] w-[640px] rounded-full bg-[#5B73E6] opacity-45 blur-[140px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-48 -bottom-64 -z-10 h-[680px] w-[680px] rounded-full bg-[#3B5BDB] opacity-30 blur-[140px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-[364px] -left-[332px] -z-10 h-[920px] w-[920px] rounded-full bg-[radial-gradient(closest-side,rgba(91,115,230,0.45),rgba(91,115,230,0.16)_55%,transparent)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-[332px] -bottom-[396px] -z-10 h-[960px] w-[960px] rounded-full bg-[radial-gradient(closest-side,rgba(59,91,219,0.3),rgba(59,91,219,0.1)_55%,transparent)]" />
 
         <div className="mx-auto max-w-[1432px] px-5 py-20 sm:px-10 sm:py-24 lg:py-[140px] xl:px-14">
           {/* Header row */}
           <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <Eyebrow light number={sections.now.number} label={sections.now.label} />
+              <Eyebrow light number={sectionNo.now} label={sections.now.label} />
               <h2
                 id="now-title"
                 className="mt-6 font-display text-[clamp(40px,4.4vw,64px)] leading-[1.05] font-light tracking-[-0.02em] text-white"
@@ -35,8 +46,8 @@ export default function Now() {
                 </span>
               </h2>
             </div>
-            {now.updated && (
-              <p className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-[#C3CBEB] backdrop-blur-md md:self-auto">
+            {keep(updatedFilled) && (
+              <p className={`inline-flex items-center gap-2.5 self-start rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-sm text-[#E4E8FB] backdrop-blur-md md:self-auto ${mark(updatedFilled)}`}>
                 <span aria-hidden="true" className="now-dot h-2 w-2 rounded-full bg-emerald-400" />
                 {now.updatedLabel} {now.updated}
               </p>
@@ -44,9 +55,9 @@ export default function Now() {
           </Reveal>
 
           {/* Bento */}
-          <div className="mt-14 grid grid-cols-1 gap-6 lg:mt-20 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_auto]">
+          <div className={`mt-14 grid grid-cols-1 gap-6 lg:mt-20 ${grid}`}>
             {/* Featured: current role */}
-            <Reveal className="lg:row-span-2">
+            <Reveal className={nowItems.length >= 2 ? 'lg:row-span-2' : ''}>
               <article className="relative isolate flex h-full flex-col overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#F7F8FD,#E4E9FB)] p-8 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] sm:p-10 lg:p-12">
                 {ghostYear && (
                   <span
@@ -76,7 +87,9 @@ export default function Now() {
                     {now.atLabel} {current.place}
                   </span>
                 </h3>
-                {current.text && <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-body">{current.text}</p>}
+                {keep(textFilled) && (
+                  <p className={`mt-5 max-w-[34rem] text-[17px] leading-relaxed text-body ${mark(textFilled)}`}>{current.text}</p>
+                )}
 
                 <ul className="mt-8 flex flex-wrap gap-2.5 lg:mt-auto lg:pt-10">
                   {current.location && (
@@ -100,21 +113,21 @@ export default function Now() {
             </Reveal>
 
             {/* Glass cards */}
-            {now.items.map((item, i) => (
+            {nowItems.map((item, i) => (
               <Reveal key={item.label} delay={120 + i * 120}>
-                <article className="h-full rounded-[28px] border border-white/10 bg-white/5 p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-colors duration-300 hover:border-white/25 sm:p-9">
+                <article className={`flex h-full flex-col rounded-[28px] border border-white/10 bg-white/5 p-8 ${mark(item.filled)} shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-colors duration-300 hover:border-white/25 sm:p-9`}>
                   <div className="flex items-center gap-4">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15">
                       <Icon name={item.icon} size={22} />
                     </span>
-                    <p className="text-xs font-medium tracking-[0.12em] text-[#C3CBEB] uppercase">{item.label}</p>
+                    <p className="text-xs font-medium tracking-[0.12em] text-[#DCE2FA] uppercase">{item.label}</p>
                   </div>
                   <h3 className="mt-7 font-display text-[clamp(26px,2.2vw,30px)] leading-tight font-medium text-white">{item.title}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-[#C3CBEB]">{item.text}</p>
-                  {item.tags && item.tags.length > 0 && (
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                      {item.tags.map((t, j) => (
-                        <li key={`${t}-${j}`} className="rounded-full border border-white/15 px-3 py-1 text-xs text-[#DCE2FA]">
+                  <p className="mt-3 text-base leading-relaxed text-[#E4E8FB]">{item.text}</p>
+                  {keepFilled(item.tags).length > 0 && (
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                      {keepFilled(item.tags).map((t, j) => (
+                        <li key={`${t}-${j}`} className={`rounded-full border border-white/20 px-3 py-1 text-[13px] text-[#E4E8FB] ${mark(isFilled(t))}`}>
                           {t}
                         </li>
                       ))}

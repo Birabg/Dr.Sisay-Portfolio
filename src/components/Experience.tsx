@@ -1,5 +1,6 @@
 import { contact, experience, experienceIntro, sections, type ExperienceItem, type ExperienceRole } from '../content'
-import { earliest, formatDuration, formatMonth, fullYearsSince, monthsBetween } from '../lib/dates'
+import { formatDuration, formatMonth, monthsBetween } from '../lib/dates'
+import { yearsInPractice as years, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -37,7 +38,7 @@ function Monogram({ short, light = false, size = 56 }: { short: string; light?: 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className={`flex flex-col-reverse rounded-2xl border border-[#E6E9F4] bg-white p-4 ${cardShadow}`}>
-      <dt className="mt-2 text-xs leading-snug text-muted">{label}</dt>
+      <dt className="mt-2 text-sm leading-snug text-muted">{label}</dt>
       <dd className="font-display text-[32px] leading-none font-semibold text-brand-600">{value}</dd>
     </div>
   )
@@ -124,7 +125,7 @@ function OrgCard({ item }: { item: ExperienceItem }) {
           )}
         </div>
         {isCurrent && (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E7F6EE] px-3 py-1 text-xs font-medium text-[#146C43]">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E7F6EE] px-3 py-1 text-[13px] font-medium text-[#146C43]">
             <span aria-hidden="true" className="now-dot h-2 w-2 rounded-full bg-[#1F9D61]" />
             {experienceIntro.presentLabel}
           </span>
@@ -180,8 +181,6 @@ export default function Experience() {
   const list = experience.filter((e) => !e.highlight)
 
   const allRoles = experience.flatMap((e) => e.roles)
-  const first = earliest(allRoles.map((r) => r.start))
-  const years = first ? fullYearsSince(first) : 0
   const currentCount = allRoles.filter((r) => r.end === null).length
 
   return (
@@ -190,7 +189,7 @@ export default function Experience() {
         {/* Left: intro, stats, featured credential (sticky on desktop) */}
         <div className="lg:sticky lg:top-[120px] lg:col-span-5 lg:self-start">
           <Reveal>
-            <Eyebrow number={sections.experience.number} label={sections.experience.label} />
+            <Eyebrow number={sectionNo.experience} label={sections.experience.label} />
             <h2
               id="experience-title"
               className="mt-6 font-display text-[clamp(40px,4.4vw,64px)] leading-[1.05] font-light tracking-[-0.02em] text-ink"

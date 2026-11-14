@@ -17,13 +17,14 @@ function useMediaQuery(query: string) {
 type DragState = { id: number; x: number; y: number; t: number; dx: number; axis: 'x' | 'y' | null }
 
 /**
- * Index, autoplay and drag logic for an infinite "center mode" carousel.
- * - `position` is an unbounded virtual index (so wrapping animates the short way);
- *   `index` is the real item index.
+ * Index, autoplay and drag logic for a "center mode" carousel.
+ * - loop: `position` is an unbounded virtual index (so wrapping animates the short way).
+ *   No loop: `position` is the real index, clamped to the ends (autoplay rewinds to the start).
+ * - `index` is always the real item index.
  * - Autoplay is driven by the progress bar: when its CSS animation ends, call `next()`.
  *   `playing` says whether that animation should run.
  */
-export function useCarousel(count: number, { held = false }: { held?: boolean } = {}) {
+export function useCarousel(count: number, { held = false, loop = true }: { held?: boolean; loop?: boolean } = {}) {
   const [position, setPosition] = useState(0)
   const index = count ? mod(position, count) : 0
 
@@ -41,19 +42,25 @@ export function useCarousel(count: number, { held = false }: { held?: boolean } 
 
   const playing = autoplay && !userPaused && !hovered && !focused && !pageHidden && onScreen && !dragging && !held
 
-  const next = useCallback(() => setPosition((p) => p + 1), [])
-  const prev = useCallback(() => setPosition((p) => p - 1), [])
-  /** Go to a real item index, travelling the shortest way round. */
+  const clamp = useCallback((p: number) => (loop ? p : Math.min(count - 1, Math.max(0, p))), [loop, count])
+  const next = useCallback(() => setPosition((p) => clamp(p + 1)), [clamp])
+  const prev = useCallback(() => setPosition((p) => clamp(p - 1)), [clamp])
+  /** Autoplay step: forward, rewinding to the first slide at the end when not looping. */
+  const advance = useCallback(() => setPosition((p) => (loop ? p + 1 : (p + 1) % count)), [loop, count])
+  /** Go to a real item index (the shortest way round when looping). */
   const goTo = useCallback(
     (target: number) =>
       setPosition((p) => {
+        if (!loop) return clamp(target)
         let delta = mod(target - mod(p, count), count)
         if (delta > count / 2) delta -= count
         return p + delta
       }),
-    [count],
+    [count, loop, clamp],
   )
-  const goBy = useCallback((delta: number) => setPosition((p) => p + delta), [])
+  const goBy = useCallback((delta: number) => setPosition((p) => clamp(p + delta)), [clamp])
+  const atStart = !loop && position <= 0
+  const atEnd = !loop && position >= count - 1
 
   // Page visibility
   useEffect(() => {
@@ -107,9 +114,11 @@ export function useCarousel(count: number, { held = false }: { held?: boolean } 
       }
       if (d.axis !== 'x') return
       d.dx = dx
-      // Rubber band: movement gets heavier the further you pull.
+      // Rubber band: movement gets heavier the further you pull, and much heavier
+      // past the first/last slide when not looping.
       const w = e.currentTarget.clientWidth || 1
-      setDragX(dx / (1 + Math.abs(dx) / w))
+      const pastEdge = !loop && ((dx > 0 && position <= 0) || (dx < 0 && position >= count - 1))
+      setDragX((pastEdge ? dx / 3 : dx) / (1 + Math.abs(dx) / w))
     },
     onPointerUp: (e: ReactPointerEvent<HTMLElement>) => endDrag(e, false),
     onPointerCancel: (e: ReactPointerEvent<HTMLElement>) => endDrag(e, true),
@@ -142,8 +151,12 @@ export function useCarousel(count: number, { held = false }: { held?: boolean } 
   return {
     position,
     index,
+    loop,
+    atStart,
+    atEnd,
     next,
     prev,
+    advance,
     goTo,
     goBy,
     autoplay,

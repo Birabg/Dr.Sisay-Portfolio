@@ -3,24 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dr. Sisay Girma — Surgeon</title>
-    <meta name="description" content="Dr. Sisay Girma, M.D., General Surgeon in Arsi Negelle, Ethiopia. Associate Fellow of the American College of Surgeons, ATLS instructor, ACLS and FLS certified. Interested in HPB and minimal access surgery." />
+    <title>Dr. Sisay Girma — General Surgeon, Arsi Negelle</title>
+    <meta
+      name="description"
+      content="Dr. Sisay Girma is a general surgeon and Chief Clinical Director at NAGHMC in Arsi Negelle, Ethiopia. Associate Fellow of the American College of Surgeons; ATLS instructor."
+    />
     <meta name="theme-color" content="#EEF0F5" />
+    <link rel="canonical" href="__SITE_URL__/" />
 
-    <!-- Link previews (Telegram, WhatsApp, LinkedIn). Add public/og-image.jpg (1200×630) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dr. Sisay Girma — Surgeon" />
-    <meta property="og:description" content="General Surgeon, Arsi Negelle, Ethiopia." />
-    <meta property="og:image" content="/og-image.jpg" />
+    <!-- Open Graph / Twitter (link previews). __SITE_URL__ is filled from src/site.ts at build time. -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Dr. Sisay Girma" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Dr. Sisay Girma — General Surgeon, Arsi Negelle" />
+    <meta
+      property="og:description"
+      content="General surgeon and Chief Clinical Director at NAGHMC, Arsi Negelle, Ethiopia. Associate Fellow of the American College of Surgeons."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dr. Sisay Girma, General Surgeon, Arsi Negelle, Ethiopia" />
+    <meta property="profile:first_name" content="Sisay" />
+    <meta property="profile:last_name" content="Girma" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dr. Sisay Girma — General Surgeon, Arsi Negelle" />
+    <meta name="twitter:description" content="General surgeon and Chief Clinical Director at NAGHMC, Arsi Negelle, Ethiopia." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Dr. Sisay Girma, General Surgeon, Arsi Negelle, Ethiopia" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Hero photo: fetched first (the <picture> in Hero.tsx picks the same WebP) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;1,400&family=Urbanist:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/doctor-540.webp 540w, /doctor.webp 718w"
+      imagesizes="(min-width: 1024px) 470px, (min-width: 768px) 365px, 292px"
+      fetchpriority="high"
     />
+    <!-- JSON-LD -->
   </head>
   <body>
     <div id="root"></div>

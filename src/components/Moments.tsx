@@ -1,10 +1,20 @@
-import { moments, momentsIntro, sections } from '../content'
-import Carousel from './Carousel'
+import { momentsIntro, sections } from '../content'
+import { isFilled } from '../lib/filled'
+import { keep, mark, momentItems, sectionNo } from '../lib/visible'
+import Carousel, { type CarouselItem } from './Carousel'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
 export default function Moments() {
-  if (!moments.length) return null
+  // Slides whose title/caption are still placeholders are hidden (shown marked in dev).
+  // With no slides left, the whole section (and its nav link) disappears.
+  if (!momentItems.length) return null
+  const items: CarouselItem[] = momentItems.map((m) => ({
+    ...m,
+    markClass: mark(m.filled),
+    showDate: keep(isFilled(m.date)),
+    dateMarkClass: mark(isFilled(m.date)),
+  }))
   return (
     <section id="moments" aria-labelledby="moments-title" className="relative isolate overflow-hidden bg-white">
       {/* Dot-grid texture and a soft periwinkle glow behind the carousel */}
@@ -19,7 +29,7 @@ export default function Moments() {
 
       <div className="mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
         <Reveal className="text-center">
-          <Eyebrow center number={sections.moments.number} label={sections.moments.label} />
+          <Eyebrow center number={sectionNo.moments} label={sections.moments.label} />
           <h2
             id="moments-title"
             className="mt-6 font-display text-[clamp(40px,4.4vw,64px)] leading-[1.05] font-light tracking-[-0.02em] text-ink"
@@ -30,7 +40,7 @@ export default function Moments() {
         </Reveal>
 
         <Reveal delay={120} className="mt-14 lg:mt-20">
-          <Carousel items={moments} labels={momentsIntro} />
+          <Carousel items={items} labels={momentsIntro} />
         </Reveal>
       </div>
     </section>

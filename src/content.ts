@@ -1,6 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 //  ALL of the site's text lives here.
-//  Replace every [bracketed] value with real details.
+//  Anything still in [brackets] (or an example.com address) is a
+//  placeholder: it is hidden on the live site and shown with a dashed
+//  "placeholder" outline in dev (npm run dev). See PLACEHOLDERS.md.
 //  Leave a field as '' to hide it.
 // ─────────────────────────────────────────────────────────────
 
@@ -15,6 +17,14 @@ export const profile = {
   headlineAccent: 'one patient at a time',
   // Short subtitle under the headline. Keep it to ~90 characters (2 lines).
   intro: 'General surgeon at NAGHMC, Arsi Negelle, with a strong interest in HPB and minimal access surgery.',
+  // Career goal: the ONE source for this message. Shown in full in Now
+  // ("Working on") and as the short status on the Contact card.
+  goal: {
+    title: 'Subspecialty training',
+    text: 'Pursuing a fellowship in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS).',
+    short: 'Seeking HPB or MAS subspecialty training',
+    tags: ['HPB Surgery', 'Minimal Access Surgery'],
+  },
   // Quote shown on the right of the hero (below the text on tablet/mobile).
   // Leave quote as '' to hide it.
   quote:
@@ -22,7 +32,10 @@ export const profile = {
   quoteAuthor: 'Dr. Sisay Girma',
   // Transparent-background PNG in /public, cropped so the coat touches the
   // bottom edge. Leave '' to show a placeholder.
-  photo: '/doctor.png',
+  photo: '/doctor.png', // PNG fallback
+  photoWebp: '/doctor.webp', // 718px wide
+  photoWebpMedium: '/doctor-540.webp', // 540px wide (phones)
+  photoWebpSmall: '/doctor-360.webp', // used for the small Contact avatar
   photoWidth: 718,
   photoHeight: 1380,
   photoAlt:
@@ -59,14 +72,14 @@ export const heroBadges: HeroBadge[] = [
   { icon: 'stethoscope', title: 'ATLS Instructor', text: 'ACLS · FLS certified' },
 ]
 
-// Numbered section eyebrows: "01 ── ABOUT · Why I became a doctor".
+// Section eyebrows: "01 ── ABOUT · Who I am". Numbers are automatic (hidden sections leave no gap).
 export const sections = {
-  about: { number: '01', label: 'About' },
-  journey: { number: '02', label: 'Journey' },
-  experience: { number: '03', label: 'Experience' },
-  moments: { number: '04', label: 'Proud moments' },
-  now: { number: '05', label: 'Now' },
-  contact: { number: '06', label: 'Contact' },
+  about: { label: 'About' },
+  journey: { label: 'Journey' },
+  experience: { label: 'Experience' },
+  moments: { label: 'Proud moments' },
+  now: { label: 'Now' },
+  contact: { label: 'Contact' },
 }
 
 // Statement styles: 'normal' | 'bold' (semibold navy) |
@@ -78,16 +91,16 @@ export const about = {
   statement: [
     { text: "I'm ", style: 'normal' },
     { text: 'Dr. Sisay Girma', style: 'bold' },
-    { text: ', a general surgeon trained at the University of Gondar and Arsi University, now preparing for ', style: 'normal' },
-    { text: 'subspecialty training in HPB or Minimal Access Surgery', style: 'highlight' },
-    { text: ' — because every patient deserves ', style: 'muted' },
+    { text: ', a general surgeon trained at the University of Gondar and Arsi University, now ', style: 'normal' },
+    { text: 'leading clinical care at NAGHMC', style: 'highlight' },
+    { text: ', where every patient deserves ', style: 'muted' },
     { text: 'surgical excellence', style: 'bold' },
     { text: '.', style: 'normal' },
   ] as StatementSegment[],
   storyLabel: 'My story',
   paragraphs: [
     'I am a medical doctor and General Surgeon with a solid academic and clinical background. I earned my Doctor of Medicine (MD) degree from the University of Gondar and served as a lecturer at Madda Walabu University. I then pursued and successfully completed a residency in General Surgery at Arsi University.',
-    'I am now seeking to advance my career through subspecialty training in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS), areas in which I have a strong clinical interest and long-term commitment.',
+    'Today I serve as General Surgery Faculty and Chief Clinical Director at Negele Arsi General Hospital and Medical College (NAGHMC) in Arsi Negelle, where I operate, teach and lead clinical services.',
   ],
   languagesLabel: 'Languages',
   languagesValue: 'Speaks', // shown as "Speaks 3" (the number is counted from the list)
@@ -187,19 +200,19 @@ export const experience: ExperienceItem[] = [
 ]
 
 // ── Proud moments (image carousel) ───────────────────────────────────
-// Photos live in /public. srcSmall is used for small screens; both point to the
-// original for now (no image optimiser installed). `focus` is the CSS
-// object-position used when the photo is cropped to the 16:10 slide.
+// src / srcSmall are WebP (853px / 480px wide) in /public/moments; fallback is the
+// original JPEG. width/height are the original's pixel size (sets the frame shape:
+// portrait photos get a 4:5 frame). A slide is hidden until its title is filled in.
 export type Moment = {
   src: string
   srcSmall: string
+  fallback: string
   width: number
   height: number
   alt: string // describes only what is visible
   title: string
   caption: string
   date: string
-  focus?: string
 }
 
 export const momentsIntro = {
@@ -219,37 +232,37 @@ export const momentsIntro = {
 
 export const moments: Moment[] = [
   {
-    src: '/5971783740688547788.jpg',
-    srcSmall: '/5971783740688547788.jpg',
+    src: '/moments/5971783740688547788.webp',
+    srcSmall: '/moments/5971783740688547788-480.webp',
+    fallback: '/5971783740688547788.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
     title: '[What happened]',
     caption: '[One line about why it mattered]',
     date: '[Month Year]',
-    focus: '50% 18%',
   },
   {
-    src: '/5971783740688547790.jpg',
-    srcSmall: '/5971783740688547790.jpg',
+    src: '/moments/5971783740688547790.webp',
+    srcSmall: '/moments/5971783740688547790-480.webp',
+    fallback: '/5971783740688547790.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
     title: '[What happened]',
     caption: '[One line about why it mattered]',
     date: '[Month Year]',
-    focus: '50% 28%',
   },
   {
-    src: '/5971783740688547795.jpg',
-    srcSmall: '/5971783740688547795.jpg',
+    src: '/moments/5971783740688547795.webp',
+    srcSmall: '/moments/5971783740688547795-480.webp',
+    fallback: '/5971783740688547795.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay Girma in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
     title: '[What happened]',
     caption: '[One line about why it mattered]',
     date: '[Month Year]',
-    focus: '50% 34%',
   },
 ]
 
@@ -274,13 +287,7 @@ export const now = {
   sinceLabel: 'Since', // shown as "Since [Year]"
   atLabel: 'at', // shown before current.place
   items: [
-    {
-      label: 'Working on',
-      icon: 'flask',
-      title: 'Subspecialty training',
-      text: 'Pursuing a fellowship in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS).',
-      tags: ['HPB Surgery', 'Minimal Access Surgery'],
-    },
+    { label: 'Working on', icon: 'flask', ...profile.goal }, // from profile.goal
     {
       label: 'Currently learning',
       icon: 'book',
@@ -299,9 +306,9 @@ export const contact = {
   email: 'name@example.com',
   linkedin: 'https://www.linkedin.com/in/sisay-girma-feyisa-6b539419a/',
   telegram: '', // e.g. 'https://t.me/username'
-  // Put the CV in /public as cv.pdf. Set to '' to hide the button.
-  cv: '/cv.pdf',
-  status: 'Seeking HPB or MAS subspecialty training', // shown with a green dot on the profile card; '' hides it
+  // Put the CV in /public as cv.pdf, then set cv: '/cv.pdf'. '' hides the buttons.
+  cv: '',
+  status: profile.goal.short, // shown with a green dot on the profile card; '' hides it
   labels: {
     copy: 'Copy',
     copied: 'Copied',
@@ -313,7 +320,8 @@ export const contact = {
     newTab: '(opens in a new tab)',
     basedIn: 'Based in',
     country: 'ET', // shown as "[City], ET"
-    languages: 'Languages',
+    experience: 'Experience', // shown as "9+ yrs", computed from `experience`
+    years: 'yrs',
   },
 }
 

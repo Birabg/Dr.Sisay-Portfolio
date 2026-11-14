@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 96px; /* clears the compact sticky header */
 }
 
 body {
@@ -60,16 +60,27 @@ body {
 }
 
 /* Journey: pulsing "Now" dot */
+/* Live "now" dot: a ring that grows and fades (transform + opacity only, GPU-composited) */
 @keyframes now-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+    transform: scale(1);
+    opacity: 0.55;
   }
   80%,
   100% {
-    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+    transform: scale(3);
+    opacity: 0;
   }
 }
 .now-dot {
+  position: relative;
+}
+.now-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(52 211 153);
   animation: now-pulse 1.8s ease-out infinite;
 }
 
@@ -109,13 +120,12 @@ body {
   translate: calc(var(--px, 0) * 20px) calc(var(--py, 0) * 20px);
 }
 
+/* Photo rises without fading (it can be the LCP element, so it is never invisible) */
 @keyframes hero-photo-in {
   from {
-    opacity: 0;
     transform: translateY(40px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -183,7 +193,7 @@ body {
     transform: none;
     transition: none;
   }
-  .now-dot,
+  .now-dot::after,
   .mouse-wheel,
   .anim-photo,
   .anim-circle,
@@ -194,76 +204,24 @@ body {
   }
 }
 
-/* ── Stethoscope cursor (public/cursors). Hotspot = chest-piece centre. ── */
-@media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: url('/cursors/stethoscope.svg') 9 9, auto;
-  }
-  :is(a, button, summary, label, [role='button']):not(:disabled) {
-    cursor: url('/cursors/stethoscope-hover.svg') 9 9, pointer;
-  }
-  :is(input, textarea, [contenteditable='true']) {
-    cursor: text;
-  }
-}
-
-/* Click ripple (ClickRipple.tsx): two quick rings, like a heartbeat */
-.click-ripple {
-  position: fixed;
-  z-index: 9999;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-.click-ripple::before,
-.click-ripple::after {
-  content: '';
-  position: absolute;
-  left: -22px;
-  top: -22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  border: 2px solid rgb(142 162 245 / 0.9);
-  box-shadow: 0 0 12px rgb(142 162 245 / 0.5);
-  opacity: 0;
-  animation: click-ripple 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-}
-.click-ripple::after {
-  animation-delay: 0.16s;
-}
-@keyframes click-ripple {
-  0% {
-    opacity: 1;
-    scale: 0.2;
-  }
-  100% {
-    opacity: 0;
-    scale: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .click-ripple {
-    display: none;
-  }
-}
-
 /* ── Carousel (Carousel.tsx) ── */
 .carousel-stage {
-  --peek: 0.95;
+  --peek: 0.97;
 }
 @media (min-width: 640px) {
   .carousel-stage {
-    --peek: 0.98;
+    --peek: 1;
   }
 }
 .carousel-slide {
   transform: translateX(calc(var(--rel) * var(--peek) * 100% + var(--drag, 0px))) scale(var(--scale));
   transition:
     transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+.carousel-caption {
+  transition: opacity 450ms ease;
 }
 .carousel-stage.is-dragging .carousel-slide {
   transition: none;
@@ -300,5 +258,62 @@ body {
   }
   .carousel-fade {
     animation-duration: 250ms;
+  }
+  .carousel-caption {
+    transition-duration: 200ms;
+  }
+}
+
+/* Dev-only marker for unfilled placeholder content (src/lib/visible.ts). Never rendered in production. */
+.is-placeholder {
+  outline: 1.5px dashed #d97706;
+  outline-offset: 3px;
+}
+.is-placeholder:not(.absolute, .fixed, .sticky) {
+  position: relative;
+}
+.is-placeholder::after {
+  content: 'placeholder';
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  z-index: 5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #b45309;
+  color: #fff;
+  font: 600 10px/1.5 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Compact sticky header slides in after the hero */
+.header-stuck {
+  animation: header-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes header-in {
+  from {
+    transform: translateY(-110%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-stuck {
+    animation: none;
+  }
+}
+
+/* Hero entrance: transform only (never hidden), so the LCP headline paints immediately */
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
   }
 }

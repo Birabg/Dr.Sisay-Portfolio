@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { contact, heroBadges, profile, ui } from '../content'
 import Icon from './Icon'
 import Reveal from './Reveal'
@@ -20,6 +20,18 @@ function Quote() {
         <span className="mt-4 block text-sm font-medium text-ink">{profile.quoteAuthor}</span>
       </figcaption>
     </figure>
+  )
+}
+
+/* ── Entrance ───────────────────────────────────────── */
+
+/** Above-the-fold entrance: a CSS rise (transform only, never hidden), so the
+ * headline paints straight away for LCP. Off for reduced motion. */
+function Rise({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <div className={`hero-rise ${className}`} style={{ animationDelay: `${delay}ms` }}>
+      {children}
+    </div>
   )
 }
 
@@ -73,6 +85,9 @@ function useParallax(ref: RefObject<HTMLElement | null>) {
 // Badge positions around the photo (xl+), relative to the full photo box.
 const badgePositions = ['top-[23%] left-0', 'top-[64%] -right-[12%]', 'top-[70%] -left-[16%]']
 
+// Rendered photo width per breakpoint (height-driven): matches photoHeight below and the preload in index.html.
+const HERO_SIZES = '(min-width: 1024px) 470px, (min-width: 768px) 365px, 292px'
+
 // Photo height per breakpoint. Width follows from the image's aspect ratio.
 const photoHeight = 'h-[min(135vw,560px)] md:h-[clamp(520px,64vh,700px)] lg:h-[clamp(560px,86vh,900px)]'
 
@@ -111,11 +126,11 @@ export default function Hero() {
             {/* Text */}
             <div className="relative z-20 self-center pt-6 pb-10 @container sm:pt-8 md:col-start-1 md:row-start-1 md:pt-12 md:pb-8 lg:row-start-2 lg:self-start lg:py-8">
               {profile.role && (
-                <Reveal delay={250}>
+                <Rise delay={250}>
                   <p className="text-base text-muted italic">{profile.role}</p>
-                </Reveal>
+                </Rise>
               )}
-              <Reveal delay={330}>
+              <Rise delay={330}>
                 <h1
                   id="hero-title"
                   className="mt-4 font-display text-[clamp(2.25rem,9.5vw,3rem)] leading-[1.02] font-light tracking-[-0.02em] text-balance text-ink md:text-[clamp(2.5rem,5.4vw,3.5rem)] lg:text-[clamp(40px,min(5.6vw,10.9cqi),92px)] lg:whitespace-nowrap"
@@ -123,13 +138,13 @@ export default function Hero() {
                   {profile.headline}{' '}
                   <span className="font-normal text-brand-600 lg:block">{profile.headlineAccent}</span>
                 </h1>
-              </Reveal>
+              </Rise>
               {profile.intro && (
-                <Reveal delay={410}>
+                <Rise delay={410}>
                   <p className="mt-6 max-w-[28rem] text-base leading-relaxed text-muted sm:text-[17px]">{profile.intro}</p>
-                </Reveal>
+                </Rise>
               )}
-              <Reveal delay={490}>
+              <Rise delay={490}>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href="#journey"
@@ -158,7 +173,7 @@ export default function Hero() {
                     </a>
                   )}
                 </div>
-              </Reveal>
+              </Rise>
             </div>
 
             {/* Photo with depth layers; its lower part extends down through the navy band */}
@@ -167,7 +182,7 @@ export default function Hero() {
                 {/* Back layers, sized against the full photo box (incl. the part in the band) */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 aspect-[718/1380]">
                   {/* 1 · soft glow */}
-                  <div className="absolute top-[34%] left-1/2 -mt-[95%] -ml-[95%] aspect-square w-[190%] rounded-full bg-[radial-gradient(closest-side,rgba(184,194,236,0.75),rgba(184,194,236,0.28)_45%,transparent_72%)] blur-2xl" />
+                  <div className="absolute top-[34%] left-1/2 -mt-[95%] -ml-[95%] aspect-square w-[190%] rounded-full bg-[radial-gradient(closest-side,rgba(184,194,236,0.75),rgba(184,194,236,0.28)_45%,transparent_72%)]" />
                   {/* 3 · outline rings */}
                   <div className="depth-ring absolute top-[40%] left-1/2 -mt-[70%] -ml-[70%] aspect-square w-[140%] rounded-full border border-brand-600/15" />
                   <div className="depth-ring absolute top-[40%] left-1/2 -mt-[79%] -ml-[79%] aspect-square w-[158%]">
@@ -189,6 +204,12 @@ export default function Hero() {
 
                 {/* 4 · photo */}
                 {profile.photo ? (
+                  <picture className="contents">
+                    <source
+                      type="image/webp"
+                      srcSet={`${profile.photoWebpMedium} 540w, ${profile.photoWebp} 718w`}
+                      sizes={HERO_SIZES}
+                    />
                   <img
                     src={profile.photo}
                     alt={profile.photoAlt}
@@ -198,6 +219,7 @@ export default function Hero() {
                     decoding="async"
                     className={`depth-photo anim-photo relative -mb-[calc(var(--band)+2px)] block w-auto max-w-none select-none drop-shadow-[0_40px_60px_rgba(27,42,107,0.28)] ${photoHeight}`}
                   />
+                  </picture>
                 ) : (
                   <div
                     role="img"
@@ -219,7 +241,7 @@ export default function Hero() {
                       <li key={`${b.title}-${i}`} className={`depth-badge absolute ${badgePositions[i]}`}>
                         <div className="anim-badge" style={{ '--delay': `${750 + i * 140}ms` } as CSSProperties}>
                           <div
-                            className="anim-float flex w-max max-w-[15rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 shadow-[0_20px_40px_-12px_rgba(27,42,107,0.25),0_2px_6px_rgba(27,42,107,0.06)] backdrop-blur-md"
+                            className="anim-float flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 shadow-[0_20px_40px_-12px_rgba(27,42,107,0.25),0_2px_6px_rgba(27,42,107,0.06)] backdrop-blur-md"
                             style={{ '--float-dur': `${5 + i}s`, '--float-delay': `${-i * 1.7}s` } as CSSProperties}
                           >
                             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
@@ -227,7 +249,7 @@ export default function Hero() {
                             </span>
                             <span className="min-w-0 leading-snug">
                               <span className="block text-sm font-medium text-ink">{b.title}</span>
-                              <span className="block text-xs text-body">{b.text}</span>
+                              <span className="block text-sm text-body">{b.text}</span>
                             </span>
                           </div>
                         </div>
@@ -253,14 +275,14 @@ export default function Hero() {
 
             {/* Quote: right column on desktop (top aligned with the headline), under the text on tablet */}
             {profile.quote && (
-              <Reveal
+              <Rise
                 className={`relative z-20 hidden pb-14 md:col-start-1 md:row-start-2 md:block md:max-w-sm md:pr-10 lg:col-start-3 lg:pr-0 lg:row-start-2 lg:self-start lg:pb-8 ${
                   profile.role ? 'lg:pt-[calc(2.5rem+2rem)]' : 'lg:pt-8'
                 }`}
                 delay={570}
               >
                 <Quote />
-              </Reveal>
+              </Rise>
             )}
           </div>
         </div>

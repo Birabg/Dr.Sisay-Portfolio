@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { footer, profile, ui } from '../content'
+import { footer, profile } from '../content'
+import { navItems } from '../lib/visible'
 import Icon from './Icon'
 
 /** Scales the text so it exactly fills its container on one line (capped). */
@@ -14,11 +15,19 @@ function useFitText(max = 240) {
       const ratio = box.clientWidth / el.scrollWidth
       el.style.fontSize = `${Math.min(max, Math.floor(100 * ratio * 0.98))}px`
     }
-    fit()
-    const ro = new ResizeObserver(fit)
+    // ResizeObserver fires once on observe, so no synchronous measure on mount.
+    let raf = 0
+    const schedule = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(fit)
+    }
+    const ro = new ResizeObserver(schedule)
     ro.observe(box)
-    document.fonts?.ready.then(fit)
-    return () => ro.disconnect()
+    document.fonts?.ready.then(schedule)
+    return () => {
+      ro.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [max])
   return ref
 }
@@ -46,7 +55,7 @@ export default function Footer() {
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {ui.nav.map((l) => (
+              {navItems.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="transition-colors hover:text-brand-600">
                     {l.label}

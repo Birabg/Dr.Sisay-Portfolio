@@ -8,7 +8,6 @@ import Now from './components/Now'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { PageSwooshes } from './components/Swooshes'
-import ClickRipple from './components/ClickRipple'
 
 export default function App() {
   return (
@@ -31,7 +30,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <ClickRipple />
     </div>
   )
 }

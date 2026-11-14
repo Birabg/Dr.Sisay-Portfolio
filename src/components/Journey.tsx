@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { journey, journeyIntro, sections } from '../content'
+import { journeyIntro, sections } from '../content'
+import { journeyItems, mark, SHOW_PLACEHOLDERS, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -64,8 +65,7 @@ function useTimelineProgress() {
       schedule()
     }
 
-    measure()
-    update()
+    // First measure happens in the ResizeObserver callback (fires on observe), not during commit.
     const ro = new ResizeObserver(remeasure)
     ro.observe(wrap)
     window.addEventListener('scroll', schedule, { passive: true })
@@ -85,6 +85,9 @@ function useTimelineProgress() {
 
 export default function Journey() {
   const { wrapRef, trackRef, fillRef, nodeRefs, active } = useTimelineProgress()
+  // Short timelines (fewer than 4 items) sit closer together.
+  const compact = journeyItems.length < 4
+  if (!journeyItems.length) return null
 
   return (
     <section id="journey" aria-labelledby="journey-title" className="relative overflow-hidden bg-white">
@@ -96,7 +99,7 @@ export default function Journey() {
 
       <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow center number={sections.journey.number} label={sections.journey.label} />
+          <Eyebrow center number={sectionNo.journey} label={sections.journey.label} />
           <h2
             id="journey-title"
             className="mt-6 font-display text-[clamp(40px,4.4vw,64px)] leading-[1.05] font-light tracking-[-0.02em] text-ink"
@@ -106,7 +109,7 @@ export default function Journey() {
           {journeyIntro.subtitle && <p className="mt-5 text-lg leading-relaxed text-muted">{journeyIntro.subtitle}</p>}
         </Reveal>
 
-        <div ref={wrapRef} className="relative mt-16 lg:mt-24">
+        <div ref={wrapRef} className={`relative ${compact ? 'mt-12 lg:mt-16' : 'mt-16 lg:mt-24'}`}>
           {/* Centre line + scroll progress fill (positioned from the first to the last node in JS) */}
           <div ref={trackRef} aria-hidden="true" className="absolute left-[10px] w-0.5 bg-[#E6E9F4] lg:left-[calc(50%-1px)]" />
           <div
@@ -116,10 +119,10 @@ export default function Journey() {
             className="absolute left-[10px] w-0.5 origin-top bg-[linear-gradient(to_bottom,#B8C2EC,#1B2A6B)] shadow-[0_0_12px_rgba(27,42,107,0.35)] will-change-transform lg:left-[calc(50%-1px)]"
           />
 
-          <ol className="space-y-8 lg:space-y-14">
-            {journey.map((item, i) => {
+          <ol className={compact ? 'space-y-6 lg:space-y-4' : 'space-y-8 lg:space-y-14'}>
+            {journeyItems.map((item, i) => {
               const left = i % 2 === 0
-              const year = firstYear(item.period)
+              const year = item.hasPeriod ? firstYear(item.period) : undefined
               const isActive = i < active
               const current = !!item.current
 
@@ -138,7 +141,7 @@ export default function Journey() {
                     }`}
                   >
                     <article
-                      className={`flex flex-col gap-4 rounded-[24px] border p-6 sm:flex-row sm:gap-5 sm:p-8 ${
+                      className={`flex flex-col gap-4 rounded-[24px] border p-6 sm:flex-row sm:gap-5 sm:p-8 ${mark(item.filled)} ${
                         current
                           ? 'border-brand-600 bg-[linear-gradient(135deg,#1B2A6B,#2A3C8F)] text-white shadow-[0_1px_2px_rgba(27,42,107,0.06),0_32px_64px_-28px_rgba(27,42,107,0.6)]'
                           : 'border-[#E6E9F4] bg-white shadow-[0_1px_2px_rgba(27,42,107,0.04),0_24px_48px_-28px_rgba(27,42,107,0.25)]'
@@ -153,13 +156,15 @@ export default function Journey() {
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-3">
-                          <span
-                            className={`rounded-full px-3 py-1 text-[13px] font-medium ${
-                              current ? 'bg-white/12 text-white' : 'bg-brand-50 text-brand-600'
-                            }`}
-                          >
-                            {item.period}
-                          </span>
+                          {(item.hasPeriod || SHOW_PLACEHOLDERS) && (
+                            <span
+                              className={`rounded-full px-3 py-1 text-[13px] font-medium ${mark(item.hasPeriod)} ${
+                                current ? 'bg-white/12 text-white' : 'bg-brand-50 text-brand-600'
+                              }`}
+                            >
+                              {item.period}
+                            </span>
+                          )}
                           {current && (
                             <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] text-emerald-300 uppercase">
                               <span aria-hidden="true" className="now-dot h-2 w-2 rounded-full bg-emerald-400" />
@@ -174,9 +179,11 @@ export default function Journey() {
                         >
                           {item.title}
                         </h3>
-                        <p className={`mt-1.5 text-base ${current ? 'text-brand-100' : 'text-muted'}`}>{item.place}</p>
+                        {(item.hasPlace || SHOW_PLACEHOLDERS) && (
+                          <p className={`mt-1.5 text-base ${mark(item.hasPlace)} ${current ? 'text-brand-100' : 'text-muted'}`}>{item.place}</p>
+                        )}
                         {item.note && (
-                          <p className={`mt-3 text-[15px] leading-relaxed ${current ? 'text-brand-50' : 'text-body'}`}>{item.note}</p>
+                          <p className={`mt-3 text-base leading-relaxed ${current ? 'text-brand-50' : 'text-body'}`}>{item.note}</p>
                         )}
                       </div>
                     </article>
@@ -201,7 +208,7 @@ export default function Journey() {
                   {year && (
                     <span
                       aria-hidden="true"
-                      className={`hidden font-display text-[128px] leading-none font-semibold text-transparent select-none [-webkit-text-stroke:1.5px_#E1E5F3] lg:row-start-1 lg:block ${
+                      className={`hidden font-display text-[clamp(96px,8vw,128px)] leading-none font-semibold text-transparent select-none [-webkit-text-stroke:1.5px_#E1E5F3] lg:row-start-1 xl:block ${
                         left ? 'lg:col-start-3 lg:justify-self-start' : 'lg:col-start-1 lg:justify-self-end'
                       }`}
                     >
