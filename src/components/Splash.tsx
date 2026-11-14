@@ -7,11 +7,12 @@ import { profile, ui } from '../content'
  * (adds `splash-pending` to <html>, records the start time) and shows a matching
  * navy screen (#splash-pre) that this component takes over.
  *
- * Timeline from first paint (the whole thing is never longer than 1.8s):
- *   0–750ms    ECG line draws left → right, glowing dot at its tip
- *   420ms      line fades, "SG" monogram scales in; name and role rise in after it
- *   900ms      exit (clip-path wipe upwards, 700ms) if fonts + hero photo are ready…
- *   1100ms     …and in any case by then: 1100 + 700 = 1.8s
+ * Timeline from first paint (about 3.8s; never longer than 4.1s):
+ *   0–1400ms   ECG line draws left → right, glowing dot at its tip
+ *   1100ms     line fades, "SG" monogram scales in; name (1500) and role (1700) rise in
+ *   3000ms     exit (clip-path wipe upwards, 800ms) if fonts + hero photo are ready…
+ *   3300ms     …and in any case by then: 3300 + 800 = 4.1s
+ * Any click, tap, key (Esc/Enter/Space), scroll or the Skip button ends it at once.
  *
  * The animations are CSS, but their clocks are pinned with the Web Animations API:
  * the exit wipe to first paint (so a long first render can never push it past
@@ -19,10 +20,10 @@ import { profile, ui } from '../content'
  * (assets ready, or a skip).
  */
 
-const PLANNED = 900 // exit start when everything is ready
-const CAP = 1100 // latest exit start (+700ms wipe = 1.8s)
-const LATE = 650 // React mounted this late: skip the intro (the pre-screen wipes itself)
-const WIPE_MS = 700
+const PLANNED = 3000 // exit start when everything is ready
+const CAP = 3300 // latest exit start (+800ms wipe = 4.1s); must match .splash-exit in index.css
+const LATE = 2000 // React mounted this late: skip the intro (the pre-screen wipes itself)
+const WIPE_MS = 800
 
 // Viewbox 600×120; the big spike is at the centre (x≈300), under the monogram.
 const ECG = 'M0 64 H210 L222 64 L232 52 L242 64 H262 L276 80 L292 14 L308 104 L320 64 H344 L360 54 L376 64 H600'
@@ -205,7 +206,7 @@ export default function Splash({ onDone }: { onDone: () => void }) {
               <circle r="9" fill="#B8C2EC" opacity="0.25" />
               <circle r="3.5" fill="#FFFFFF" />
               <animateMotion
-                dur={`${0.75 * k}s`}
+                dur={`${1.4 * k}s`}
                 fill="freeze"
                 path={ECG}
                 calcMode="spline"

@@ -107,7 +107,7 @@ export const about = {
   ],
   languagesLabel: 'Languages',
   languagesValue: 'Speaks', // shown as "Speaks 3" (the number is counted from the list)
-  languages: ['[Afaan Oromo]', '[Amharic]', '[English]'],
+  languages: ['Afaan Oromo', 'Amharic', 'English'],
   credentialsLabel: 'Credentials',
   credentials: {
     title: 'Associate Fellow',
