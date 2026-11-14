@@ -57,7 +57,7 @@ ${table(optional)}
 ## Notes
 
 - When every Proud moments slide is still a placeholder, the whole section and its nav link are hidden on the live site.
-- Journey items need a real period or place to show; the MD shows without dates until \`journey[1].period\` is set.
+- Journey items need a real period or place to show; a period with a [Year] left in it is hidden until it is completed.
 - To check: his bio says he lectured at Madda Walabu University for two years, but \`experience[2].roles[1]\`
   (Sep 2017 – Aug 2020) is three years.
 `

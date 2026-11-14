@@ -59,6 +59,9 @@ export const ui = {
   scrollLabel: 'Scroll down to the About section',
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
+  // Intro splash (first visit per session). The name and role on it come from profile.
+  splashLabel: `Loading ${profile.name}'s portfolio`,
+  splashSkip: 'Skip',
 }
 
 export type HeroBadgeIcon = 'graduation' | 'hospital' | 'languages' | 'shieldCheck' | 'stethoscope'
@@ -135,9 +138,9 @@ export type JourneyItem = {
 // Education and training, oldest first. (Work history lives in `experience` below.)
 // Mark an item `current: true` to highlight it as ongoing.
 export const journey: JourneyItem[] = [
-  { period: '[Year]', title: 'Secondary school', place: '[School name, City]', icon: 'school' },
-  { period: '[Year] — [Year]', title: 'Doctor of Medicine (MD)', place: 'University of Gondar', icon: 'graduation' },
-  { period: '[Year] — [Year]', title: 'Internship', place: '[Hospital]', icon: 'stethoscope' },
+  { period: '2004 — [Year]', title: 'Secondary school', place: 'Shashamane preparatory school, Oromia, Ethiopia', icon: 'school' },
+  { period: '2009 — 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar', icon: 'graduation' },
+  { period: '2015 — [Year]', title: 'Internship', place: '[Hospital]', icon: 'stethoscope' },
   {
     period: 'Oct 2019 — Dec 2023',
     title: 'General Surgery Residency',

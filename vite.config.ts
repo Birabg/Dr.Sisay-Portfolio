@@ -51,7 +51,12 @@ const sitemap = () =>
   ].join('\n')
 
 // Font files worth preloading: the hero headline (Urbanist 300) and body text (Montserrat 400).
-const PRELOAD_FONTS = [/urbanist-latin-300-normal-[\w-]+\.woff2$/, /montserrat-latin-400-normal-[\w-]+\.woff2$/]
+// Urbanist 600 is the splash monogram.
+const PRELOAD_FONTS = [
+  /urbanist-latin-300-normal-[\w-]+\.woff2$/,
+  /urbanist-latin-600-normal-[\w-]+\.woff2$/,
+  /montserrat-latin-400-normal-[\w-]+\.woff2$/,
+]
 
 function seo(): Plugin {
   return {
@@ -61,6 +66,8 @@ function seo(): Plugin {
       handler(html, ctx) {
         let out = html
           .replaceAll('__SITE_URL__', SITE_URL)
+          // ?splash=1 (force the intro) only works on the dev server
+          .replaceAll('__SPLASH_DEV__', ctx.server ? 'true' : 'false')
           .replace('<!-- JSON-LD -->', `<script type="application/ld+json">${jsonLd()}</script>`)
         const fonts = ctx.bundle ? Object.keys(ctx.bundle).filter((f) => PRELOAD_FONTS.some((re) => re.test(f))) : []
         if (fonts.length) {
