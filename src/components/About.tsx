@@ -89,20 +89,28 @@ export default function About() {
             </Reveal>
           )}
 
-          {/* Licensed */}
-          {about.license.body && (
+          {/* Credentials */}
+          {about.credentials.title && (
             <Reveal delay={200}>
               <article className={tileLight}>
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-brand-600 text-white">
                   <Icon name="shieldCheck" size={24} />
                 </span>
-                <h3 className={`mt-8 ${tileLabel} text-muted`}>{about.licenseLabel}</h3>
-                <p className="mt-2 font-display text-[34px] leading-tight font-semibold text-ink">{about.license.body}</p>
-                {about.license.since && (
-                  <p className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#E7F6EE] px-3 py-1.5 text-sm font-medium text-[#146C43]">
-                    <Icon name="check" size={15} strokeWidth={2.4} />
-                    {about.licenseSince} {about.license.since}
-                  </p>
+                <h3 className={`mt-8 ${tileLabel} text-muted`}>{about.credentialsLabel}</h3>
+                <p className="mt-2 font-display text-[34px] leading-tight font-semibold text-ink">{about.credentials.title}</p>
+                {about.credentials.org && <p className="mt-1 text-base text-body">{about.credentials.org}</p>}
+                {about.credentials.items.length > 0 && (
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {about.credentials.items.map((c) => (
+                      <li
+                        key={c}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F6EE] px-3 py-1.5 text-sm font-medium text-[#146C43]"
+                      >
+                        <Icon name="check" size={15} strokeWidth={2.4} />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </article>
             </Reveal>

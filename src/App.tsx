@@ -4,6 +4,7 @@ import About from './components/About'
 import Journey from './components/Journey'
 import Now from './components/Now'
 import Contact from './components/Contact'
+import Footer from './components/Footer'
 import { PageSwooshes } from './components/Swooshes'
 
 export default function App() {
@@ -22,8 +23,9 @@ export default function App() {
         <About />
         <Journey />
         <Now />
+        <Contact />
       </main>
-      <Contact />
+      <Footer />
     </div>
   )
 }
