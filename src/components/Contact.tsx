@@ -58,7 +58,7 @@ function EmailPill() {
   }
 
   return (
-    <div className="mt-10 flex max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-[28px] bg-white p-2 pl-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)] sm:pl-6">
+    <div className="mt-10 flex max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-[28px] bg-white p-2 pl-5 sm:pl-6">
       <span className="text-brand-600">
         <Icon name="mail" size={20} />
       </span>
@@ -144,7 +144,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="bg-white">
       <div className="mx-auto max-w-[1432px] px-3 py-20 sm:px-10 sm:py-24 lg:py-[140px] xl:px-14">
         <Reveal>
-          <div className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1B2A6B,#2B3E95_60%,#3A55C4)] px-6 py-14 text-white shadow-[0_50px_100px_-40px_rgba(27,42,107,0.7)] sm:rounded-[40px] sm:px-12 sm:py-16 lg:p-[90px]">
+          <div className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1B2A6B,#2B3E95_60%,#3A55C4)] px-6 py-14 text-white sm:rounded-[40px] sm:px-12 sm:py-16 lg:p-[90px]">
             {/* Decorative rings bleeding off the corners */}
             <span aria-hidden="true" className="absolute -top-40 -left-40 -z-10 h-80 w-80 rounded-full border border-white/10" />
             <span aria-hidden="true" className="absolute -right-32 -bottom-48 -z-10 h-[28rem] w-[28rem] rounded-full border border-white/10" />

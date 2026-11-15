@@ -56,7 +56,7 @@ export default function Now() {
           <div className={`mt-14 grid grid-cols-1 gap-6 lg:mt-20 ${grid}`}>
             {/* Featured: current role */}
             <Reveal className={nowItems.length >= 2 ? 'lg:row-span-2' : ''}>
-              <article className="flex h-full flex-col rounded-[20px] bg-white p-8 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-10 lg:p-12">
+              <article className="flex h-full flex-col rounded-[20px] bg-white p-8 text-ink sm:p-10 lg:p-12">
                 
                 <div className={`flex flex-wrap items-center justify-between gap-4 ${meta}`}>
                   <p className={`${label} text-muted`}>{now.currentLabel}</p>

@@ -399,16 +399,10 @@ body {
   --lift: 0px;
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
   transition:
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.4s ease;
-  box-shadow:
-    0 1px 2px rgba(27, 42, 107, 0.04),
-    0 24px 48px -30px rgba(27, 42, 107, 0.3);
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .cert-card.is-tilting {
-  transition:
-    transform 0.12s linear,
-    box-shadow 0.4s ease;
+  transition: transform 0.12s linear;
 }
 
 /* The certificate photo, framed as a sheet of paper */
@@ -498,9 +492,6 @@ body {
   .cert-card.is-interactive:hover,
   .cert-card.is-interactive:has(.cert-open:focus-visible) {
     --lift: -4px;
-    box-shadow:
-      0 2px 4px rgba(27, 42, 107, 0.06),
-      0 40px 70px -30px rgba(27, 42, 107, 0.48);
   }
   .cert-card:hover .cert-paper,
   .cert-card:has(.cert-open:focus-visible) .cert-paper {
@@ -555,7 +546,7 @@ body {
   .cert-card,
   .cert-card.is-tilting {
     transform: none;
-    transition: box-shadow 0.3s ease;
+    transition: none;
   }
   .cert-paper,
   .cert-card:hover .cert-paper,
@@ -642,5 +633,40 @@ body {
   .impact-globe,
   .route-dash {
     animation: none;
+  }
+}
+
+/* ── About: arch photo settles, chip slides in, language bars fill ─────────── */
+.about-arch-photo {
+  transform: scale(1.06);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible .about-arch-photo {
+  transform: scale(1);
+}
+.about-chip {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.reveal.is-visible .about-chip {
+  opacity: 1;
+  transform: none;
+}
+.lang-seg-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms);
+}
+.reveal.is-visible .lang-seg-fill {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-arch-photo,
+  .about-chip,
+  .lang-seg-fill {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
-  name: 'Dr. Sisay Girma',
+  name: 'Dr. Sisay G. Feyisa',
   fullName: 'Sisay Girma Feyisa',
   postNominals: 'MD, A-FACS',
   shortName: 'Dr. Sisay',
@@ -32,7 +32,7 @@ export const profile = {
   // Leave quote as '' to hide it.
   quote:
     'With a dedication to surgical excellence and continuous professional development, I aim to contribute meaningfully to patient care and surgical innovation.',
-  quoteAuthor: 'Dr. Sisay Girma',
+  quoteAuthor: 'Dr. Sisay G. Feyisa',
   // Transparent-background PNG in /public, cropped so the coat touches the
   // bottom edge. Leave '' to show a placeholder.
   photo: '/doctor.png', // PNG fallback
@@ -42,17 +42,17 @@ export const profile = {
   photoWidth: 718,
   photoHeight: 1380,
   photoAlt:
-    'Dr. Sisay Girma smiling with arms crossed, wearing a white coat over navy scrubs with a stethoscope around his neck',
+    'Dr. Sisay G. Feyisa smiling with arms crossed, wearing a white coat over navy scrubs with a stethoscope around his neck',
 }
 
-/** "Dr. Sisay Girma, MD, A-FACS" */
+/** "Dr. Sisay G. Feyisa, MD, A-FACS" */
 export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 
 // Search engines and link previews (title, description, JSON-LD).
 export const seo = {
   title: `${nameWithPostNominals} — ${profile.role}`,
   description:
-    'Dr. Sisay Girma, MD, A-FACS: Consultant General Surgeon at Negele Arsi General Hospital and Medical College (NAGHMC), Oromia, Ethiopia, and Associate Fellow of the American College of Surgeons.',
+    'Dr. Sisay G. Feyisa, MD, A-FACS: Consultant General Surgeon at Negele Arsi General Hospital and Medical College (NAGHMC), Oromia, Ethiopia, and Associate Fellow of the American College of Surgeons.',
   imageAlt: `${nameWithPostNominals}, ${profile.role}, Negele Arsi, Ethiopia`,
   jobTitle: 'Consultant General Surgeon',
   alumniOf: ['University of Gondar', 'Arsi University'],
@@ -112,13 +112,14 @@ export const sections = {
 // 'highlight' (semibold navy with a marker underline) | 'muted' (soft grey).
 export type StatementSegment = { text: string; style: 'normal' | 'bold' | 'highlight' | 'muted' }
 
-export type Language = { name: string; level: string }
+// CEFR levels from his CV. score = filled segments out of 6 (A1 A2 B1 B2 C1 C2; native = 6).
+export type Language = { name: string; code?: string; level: string; score: number }
 
 export const about = {
   heading: 'Who I am', // shown after the eyebrow label
   statement: [
     { text: "I'm ", style: 'normal' },
-    { text: 'Dr. Sisay Girma', style: 'bold' },
+    { text: 'Dr. Sisay G. Feyisa', style: 'bold' },
     { text: ', a ', style: 'normal' },
     { text: 'general surgeon', style: 'highlight' },
     { text: ' and assistant professor of surgery in Oromia, ', style: 'normal' },
@@ -128,21 +129,33 @@ export const about = {
   ] as StatementSegment[],
   storyLabel: 'My story',
   paragraphs: [
-    "I'm a medical doctor and specialist in general surgery, trained at the University of Gondar and Arsi University. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, as well as laparoscopic surgery.",
+    "I'm a medical doctor and specialist in general surgery. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, as well as laparoscopic surgery.",
     "Alongside clinical practice, I'm deeply committed to surgical education, leadership and mentorship: teaching medical students and residents in the operating room and the classroom, and always working toward the highest standard of patient care.",
   ],
+  // Photo in the arch (a different portrait from the hero) and the chip over its corner.
+  photo: {
+    src: '/about/sisay.webp',
+    srcSmall: '/about/sisay-480.webp',
+    width: 852,
+    height: 1280,
+    alt: 'Dr. Sisay G. Feyisa smiling with arms crossed, in a white coat over navy scrubs with a stethoscope around his neck.',
+  },
+  place: 'Negele Arsi, Oromia',
+  practisingSince: 'Practising since {year}', // {year} = earliest start date in Experience
+  educationLink: 'See my journey', // accessible hint on the education cards (they link to #journey)
   languagesLabel: 'Languages',
   languagesValue: 'Speaks', // shown as "Speaks 4" (the number is counted from the list)
   languages: [
-    { name: 'Afaan Oromo', level: 'native' },
-    { name: 'Amharic', level: 'fluent' },
-    { name: 'English', level: 'fluent' },
-    { name: 'Kiswahili', level: 'basic' },
+    { name: 'Afaan Oromo', level: 'Native', score: 6 },
+    { name: 'Amharic', code: 'C2', level: 'Proficient', score: 6 },
+    { name: 'English', code: 'C1–C2', level: 'Advanced', score: 5 },
+    { name: 'Kiswahili', code: 'A1–A2', level: 'Basic', score: 2 },
   ] as Language[],
+  languagesNote: 'Levels on the CEFR scale (A1–C2)',
   certifiedIn: {
     label: 'Certified in',
-    items: ['ATLS Instructor', 'FLS', 'GLAP', 'TEAM'],
-    linkLabel: 'View all',
+    items: ['A-FACS', 'ATLS Instructor', 'FLS', 'GLAP', 'TEAM'],
+    linkLabel: 'View all certifications',
     href: '#certifications',
   },
 }
@@ -163,16 +176,19 @@ export type JourneyItem = {
   note?: string
   icon?: JourneyIcon
   current?: boolean // highlights the item as where he is now (use on the last item)
+  // Degrees shown as cards in About: short name for the pill, and a one-line description.
+  degree?: { short: string; text: string }
 }
 
 // Education and training, oldest first. (Work history lives in `experience` below.)
 export const journey: JourneyItem[] = [
-  { period: 'Jul 2010 — Jul 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar, Gondar', icon: 'graduation' },
+  { period: 'Jul 2010 — Jul 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar, Gondar', icon: 'graduation', degree: { short: 'MD', text: 'Doctor of Medicine' } },
   {
     period: 'Nov 2019 — Jan 2024',
     title: 'MMed, Specialty Certificate in General Surgery',
     place: 'Arsi University, Asella Teaching and Referral Hospital',
     icon: 'stethoscope',
+    degree: { short: 'MMed', text: 'Specialty in General Surgery' },
   },
   { period: 'Dec 2025 — Present', title: 'Associate Fellow (A-FACS)', place: 'American College of Surgeons', icon: 'award', current: true },
 ]
@@ -471,7 +487,7 @@ export const moments: Moment[] = [
     fallback: '/5971783740688547788.jpg',
     width: 853,
     height: 1280,
-    alt: 'Dr. Sisay Girma smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
+    alt: 'Dr. Sisay G. Feyisa smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
     title: 'Completed General Surgery residency',
     caption: '',
     date: '', // e.g. 'June 2024'
@@ -482,7 +498,7 @@ export const moments: Moment[] = [
     fallback: '/5971783740688547790.jpg',
     width: 853,
     height: 1280,
-    alt: 'Dr. Sisay Girma seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
+    alt: 'Dr. Sisay G. Feyisa seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
     title: 'Graduation day at Arsi University',
     caption: '',
     date: '', // e.g. 'June 2024'
@@ -493,7 +509,7 @@ export const moments: Moment[] = [
     fallback: '/5971783740688547795.jpg',
     width: 853,
     height: 1280,
-    alt: 'Dr. Sisay Girma in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
+    alt: 'Dr. Sisay G. Feyisa in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
     title: 'Becoming a General Surgeon',
     caption: '',
     date: '', // e.g. 'June 2024'

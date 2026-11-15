@@ -14,7 +14,7 @@ const ORDER: ImpactCategory[] = ['leadership', 'research', 'service']
 
 const cardBase =
   'h-full rounded-[28px] transition-opacity duration-300'
-const lightCard = `${cardBase} border border-[#E6E9F4] bg-white shadow-[0_1px_2px_rgba(27,42,107,0.04),0_24px_48px_-30px_rgba(27,42,107,0.3)]`
+const lightCard = `${cardBase} border border-[#E6E9F4] bg-white`
 
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -166,7 +166,7 @@ function Route({ sites, label }: { sites: string[]; label: string }) {
       {sites.map((site, i) => (
         <li
           key={site}
-          className={`relative z-[1] inline-flex w-fit items-center gap-2.5 rounded-full bg-white py-2 pr-4 pl-3 text-sm font-medium whitespace-nowrap text-ink shadow-[0_1px_2px_rgba(4,120,87,0.08),0_12px_24px_-12px_rgba(4,120,87,0.35)] ${
+          className={`relative z-[1] inline-flex w-fit items-center gap-2.5 rounded-full bg-white py-2 pr-4 pl-3 text-sm font-medium whitespace-nowrap text-ink ${
             i === 0 ? 'sm:absolute sm:bottom-0 sm:left-0' : 'sm:absolute sm:top-0 sm:right-0'
           }`}
         >
@@ -193,7 +193,7 @@ function FeaturedCard() {
   const { ref, value } = useCountUp(f.stat.value)
   return (
     <article
-      className={`${cardBase} relative isolate flex flex-col overflow-hidden bg-[linear-gradient(135deg,#1B2A6B_0%,#24368A_55%,#2E46A8_100%)] p-7 text-white shadow-[0_2px_4px_rgba(27,42,107,0.12),0_40px_80px_-30px_rgba(27,42,107,0.7)] sm:p-9 lg:min-h-[480px]`}
+      className={`${cardBase} relative isolate flex flex-col overflow-hidden bg-[linear-gradient(135deg,#1B2A6B_0%,#24368A_55%,#2E46A8_100%)] p-7 text-white sm:p-9 lg:min-h-[480px]`}
     >
       <OrgChart className="pointer-events-none absolute top-7 right-6 -z-10 w-[120px] sm:top-9 sm:right-9 sm:w-[220px] xl:w-[260px]" />
 
@@ -280,7 +280,7 @@ function SaltsCard({ item }: { item: Extract<Service, { kind: 'salts' }> }) {
   const c = CATEGORY.service
   return (
     <article
-      className={`${cardBase} flex flex-col border border-[#D3EFE2] bg-[linear-gradient(160deg,#F0FBF6,#E3F6EE)] p-7 shadow-[0_1px_2px_rgba(4,120,87,0.05),0_24px_48px_-30px_rgba(4,120,87,0.35)] sm:p-9 lg:min-h-[400px]`}
+      className={`${cardBase} flex flex-col border border-[#D3EFE2] bg-[linear-gradient(160deg,#F0FBF6,#E3F6EE)] p-7 sm:p-9 lg:min-h-[400px]`}
     >
       <CategoryLabel dot={c.dot} className={c.text}>
         {item.label}

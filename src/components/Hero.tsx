@@ -110,7 +110,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="px-3 sm:px-6">
       <div
         ref={stackRef}
-        className="relative overflow-hidden rounded-b-[28px] pb-[var(--band)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(27,42,107,0.18)] [clip-path:inset(0_-160px_-200px_-160px)] [--band:96px] sm:rounded-b-[40px] md:[--band:120px] lg:[--band:168px]"
+        className="relative overflow-hidden rounded-b-[28px] pb-[var(--band)] [clip-path:inset(0_-160px_-200px_-160px)] [--band:96px] sm:rounded-b-[40px] md:[--band:120px] lg:[--band:168px]"
       >
         {/* Navy base: its top is hidden behind the card, so it shows in the card's rounded corners */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[calc(var(--band)+64px)] bg-brand-600">
@@ -255,7 +255,7 @@ export default function Hero() {
                       <li key={`${b.title}-${i}`} className={`depth-badge absolute ${badgePositions[i]}`}>
                         <div className="anim-badge" style={{ '--delay': `${750 + i * 140}ms` } as CSSProperties}>
                           <div
-                            className="anim-float flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 shadow-[0_20px_40px_-12px_rgba(27,42,107,0.25),0_2px_6px_rgba(27,42,107,0.06)] backdrop-blur-md"
+                            className="anim-float flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 backdrop-blur-md"
                             style={{ '--float-dur': `${5 + i}s`, '--float-delay': `${-i * 1.7}s` } as CSSProperties}
                           >
                             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">

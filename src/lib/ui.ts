@@ -1,17 +1,17 @@
 /**
  * Shared card language, so every surface on the page follows the same rules:
  * - one radius (20px) for cards; pills stay fully round
- * - hairline border + a barely-there shadow; no big floating shadows
+ * - hairline border, no shadows (cards sit flat on the page)
  * - static cards never lift on hover (only links and buttons react)
  * - no decorative icon tiles: hierarchy comes from type, rules and spacing
  */
 
 /** Plain white card. */
-export const surface = 'rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(18,23,43,0.04)]'
+export const surface = 'rounded-[20px] border border-line bg-white'
 
 /** Navy feature card with a fine inner frame (certificate feel). */
 export const featureSurface =
-  'relative isolate overflow-hidden rounded-[20px] bg-brand-600 text-white shadow-[0_1px_2px_rgba(18,23,43,0.08),0_18px_40px_-24px_rgba(18,23,43,0.45)] after:pointer-events-none after:absolute after:inset-2 after:rounded-[14px] after:border after:border-white/12'
+  'relative isolate overflow-hidden rounded-[20px] bg-brand-600 text-white after:pointer-events-none after:absolute after:inset-2 after:rounded-[14px] after:border after:border-white/12'
 
 /**
  * Joined grid: cells share 1px hairlines instead of floating apart.

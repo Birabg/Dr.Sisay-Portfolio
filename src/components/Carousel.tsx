@@ -154,11 +154,7 @@ export default function Carousel({ items, labels }: { items: CarouselItem[]; lab
                 className={`carousel-slide absolute inset-0 ${visible ? '' : 'pointer-events-none'}`}
               >
                 <div
-                  className={`relative h-full w-full overflow-hidden rounded-[22px] bg-brand-50 sm:rounded-[28px] ${
-                    active
-                      ? 'shadow-[0_2px_4px_rgba(27,42,107,0.08),0_24px_48px_-16px_rgba(27,42,107,0.35),0_60px_100px_-40px_rgba(27,42,107,0.45)]'
-                      : 'shadow-[0_24px_48px_-28px_rgba(27,42,107,0.3)]'
-                  }`}
+                  className="relative h-full w-full overflow-hidden rounded-[22px] bg-brand-50 sm:rounded-[28px]"
                 >
                   <button
                     type="button"
