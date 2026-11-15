@@ -365,50 +365,72 @@ export const certifications: Certification[] = [
 ]
 
 // ── Leadership, research & service ───────────────────────────────────
-export type ImpactIcon = 'briefcase' | 'flask' | 'heart'
+// Every line below comes from his CV; keep it that way.
+export type ImpactCategory = 'leadership' | 'research' | 'service'
 
 export const impact = {
   heading: 'Leadership, research',
-  headingAccent: '& service', // semibold navy
-  // The only two headline numbers (from the CV).
-  numbers: [
-    { value: '72', label: 'staff led as Dean of Medicine' },
-    { value: '4', label: 'hospitals served', note: 'NAGHMC, Madda Walabu, Asella, rural SaLTS sites' },
-  ],
-  columns: [
+  headingAccent: '& service', // semibold navy, on its own line
+  intro: 'Beyond the operating room: building departments, leading studies and bringing surgery to people who need it most.',
+  legendLabel: 'Highlight a category', // accessible name of the legend buttons group
+  categories: { leadership: 'Leadership', research: 'Research', service: 'Service' } as Record<ImpactCategory, string>,
+
+  featured: {
+    label: 'Leadership · Featured',
+    title: 'Dean, School of Medicine',
+    org: 'Madda Walabu University',
+    period: '2017–2019',
+    stat: { value: 72, label: 'staff led across 4 departments' },
+    also: [
+      { label: 'Also', value: 'Head, Dept. of Surgery · 22 staff' },
+      { label: 'Now', value: 'Senior management, NAGHMC' },
+      { label: 'National', value: 'NIMEI curriculum development' },
+    ],
+  },
+
+  research: {
+    label: 'Research',
+    title: 'Hospital lead on two international studies',
+    studies: [
+      { title: 'Patterns of cholecystectomy', text: 'Global surgical study with international partners', role: 'Hospital lead' },
+      { title: 'MAGPIS: Global Surgical Case Mapping', text: 'Ongoing global surgical case-mapping initiative', role: 'Hospital lead' },
+    ],
+    extras: ["Advisor to final-year medical students' theses", 'Represented the university at national conferences'],
+  },
+
+  service: [
     {
-      icon: 'briefcase',
-      title: 'Leadership',
-      items: [
-        'Dean, School of Medicine, Madda Walabu University (72 staff)',
-        'Head, Department of Surgery (22 staff)',
-        'Senior management team, NAGHMC',
-        'Institutional Review Board member',
-        'Academic Commission and Examination Committee member',
-        'National NIMEI curriculum development',
-      ],
+      kind: 'salts',
+      label: 'Service',
+      title: 'Safe surgery for rural communities',
+      text: 'SaLTS · Federal Ministry of Health initiative, with OB/GYN and anaesthesia teams.',
+      sites: ['Delomena General Hospital', 'Jara Primary Hospital'],
+      routeLabel: 'Sites', // accessible name of the two-location list
     },
     {
-      icon: 'flask',
-      title: 'Research',
-      items: [
-        'Hospital lead, international study on patterns of cholecystectomy',
-        'Hospital lead, Global Surgical Case Mapping Initiative (MAGPIS)',
-        'Research advisor to final-year medical students (proposal to thesis)',
-        'Represented the university at national clinical, leadership and research conferences',
-      ],
+      kind: 'idp',
+      label: 'Service',
+      title: 'Coordinator, Beraqa IDP camp',
+      text: 'Supporting people displaced from the Somali Regional State.',
+      year: 2018,
     },
-    {
-      icon: 'heart',
-      title: 'Community & service',
-      items: [
-        'SaLTS (Saving Lives through Safe Surgery): surgical services at Delomena General Hospital and Jara Primary Hospital',
-        'Coordinator, Beraqa IDP camp (2018), supporting internally displaced people',
-        'Volunteer medical care and health education in prisons, orphanages and health centres',
-        'Hospital emergency response team and public health broadcasts',
-      ],
-    },
-  ] as { icon: ImpactIcon; title: string; items: string[] }[],
+  ] as (
+    | { kind: 'salts'; label: string; title: string; text: string; sites: string[]; routeLabel: string }
+    | { kind: 'idp'; label: string; title: string; text: string; year: number }
+  )[],
+
+  committees: {
+    label: 'Boards & committees',
+    title: 'Boards, committees & teams',
+    items: [
+      { label: 'Institutional Review Board', category: 'leadership' },
+      { label: 'Academic Commission', category: 'leadership' },
+      { label: 'Examination Committee', category: 'leadership' },
+      { label: 'Medical Board', category: 'leadership' },
+      { label: 'Emergency response team', category: 'service' },
+      { label: 'Volunteer care in prisons & orphanages', category: 'service' },
+    ] as { label: string; category: ImpactCategory }[],
+  },
 }
 
 // ── Proud moments (image carousel) ───────────────────────────────────

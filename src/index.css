@@ -577,3 +577,70 @@ body {
     transition: opacity 0.3s ease;
   }
 }
+
+/* ── Impact: org chart, globe and route animations ─────────────────────────── */
+/* Org chart lines draw in (pathLength="1"), then the nodes pop, staggered via --d */
+.org-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms);
+}
+.org-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms);
+}
+.reveal.is-visible .org-line {
+  stroke-dashoffset: 0;
+}
+.reveal.is-visible .org-node {
+  transform: scale(1);
+}
+
+/* Dotted globe: the dot field drifts sideways inside a circle, like a slowly spinning sphere */
+.impact-globe {
+  background-image: radial-gradient(rgba(59, 130, 246, 0.35) 1.3px, transparent 1.7px);
+  background-size: 11px 11px;
+  mask: radial-gradient(circle at 42% 40%, #000 0 52%, rgba(0, 0, 0, 0.5) 62%, transparent 70.5%);
+  animation: globe-spin 24s linear infinite;
+}
+@keyframes globe-spin {
+  to {
+    background-position: 110px 0;
+  }
+}
+
+/* SaLTS route: the mask stroke draws the path once, then the dashes keep travelling */
+.route-reveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+.reveal.is-visible .route-reveal {
+  stroke-dashoffset: 0;
+}
+.route-dash {
+  animation: route-travel 1.6s linear infinite;
+}
+@keyframes route-travel {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-line,
+  .route-reveal {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .org-node {
+    transform: none;
+    transition: none;
+  }
+  .impact-globe,
+  .route-dash {
+    animation: none;
+  }
+}
