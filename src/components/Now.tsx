@@ -1,15 +1,13 @@
-import { now, sections } from '../content'
+import { contact, now, sections } from '../content'
+import { label, meta } from '../lib/ui'
 import { isFilled } from '../lib/filled'
 import { keep, keepFilled, mark, nowItems, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
-const firstYear = (s: string) => s.match(/\b(\d{4})\b/)?.[1]
-
 export default function Now() {
   const { current } = now
-  const ghostYear = firstYear(current.since)
   const updatedFilled = isFilled(now.updated)
   const textFilled = isFilled(current.text)
   // Bento: featured card spans two rows only when there are two side cards.
@@ -58,27 +56,14 @@ export default function Now() {
           <div className={`mt-14 grid grid-cols-1 gap-6 lg:mt-20 ${grid}`}>
             {/* Featured: current role */}
             <Reveal className={nowItems.length >= 2 ? 'lg:row-span-2' : ''}>
-              <article className="relative isolate flex h-full flex-col overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#F7F8FD,#E4E9FB)] p-8 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] sm:p-10 lg:p-12">
-                {ghostYear && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-6 -bottom-20 -z-10 font-display text-[clamp(160px,18vw,260px)] leading-none font-semibold text-transparent select-none [-webkit-text-stroke:1.5px_rgba(27,42,107,0.1)]"
-                  >
-                    {ghostYear}
-                  </span>
-                )}
-
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-2xl bg-brand-600 text-white">
-                      <Icon name="briefcase" size={24} />
-                    </span>
-                    <p className="text-xs font-medium tracking-[0.12em] text-muted uppercase">{now.currentLabel}</p>
-                  </div>
-                  <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E7F6EE] px-3 py-1.5 text-xs font-medium tracking-[0.12em] text-[#146C43] uppercase">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#1F9D61]" />
+              <article className="flex h-full flex-col rounded-[20px] bg-white p-8 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-10 lg:p-12">
+                
+                <div className={`flex flex-wrap items-center justify-between gap-4 ${meta}`}>
+                  <p className={`${label} text-muted`}>{now.currentLabel}</p>
+                  <p className="inline-flex items-center gap-2 font-medium text-[#146C43]">
+                    <span aria-hidden="true" className="now-dot h-1.5 w-1.5 rounded-full bg-[#1F9D61]" />
                     {now.currentBadge}
-                  </span>
+                  </p>
                 </div>
 
                 <h3 className="mt-10 font-display text-[clamp(28px,2.6vw,40px)] leading-[1.12] tracking-[-0.01em] lg:mt-14">
@@ -91,38 +76,34 @@ export default function Now() {
                   <p className={`mt-5 max-w-[34rem] text-[17px] leading-relaxed text-body ${mark(textFilled)}`}>{current.text}</p>
                 )}
 
-                <ul className="mt-8 flex flex-wrap gap-2.5 lg:mt-auto lg:pt-10">
+                {/* Pushes the meta row to the bottom of the tall card */}
+                <div aria-hidden="true" className="min-h-10 flex-1" />
+                <dl className="grid grid-cols-2 border-t border-line pt-6">
                   {current.location && (
-                    <li className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-ink shadow-[0_1px_2px_rgba(27,42,107,0.06)] ring-1 ring-[#E6E9F4]">
-                      <span className="text-brand-600">
-                        <Icon name="mapPin" size={16} />
-                      </span>
-                      {current.location}
-                    </li>
+                    <div>
+                      <dt className={`${label} text-muted`}>{contact.labels.basedIn}</dt>
+                      <dd className="mt-1.5 text-[15px] font-medium text-ink">{current.location}</dd>
+                    </div>
                   )}
                   {current.since && (
-                    <li className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-ink shadow-[0_1px_2px_rgba(27,42,107,0.06)] ring-1 ring-[#E6E9F4]">
-                      <span className="text-brand-600">
-                        <Icon name="calendar" size={16} />
-                      </span>
-                      {now.sinceLabel} {current.since}
-                    </li>
+                    <div className="border-l border-line pl-6">
+                      <dt className={`${label} text-muted`}>{now.sinceLabel}</dt>
+                      <dd className="mt-1.5 text-[15px] font-medium text-ink tabular-nums">{current.since}</dd>
+                    </div>
                   )}
-                </ul>
+                </dl>
               </article>
             </Reveal>
 
             {/* Glass cards */}
             {nowItems.map((item, i) => (
               <Reveal key={item.label} delay={120 + i * 120}>
-                <article className={`flex h-full flex-col rounded-[28px] border border-white/10 bg-white/5 p-8 ${mark(item.filled)} shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-colors duration-300 hover:border-white/25 sm:p-9`}>
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15">
-                      <Icon name={item.icon} size={22} />
-                    </span>
-                    <p className="text-xs font-medium tracking-[0.12em] text-[#DCE2FA] uppercase">{item.label}</p>
-                  </div>
-                  <h3 className="mt-7 font-display text-[clamp(26px,2.2vw,30px)] leading-tight font-medium text-white">{item.title}</h3>
+                <article className={`flex h-full flex-col rounded-[20px] border border-white/12 bg-white/[0.04] p-8 ${mark(item.filled)} sm:p-9`}>
+                  <p className={`${label} flex items-center gap-2 text-[#DCE2FA]`}>
+                    <Icon name={item.icon} size={16} />
+                    {item.label}
+                  </p>
+                  <h3 className="mt-10 font-display text-[clamp(24px,2vw,28px)] leading-tight font-semibold tracking-[-0.01em] text-white">{item.title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-[#E4E8FB]">{item.text}</p>
                   {keepFilled(item.tags).length > 0 && (
                     <ul className="mt-auto flex flex-wrap gap-2 pt-6">

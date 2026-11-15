@@ -1,14 +1,13 @@
 import { useId, useState } from 'react'
 import { contact, experience, experienceIntro, sections, type ExperienceItem, type ExperienceRole } from '../content'
 import { formatDuration, formatMonth, monthsBetween } from '../lib/dates'
+import { featureSurface, joinedGrid, label, meta, surface } from '../lib/ui'
 import { institutions, yearsInPractice as years, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Monogram from './Monogram'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
-const cardShadow = 'shadow-[0_1px_2px_rgba(27,42,107,0.04),0_24px_48px_-28px_rgba(27,42,107,0.25)]'
-const cardHoverShadow = 'hover:shadow-[0_2px_4px_rgba(27,42,107,0.05),0_36px_64px_-28px_rgba(27,42,107,0.4)]'
 
 /** "Apr 2024 – Present" with machine-readable <time> elements. */
 function DateRange({ role }: { role: ExperienceRole }) {
@@ -80,11 +79,11 @@ function Highlights({ items = [] }: { items?: string[] }) {
   )
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label: text }: { value: string; label: string }) {
   return (
-    <div className={`flex flex-col-reverse justify-end rounded-2xl border border-[#E6E9F4] bg-white p-4 ${cardShadow}`}>
-      <dt className="mt-2 text-sm leading-snug text-muted">{label}</dt>
-      <dd className="font-display text-[32px] leading-none font-semibold text-brand-600">{value}</dd>
+    <div className="flex flex-col-reverse justify-end bg-white p-5">
+      <dt className="mt-2 text-[13px] leading-snug text-muted">{text}</dt>
+      <dd className="font-display text-[34px] leading-none font-semibold tracking-[-0.02em] text-brand-600 tabular-nums">{value}</dd>
     </div>
   )
 }
@@ -92,28 +91,24 @@ function Stat({ value, label }: { value: string; label: string }) {
 function FeaturedCredential({ item }: { item: ExperienceItem }) {
   const role = item.roles[0]
   return (
-    <article className="relative isolate overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#1B2A6B,#2A3C8F)] p-7 text-white shadow-[0_1px_2px_rgba(27,42,107,0.06),0_32px_64px_-28px_rgba(27,42,107,0.6)] sm:p-8">
-      <span aria-hidden="true" className="absolute -right-16 -bottom-20 -z-10 h-56 w-56 rounded-full border border-white/10" />
-      {/* Award icon with a soft glow */}
-      <span
-        aria-hidden="true"
-        className="absolute top-7 right-7 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[#C9D3FF] shadow-[0_0_32px_6px_rgba(142,162,245,0.35)] ring-1 ring-white/20"
-      >
-        <Icon name="award" size={22} />
-      </span>
-
-      <div className="flex items-center gap-4">
-        <Monogram short={item.short} light />
-        {item.type && <p className="text-xs font-medium tracking-[0.12em] text-brand-100 uppercase">{item.type}</p>}
+    <article className={`${featureSurface} p-7 sm:p-9`}>
+      <div className={`flex items-center justify-between gap-4 ${meta} text-brand-100`}>
+        <p className={`${label} flex items-center gap-2`}>
+          <Icon name="award" size={16} />
+          {item.type ?? item.short}
+        </p>
+        <p>
+          <DateRange role={role} />
+        </p>
       </div>
-      <h3 className="mt-6 font-display text-[28px] leading-tight font-semibold">{role.title}</h3>
-      <p className="mt-1 text-base text-brand-50">
+      <h3 className="mt-14 font-display text-[clamp(30px,2.6vw,38px)] leading-[1.1] font-semibold tracking-[-0.01em]">{role.title}</h3>
+      <p className="mt-2 text-base text-brand-50">
         {item.url ? (
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            className="relative z-10 inline-flex items-center gap-1 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
           >
             {item.org}
             <Icon name="arrowUpRight" size={15} />
@@ -122,9 +117,6 @@ function FeaturedCredential({ item }: { item: ExperienceItem }) {
         ) : (
           item.org
         )}
-      </p>
-      <p className="mt-5 inline-block rounded-full bg-white/12 px-3 py-1 text-[13px] font-medium text-white">
-        <DateRange role={role} />
       </p>
     </article>
   )
@@ -135,77 +127,61 @@ function OrgCard({ item }: { item: ExperienceItem }) {
   const multi = item.roles.length > 1
 
   return (
-    <article
-      className={`relative h-full rounded-[24px] border border-[#E6E9F4] bg-white p-6 transition-[translate,box-shadow] duration-300 motion-safe:hover:-translate-y-1 sm:p-8 ${cardShadow} ${cardHoverShadow}`}
-    >
-      {isCurrent && (
-        <span
-          aria-hidden="true"
-          className="absolute top-10 bottom-10 left-0 w-[3px] -translate-x-1/2 rounded-full bg-brand-600/70 shadow-[0_0_14px_1px_rgba(27,42,107,0.28)]"
-        />
-      )}
-
+    <article className={`${surface} p-6 sm:p-8`}>
       {/* Header */}
-      <div className="flex flex-wrap items-start gap-4">
+      <div className="flex items-start gap-4">
         <Monogram short={item.short} />
-        <div className="min-w-0 flex-1 basis-[14rem]">
-          <h3 className="font-display text-[22px] leading-snug font-medium text-ink">{item.org}</h3>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="font-display text-[21px] leading-snug font-semibold tracking-[-0.005em] text-ink">{item.org}</h3>
+            {isCurrent && (
+              <p className={`${meta} inline-flex shrink-0 items-center gap-2 font-medium text-[#146C43]`}>
+                <span aria-hidden="true" className="now-dot h-1.5 w-1.5 rounded-full bg-[#1F9D61]" />
+                {experienceIntro.presentLabel}
+              </p>
+            )}
+          </div>
           {(item.location || item.type) && (
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
-              {item.location && (
-                <span className="inline-flex items-start gap-1.5">
-                  <span className="mt-[3px] shrink-0 text-brand-600">
-                    <Icon name="mapPin" size={15} />
-                  </span>
-                  <span>{item.location}</span>
-                </span>
-              )}
-              {item.type && (
-                <span>
-                  {item.location && <span aria-hidden="true">· </span>}
-                  {item.type}
-                </span>
-              )}
+            <p className="mt-1 text-sm text-muted">
+              {item.location}
+              {item.location && item.type && <span aria-hidden="true"> · </span>}
+              {item.type}
             </p>
           )}
         </div>
-        {isCurrent && (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E7F6EE] px-3 py-1 text-[13px] font-medium text-[#146C43]">
-            <span aria-hidden="true" className="now-dot h-2 w-2 rounded-full bg-[#1F9D61]" />
-            {experienceIntro.presentLabel}
-          </span>
-        )}
       </div>
 
-      {/* Roles (newest first); several roles are joined by a thin line, LinkedIn-style */}
-      <ul className={`relative mt-6 space-y-7 ${multi ? 'pl-6' : ''}`}>
-        {multi && <span aria-hidden="true" className="absolute top-2.5 bottom-2.5 left-[4px] w-px bg-[#D9DFF6]" />}
+      {/* Roles (newest first); several roles hang off one thin rule */}
+      <ul className={`relative mt-7 space-y-8 border-t border-line pt-7 ${multi ? 'sm:pl-6' : ''}`}>
+        {multi && <span aria-hidden="true" className="absolute top-[38px] bottom-3 left-[3px] hidden w-px bg-line sm:block" />}
         {item.roles.map((role) => (
           <li key={`${role.title}-${role.start}`} className="relative">
             {multi && (
               <span
                 aria-hidden="true"
-                className={`absolute top-[7px] -left-6 h-[9px] w-[9px] rounded-full ring-4 ring-white ${
-                  role.end === null ? 'bg-brand-600' : 'bg-brand-200'
+                className={`absolute top-[9px] -left-6 hidden h-[7px] w-[7px] rounded-full sm:block ${
+                  role.end === null ? 'bg-brand-600' : 'border border-brand-200 bg-white'
                 }`}
               />
             )}
-            <p className="font-semibold text-ink">{role.title}</p>
-            <p className="mt-1 text-sm text-muted">
-              <DateRange role={role} />
-              <span aria-hidden="true"> · </span>
-              <span className="sr-only">, </span>
-              {formatDuration(monthsBetween(role.start, role.end))}
-            </p>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <p className="font-semibold text-ink">{role.title}</p>
+              <p className={`${meta} shrink-0 text-muted`}>
+                <DateRange role={role} />
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">, </span>
+                {formatDuration(monthsBetween(role.start, role.end))}
+              </p>
+            </div>
             <Highlights items={role.highlights} />
           </li>
         ))}
       </ul>
 
       {item.skills.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2 border-t border-[#EEF0F6] pt-5">
+        <ul className="mt-7 flex flex-wrap gap-x-2 gap-y-2 border-t border-line pt-6">
           {item.skills.map((s) => (
-            <li key={s} className="rounded-full bg-brand-50 px-3 py-1 text-[13px] text-brand-600">
+            <li key={s} className="rounded-full border border-line px-3 py-1 text-[13px] text-body">
               {s}
             </li>
           ))}
@@ -239,7 +215,7 @@ export default function Experience() {
           </Reveal>
 
           <Reveal delay={100}>
-            <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            <dl className={`mt-10 ${joinedGrid} grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4`}>
               <Stat value={`${years}+`} label={experienceIntro.stats.years} />
               <Stat value={String(institutions)} label={experienceIntro.stats.institutions} />
               <Stat value={String(currentCount)} label={experienceIntro.stats.current} />

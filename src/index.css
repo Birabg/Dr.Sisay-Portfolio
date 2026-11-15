@@ -391,3 +391,189 @@ body {
   opacity: 0;
   transform: translateY(16px);
 }
+
+/* ── Certifications: "paper peeking out" cards ─────────────────────────────── */
+.cert-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease;
+  box-shadow:
+    0 1px 2px rgba(27, 42, 107, 0.04),
+    0 24px 48px -30px rgba(27, 42, 107, 0.3);
+}
+.cert-card.is-tilting {
+  transition:
+    transform 0.12s linear,
+    box-shadow 0.4s ease;
+}
+
+/* The certificate photo, framed as a sheet of paper */
+.cert-paper {
+  --rot: -7deg;
+  position: absolute;
+  top: 26px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(18, 23, 46, 0.08),
+    0 22px 44px -12px rgba(18, 23, 46, 0.38);
+  transform: translateY(0) rotate(var(--rot));
+  transform-origin: 60% 40%;
+  opacity: 0.6;
+  filter: grayscale(0.35);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease;
+  overflow: hidden;
+}
+.cert-paper.is-landscape {
+  width: 74%;
+  right: -7%;
+}
+.cert-paper.is-portrait {
+  width: 50%;
+  right: -3%;
+}
+.cert-paper.is-featured {
+  --rot: -5deg;
+  width: 45%;
+  right: 4%;
+  box-shadow:
+    0 2px 4px rgba(18, 23, 46, 0.12),
+    0 26px 50px -14px rgba(232, 199, 116, 0.35),
+    0 22px 44px -12px rgba(8, 12, 30, 0.5);
+}
+.cert-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+/* One diagonal sweep of light on hover */
+.cert-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+
+/* Entrance: the paper slides up into place after its card (delay set inline) */
+.cert-paper-in {
+  position: absolute;
+  inset: 0;
+  transform: translateY(56px);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.6s ease;
+}
+.reveal.is-visible .cert-paper-in {
+  transform: none;
+  opacity: 1;
+}
+
+.cert-wash,
+.cert-view,
+.cert-glare {
+  transition: opacity 0.35s ease;
+}
+.cert-glare {
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.4), transparent 45%);
+}
+.cert-view {
+  opacity: 0;
+}
+
+/* Mouse / trackpad: everything reacts to hover and keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .cert-card.is-interactive:hover,
+  .cert-card.is-interactive:has(.cert-open:focus-visible) {
+    --lift: -4px;
+    box-shadow:
+      0 2px 4px rgba(27, 42, 107, 0.06),
+      0 40px 70px -30px rgba(27, 42, 107, 0.48);
+  }
+  .cert-card:hover .cert-paper,
+  .cert-card:has(.cert-open:focus-visible) .cert-paper {
+    transform: translateY(-16px) rotate(-2deg);
+    opacity: 1;
+    filter: none;
+  }
+  .cert-card:hover .cert-paper::after,
+  .cert-card:has(.cert-open:focus-visible) .cert-paper::after {
+    transform: translateX(130%);
+    transition: transform 0.7s ease;
+  }
+  .cert-card:hover .cert-wash,
+  .cert-card:has(.cert-open:focus-visible) .cert-wash {
+    opacity: 0.35;
+  }
+  .cert-card:hover .cert-view,
+  .cert-card:has(.cert-open:focus-visible) .cert-view,
+  .cert-card.is-tilting .cert-glare {
+    opacity: 1;
+  }
+}
+
+/* Touch screens: no hover, so the paper is shown clearly and the action is always visible */
+@media not ((hover: hover) and (pointer: fine)) {
+  .cert-paper {
+    --rot: -4deg;
+    opacity: 1;
+    filter: none;
+  }
+  .cert-view {
+    opacity: 1;
+  }
+}
+
+/* Gold seal on the A-FACS card: two rings of fine tick marks around a glowing medallion */
+.cert-seal-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(#e8c774 0deg 0.9deg, transparent 0.9deg 5deg);
+  mask: radial-gradient(circle closest-side, transparent 0 86%, #000 86.5% 97%, transparent 97.5%);
+}
+.cert-seal-ring.is-inner {
+  inset: 16%;
+  opacity: 0.7;
+  background: repeating-conic-gradient(#e8c774 0deg 0.7deg, transparent 0.7deg 3deg);
+  mask: radial-gradient(circle closest-side, transparent 0 84%, #000 84.5% 97%, transparent 97.5%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-card,
+  .cert-card.is-tilting {
+    transform: none;
+    transition: box-shadow 0.3s ease;
+  }
+  .cert-paper,
+  .cert-card:hover .cert-paper,
+  .cert-card:has(.cert-open:focus-visible) .cert-paper {
+    transform: rotate(-4deg);
+    transition:
+      opacity 0.3s ease,
+      filter 0.3s ease;
+  }
+  .cert-paper.is-featured {
+    transform: rotate(-4deg);
+  }
+  .cert-paper::after,
+  .cert-glare {
+    display: none;
+  }
+  .cert-paper-in {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}

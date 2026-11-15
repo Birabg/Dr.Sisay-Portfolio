@@ -4,3 +4,6 @@ dist
 .DS_Store
 .vercel
 *.tsbuildinfo
+
+# Files that must never be deployed (e.g. a certificate issued to someone else)
+/_excluded/

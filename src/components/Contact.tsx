@@ -87,10 +87,10 @@ function EmailPill() {
 function ProfileCard() {
   const city = profile.location.split(',')[0].trim()
   return (
-    <div className="rounded-[28px] border border-white/[0.18] bg-[#121D4D]/30 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-8">
+    <div className="rounded-[20px] border border-white/15 bg-[#121D4D]/35 p-7 backdrop-blur-md sm:p-8">
       <div className="flex items-center gap-5">
         {/* Avatar: face crop from the hero cutout */}
-        <div aria-hidden="true" className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full bg-[linear-gradient(160deg,#D9DFF6,#9FAEE6)] ring-4 ring-white">
+        <div aria-hidden="true" className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full bg-[linear-gradient(160deg,#D9DFF6,#9FAEE6)] ring-2 ring-white/80">
           {profile.photo && (
             <picture>
               <source srcSet={profile.photoWebpSmall} type="image/webp" />
@@ -115,21 +115,21 @@ function ProfileCard() {
       </div>
 
       {contact.status && (
-        <p className="mt-6 flex items-center gap-3 rounded-2xl bg-white/[0.08] px-4 py-3 text-sm text-white">
-          <span aria-hidden="true" className="now-dot h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
+        <p className="mt-6 flex items-start gap-3 text-sm leading-relaxed text-white">
+          <span aria-hidden="true" className="now-dot mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
           {contact.status}
         </p>
       )}
 
-      <dl className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-white/[0.12] bg-white/[0.06] p-4">
-          <dt className="text-xs tracking-[0.1em] text-brand-50 uppercase">{contact.labels.basedIn}</dt>
+      <dl className="mt-6 grid grid-cols-2 border-t border-white/15 pt-5">
+        <div>
+          <dt className="text-[12px] font-medium tracking-[0.14em] text-brand-100 uppercase">{contact.labels.basedIn}</dt>
           <dd className="mt-1 font-display text-lg font-semibold text-white">
             {city}, {contact.labels.country}
           </dd>
         </div>
-        <div className="rounded-2xl border border-white/[0.12] bg-white/[0.06] p-4">
-          <dt className="text-xs tracking-[0.1em] text-brand-50 uppercase">{contact.labels.experience}</dt>
+        <div className="border-l border-white/15 pl-5">
+          <dt className="text-[12px] font-medium tracking-[0.14em] text-brand-100 uppercase">{contact.labels.experience}</dt>
           <dd className="mt-1 font-display text-lg font-semibold text-white">
             {yearsInPractice}+ {contact.labels.years}
           </dd>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { journeyIntro, sections } from '../content'
+import { featureSurface, meta, surface } from '../lib/ui'
 import { journeyItems, mark, SHOW_PLACEHOLDERS, sectionNo } from '../lib/visible'
-import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 
@@ -141,39 +141,31 @@ export default function Journey() {
                     }`}
                   >
                     <article
-                      className={`flex flex-col gap-4 rounded-[24px] border p-6 sm:flex-row sm:gap-5 sm:p-8 ${mark(item.filled)} ${
+                      className={`p-6 sm:p-8 ${mark(item.filled)} ${
                         current
-                          ? 'border-brand-600 bg-[linear-gradient(135deg,#1B2A6B,#2A3C8F)] text-white shadow-[0_1px_2px_rgba(27,42,107,0.06),0_32px_64px_-28px_rgba(27,42,107,0.6)]'
-                          : 'border-[#E6E9F4] bg-white shadow-[0_1px_2px_rgba(27,42,107,0.04),0_24px_48px_-28px_rgba(27,42,107,0.25)]'
+                          ? featureSurface
+                          : surface
                       }`}
                     >
-                      <span
-                        className={`grid h-[52px] w-[52px] shrink-0 place-items-center rounded-2xl ${
-                          current ? 'bg-white/12 text-white ring-1 ring-white/20' : 'bg-brand-600 text-white'
-                        }`}
-                      >
-                        <Icon name={item.icon ?? 'graduation'} size={24} />
-                      </span>
+                      
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
                           {(item.hasPeriod || SHOW_PLACEHOLDERS) && (
                             <span
-                              className={`rounded-full px-3 py-1 text-[13px] font-medium ${mark(item.hasPeriod)} ${
-                                current ? 'bg-white/12 text-white' : 'bg-brand-50 text-brand-600'
-                              }`}
+                              className={`${meta} font-semibold tracking-[0.04em] ${mark(item.hasPeriod)} ${current ? 'text-brand-100' : 'text-brand-600'}`}
                             >
                               {item.period}
                             </span>
                           )}
                           {current && (
-                            <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] text-emerald-300 uppercase">
+                            <span className={`${meta} inline-flex items-center gap-2 font-medium text-emerald-300`}>
                               <span aria-hidden="true" className="now-dot h-2 w-2 rounded-full bg-emerald-400" />
                               {journeyIntro.nowLabel}
                             </span>
                           )}
                         </div>
                         <h3
-                          className={`mt-3 font-display text-[22px] leading-tight font-medium sm:text-[26px] ${
+                          className={`mt-8 font-display text-[22px] leading-tight font-semibold tracking-[-0.01em] sm:text-[26px] ${
                             current ? 'text-white' : 'text-ink'
                           }`}
                         >
@@ -197,8 +189,8 @@ export default function Journey() {
                     aria-hidden="true"
                     className={`absolute rounded-full transition-[background-color,box-shadow] duration-500 lg:relative lg:top-auto lg:left-auto lg:col-start-2 lg:row-start-1 lg:justify-self-center ${
                       current
-                        ? '-left-1 top-[35px] h-[30px] w-[30px] border-[3px] border-white bg-brand-600 shadow-[0_0_0_6px_rgba(27,42,107,0.15),0_0_28px_6px_rgba(27,42,107,0.45)] sm:top-[43px]'
-                        : `top-[39px] left-0 h-[22px] w-[22px] border-2 border-brand-600 sm:top-[47px] ${
+                        ? '-left-1 top-[18px] h-[30px] w-[30px] border-[3px] border-white bg-brand-600 shadow-[0_0_0_6px_rgba(27,42,107,0.15),0_0_28px_6px_rgba(27,42,107,0.45)] sm:top-[26px]'
+                        : `top-[22px] left-0 h-[22px] w-[22px] border-2 border-brand-600 sm:top-[30px] ${
                             isActive ? 'bg-brand-600 shadow-[0_0_0_6px_rgba(27,42,107,0.12)]' : 'bg-white'
                           }`
                     }`}

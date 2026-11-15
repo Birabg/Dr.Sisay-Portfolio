@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL as DEFAULT_SITE_URL } from './src/site'
-import { about, contact, experience, nameWithPostNominals, profile, seo as meta } from './src/content'
+import { about, certifications, contact, issuerNames, organizationLinks, experience, nameWithPostNominals, profile, seo as meta } from './src/content'
 
 // Node APIs without @types/node: reached through globalThis.process.
 type NodeProcess = { env: Record<string, string | undefined>; getBuiltinModule?: (id: string) => unknown }
@@ -44,6 +44,18 @@ function jsonLd() {
     alumniOf: meta.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     ...(acs && { memberOf: { '@type': 'Organization', name: acs.org, ...(acs.url ? { url: acs.url } : {}) } }),
     knowsLanguage: about.languages.map((l) => l.name),
+    hasCredential: certifications.map((c) => {
+      const issuers = issuerNames(c.issuer)
+        .map((name) => ({ '@type': 'Organization', name, ...(organizationLinks[name] && { url: organizationLinks[name] }) }))
+      return {
+        '@type': 'EducationalOccupationalCredential',
+        name: c.title,
+        ...(c.acronym !== c.title && { alternateName: c.acronym }),
+        credentialCategory: c.featured ? 'Fellowship' : 'Certificate',
+        recognizedBy: issuers.length === 1 ? issuers[0] : issuers,
+        ...(c.url && { url: c.url }),
+      }
+    }),
     ...(contact.linkedin && { sameAs: [contact.linkedin] }),
   }
   return JSON.stringify(data).replace(/</g, '\\u003c')

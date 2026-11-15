@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { mod, useCarousel } from '../hooks/useCarousel'
 import Icon from './Icon'
+import Lightbox from './Lightbox'
 
 export type CarouselItem = {
   src: string // WebP, full size
@@ -252,7 +253,18 @@ export default function Carousel({ items, labels }: { items: CarouselItem[]; lab
 
       <Lightbox
         open={lightboxOpen}
-        item={current}
+        item={{
+          src: current.src,
+          srcSet: current.srcSmall ? `${current.srcSmall} 480w, ${current.src} ${current.width}w` : undefined,
+          sizes: '(min-width: 640px) 853px, 100vw',
+          fallback: current.fallback,
+          width: current.width,
+          height: current.height,
+          alt: current.alt,
+          title: current.title,
+          caption: current.caption,
+          meta: `${current.showDate !== false ? `${current.date} · ` : ''}${pad(index + 1)} / ${pad(count)}`,
+        }}
         index={index}
         count={count}
         labels={labels}
@@ -270,133 +282,3 @@ export default function Carousel({ items, labels }: { items: CarouselItem[]; lab
   )
 }
 
-function Lightbox({
-  open,
-  item,
-  index,
-  count,
-  labels,
-  atStart,
-  atEnd,
-  onClose,
-  onPrev,
-  onNext,
-}: {
-  open: boolean
-  item: CarouselItem
-  index: number
-  count: number
-  labels: CarouselLabels
-  atStart: boolean
-  atEnd: boolean
-  onClose: () => void
-  onPrev: () => void
-  onNext: () => void
-}) {
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = ref.current
-    if (!dialog) return
-    if (open && !dialog.open) {
-      dialog.showModal() // modal: traps focus, makes the page inert, Esc fires "cancel"
-      document.documentElement.style.overflow = 'hidden'
-    } else if (!open && dialog.open) {
-      dialog.close()
-    }
-  }, [open])
-
-  const handleClose = () => {
-    document.documentElement.style.overflow = ''
-    onClose()
-  }
-
-  const navBtn =
-    'grid h-[52px] w-[52px] place-items-center rounded-full border-[1.5px] border-white/60 text-white transition-colors hover:bg-white hover:text-brand-600 aria-disabled:pointer-events-none aria-disabled:opacity-35'
-
-  return (
-    <dialog
-      ref={ref}
-      aria-label={labels.label}
-      onClose={handleClose}
-      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') onPrev()
-        else if (e.key === 'ArrowRight') onNext()
-        else if (e.key === 'Tab') {
-          // Strict focus trap: wrap from the last visible button to the first (and back).
-          const buttons = [...(ref.current?.querySelectorAll<HTMLElement>('button') ?? [])].filter((el) => el.offsetParent !== null)
-          const first = buttons[0]
-          const last = buttons[buttons.length - 1]
-          if (!first || !last) return
-          if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus())
-          else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus())
-        }
-      }}
-      className="moments-dialog on-dark m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-white"
-    >
-      {open && (
-        <div
-          className="flex h-full flex-col items-center justify-center gap-6 px-4 py-16 sm:px-24"
-          onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-        >
-          <button
-            type="button"
-            onClick={() => ref.current?.close()}
-            aria-label={labels.close}
-            className="absolute top-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-brand-600 sm:top-6 sm:right-6"
-          >
-            <Icon name="x" size={22} strokeWidth={2} />
-          </button>
-
-          <figure key={index} className="carousel-fade flex max-h-full min-h-0 flex-col items-center">
-            <Picture item={item} eager fit="contain" sizes="(min-width: 640px) 853px, 100vw" />
-            <figcaption className="mt-5 max-w-xl text-center">
-              <p className="text-xs font-medium tracking-[0.12em] text-brand-100 uppercase">
-                {item.showDate !== false && (
-                  <>
-                    {item.date} <span aria-hidden="true">·</span>{' '}
-                  </>
-                )}
-                {pad(index + 1)} / {pad(count)}
-              </p>
-              <p className="mt-2 font-display text-2xl font-medium">{item.title}</p>
-              {item.caption && <p className="mt-1 text-base text-brand-50">{item.caption}</p>}
-            </figcaption>
-          </figure>
-
-          {count > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={onPrev}
-                aria-label={labels.prev}
-                aria-disabled={atStart || undefined}
-                className={`${navBtn} absolute top-1/2 left-4 hidden -translate-y-1/2 sm:left-6 sm:grid`}
-              >
-                <Icon name="chevronLeft" size={22} strokeWidth={2} />
-              </button>
-              <button
-                type="button"
-                onClick={onNext}
-                aria-label={labels.next}
-                aria-disabled={atEnd || undefined}
-                className={`${navBtn} absolute top-1/2 right-4 hidden -translate-y-1/2 sm:right-6 sm:grid`}
-              >
-                <Icon name="chevronRight" size={22} strokeWidth={2} />
-              </button>
-              <div className="flex gap-3 sm:hidden">
-                <button type="button" onClick={onPrev} aria-label={labels.prev} aria-disabled={atStart || undefined} className={navBtn}>
-                  <Icon name="chevronLeft" size={22} strokeWidth={2} />
-                </button>
-                <button type="button" onClick={onNext} aria-label={labels.next} aria-disabled={atEnd || undefined} className={navBtn}>
-                  <Icon name="chevronRight" size={22} strokeWidth={2} />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-    </dialog>
-  )
-}
