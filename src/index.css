@@ -4,7 +4,7 @@
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
 
-  --color-page: #eef0f5;
+  --color-page: #f7f9fd; /* cool ice white: page and section background; cards stay #fff */
   --color-ink: #12172b;
   --color-body: #3d4459;
   --color-muted: #575e73;

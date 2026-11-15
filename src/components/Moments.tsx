@@ -16,7 +16,7 @@ export default function Moments() {
     dateMarkClass: mark(isFilled(m.date)),
   }))
   return (
-    <section id="moments" aria-labelledby="moments-title" className="relative isolate overflow-hidden bg-white">
+    <section id="moments" aria-labelledby="moments-title" className="relative isolate overflow-hidden bg-page">
       {/* Dot-grid texture and a soft periwinkle glow behind the carousel */}
       <div
         aria-hidden="true"

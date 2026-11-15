@@ -17,7 +17,7 @@ function Segment({ s }: { s: StatementSegment }) {
         </mark>
       )
     case 'muted':
-      // #7E86A6: lightest grey that still passes 3:1 for large text on #F6F7FB
+      // #7E86A6: lightest grey that still passes 3:1 for large text on the #F7F9FD page
       return <span className="text-[#7E86A6]">{s.text}</span>
     default:
       return <>{s.text}</>
@@ -190,7 +190,7 @@ function FactCard() {
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-[#F6F7FB]">
+    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-page">
       {/* Dot-grid texture, fading out towards the top-right */}
       <div
         aria-hidden="true"

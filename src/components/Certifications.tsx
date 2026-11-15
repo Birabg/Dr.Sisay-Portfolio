@@ -254,7 +254,7 @@ function CertCard({ cert, delay, onOpen }: CardProps) {
 
 function SummaryTile({ onViewAll }: { onViewAll: (el: HTMLElement) => void }) {
   return (
-    <article className="flex h-full min-h-[340px] flex-col rounded-[24px] border-[1.5px] border-[#C8CFEA] bg-[#F6F7FB] p-7 lg:min-h-[400px]">
+    <article className="flex h-full min-h-[340px] flex-col rounded-[24px] border-[1.5px] border-[#C8CFEA] bg-white p-7 lg:min-h-[400px]">
       <p className="flex items-baseline gap-3">
         <span className="font-display text-[64px] leading-none font-medium tracking-[-0.03em] text-brand-600 tabular-nums">
           {certifications.length}
@@ -310,7 +310,7 @@ export default function Certifications() {
   const at = viewer ?? 0
 
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className="relative isolate overflow-hidden bg-white">
+    <section id="certifications" aria-labelledby="certifications-title" className="relative isolate overflow-hidden bg-page">
       {/* Soft periwinkle glow behind the grid */}
       <div
         aria-hidden="true"

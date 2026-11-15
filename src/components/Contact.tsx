@@ -141,7 +141,7 @@ function ProfileCard() {
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-white">
+    <section id="contact" aria-labelledby="contact-title" className="bg-page">
       <div className="mx-auto max-w-[1432px] px-3 py-20 sm:px-10 sm:py-24 lg:py-[140px] xl:px-14">
         <Reveal>
           <div className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1B2A6B,#2B3E95_60%,#3A55C4)] px-6 py-14 text-white sm:rounded-[40px] sm:px-12 sm:py-16 lg:p-[90px]">

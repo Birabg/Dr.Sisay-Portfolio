@@ -37,7 +37,7 @@ export default function Footer() {
   const wordmark = useFitText()
 
   return (
-    <footer className="overflow-hidden bg-white">
+    <footer className="overflow-hidden bg-page">
       <div className="mx-auto max-w-[1432px] px-6 sm:px-10 xl:px-14">
         {/* Outlined wordmark (decorative: the name is in the copyright line) */}
         <div aria-hidden="true" className="pt-6 select-none">

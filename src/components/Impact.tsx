@@ -325,7 +325,7 @@ export default function Impact() {
   const committeeCats = [...new Set(impact.committees.items.map((i) => i.category))]
 
   return (
-    <section id="impact" aria-labelledby="impact-title" className="relative overflow-hidden bg-[#F6F7FB]">
+    <section id="impact" aria-labelledby="impact-title" className="relative overflow-hidden bg-page">
       {/* Faint dot grid, fading out from the top-right */}
       <div
         aria-hidden="true"

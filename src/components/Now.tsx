@@ -19,7 +19,7 @@ export default function Now() {
         : ''
 
   return (
-    <section id="now" aria-labelledby="now-title" className="bg-white px-3 sm:px-6">
+    <section id="now" aria-labelledby="now-title" className="bg-page px-3 sm:px-6">
       <div className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[#121D4D] text-white sm:rounded-[44px]">
         {/* Depth: line grid fading from the top centre + two soft glows */}
         <div

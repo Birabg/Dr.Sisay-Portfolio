@@ -90,7 +90,7 @@ export default function Journey() {
   if (!journeyItems.length) return null
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative overflow-hidden bg-white">
+    <section id="journey" aria-labelledby="journey-title" className="relative overflow-hidden bg-page">
       {/* Soft glow behind the end of the timeline */}
       <div
         aria-hidden="true"
