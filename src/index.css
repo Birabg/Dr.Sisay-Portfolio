@@ -670,3 +670,75 @@ body {
     transition: none;
   }
 }
+
+/* ── Experience: career timeline + role explorer ───────────────────────────── */
+/* Bars grow from their start date (clip, so the label isn't squashed), staggered by --d */
+.tl-bar {
+  clip-path: inset(0 100% 0 0 round 12px);
+  transition:
+    clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.reveal.is-visible .tl-bar {
+  clip-path: inset(0 0 0 0 round 12px);
+}
+.tl-training {
+  background-image: repeating-linear-gradient(-45deg, rgba(27, 42, 107, 0.07) 0 6px, transparent 6px 12px);
+}
+/* Tooltip: shown on hover and keyboard focus */
+.tl-tip {
+  opacity: 0;
+  transform: translate(var(--tx, -50%), 4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.tl-item:hover .tl-tip,
+.tl-item:has(:focus-visible) .tl-tip {
+  opacity: 1;
+  transform: translate(var(--tx, -50%), 0);
+}
+
+/* Panel: content slides/fades out, swaps, then back in; height follows */
+.exp-panel-body {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.exp-panel-body.is-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.exp-height {
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.exp-year {
+  animation: exp-year-in 0.4s ease both;
+}
+@keyframes exp-year-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-bar {
+    clip-path: none;
+    transition: none;
+  }
+  .exp-panel-body,
+  .exp-height,
+  .tl-tip {
+    transition: none;
+  }
+  .exp-panel-body.is-out {
+    opacity: 1;
+    transform: none;
+  }
+  .exp-year {
+    animation: none;
+  }
+}

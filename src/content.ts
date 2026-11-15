@@ -41,6 +41,8 @@ export const profile = {
   photoWebpSmall: '/doctor-360.webp', // used for the small Contact avatar
   photoWidth: 718,
   photoHeight: 1380,
+  // Professional body he belongs to (used in the search-engine data).
+  memberOf: { name: 'American College of Surgeons', url: 'https://www.facs.org/' },
   photoAlt:
     'Dr. Sisay G. Feyisa smiling with arms crossed, wearing a white coat over navy scrubs with a stethoscope around his neck',
 }
@@ -180,7 +182,7 @@ export type JourneyItem = {
   degree?: { short: string; text: string }
 }
 
-// Education and training, oldest first. (Work history lives in `experience` below.)
+// Education and training, oldest first. (Work history lives in `roles` below.)
 export const journey: JourneyItem[] = [
   { period: 'Jul 2010 — Jul 2016', title: 'Doctor of Medicine (MD)', place: 'University of Gondar, Gondar', icon: 'graduation', degree: { short: 'MD', text: 'Doctor of Medicine' } },
   {
@@ -193,97 +195,115 @@ export const journey: JourneyItem[] = [
   { period: 'Dec 2025 — Present', title: 'Associate Fellow (A-FACS)', place: 'American College of Surgeons', icon: 'award', current: true },
 ]
 
-// ── Experience (work history), newest first ─────────────────────────
-// Dates are 'YYYY-MM'; end: null means the role is ongoing. Durations are
-// computed at runtime. 'short' is used for the monogram tile.
-export type ExperienceRole = { title: string; start: string; end: string | null; highlights?: string[] }
-export type ExperienceItem = {
+// ── Experience ───────────────────────────────────────────────────────
+// One entry per role, newest first. Highlights: 4 per role, a 2–3 word title
+// and one short line each (all from his CV). kind 'training' = specialty training.
+export type HighlightIcon = 'shieldCheck' | 'hospital' | 'graduation' | 'users' | 'flask' | 'activity' | 'clipboard' | 'book' | 'heart'
+export type RoleHighlight = { icon: HighlightIcon; title: string; text: string }
+export type Role = {
+  id: string
+  title: string
+  shortTitle: string // label on the timeline bar
   org: string
-  short: string
-  roles: ExperienceRole[] // newest first
+  orgShort: string // monogram + timeline bar
   location: string
-  type?: string
+  start: string // 'YYYY-MM'
+  end: string | null // null = present
+  kind: 'role' | 'training'
   skills: string[]
-  highlight?: boolean // professional honour, shown as the featured credential card
-  url?: string // optional website, linked from the organisation name
+  highlights: RoleHighlight[]
 }
 
 export const experienceIntro = {
   heading: 'Where I',
   headingAccent: 'work', // shown in semibold navy
   subtitle: 'Surgeon, educator and clinical leader across Oromia.',
-  stats: { years: 'years in practice', institutions: 'institutions', current: 'current roles' },
-  // Fourth stat tile (a fixed number from the CV)
-  extraStat: { value: '72', label: 'staff led as Dean' },
+  stats: { years: 'years in practice', institutions: 'institutions', roles: 'roles' },
+  // Fourth stat (a fixed number from the CV)
+  extraStat: { value: 72, label: 'staff led as Dean' },
+  timelineLabel: 'Career at a glance',
+  timelineRange: '{start} – today', // {start} = first year on the axis
+  legend: { selected: 'Selected', role: 'Role', training: 'Specialty training' },
+  nowLabel: 'Now',
   presentLabel: 'Present',
-  listLabel: 'Work history',
-  showMore: 'Show more',
-  showLess: 'Show less',
+  tabsLabel: 'Roles',
+  skillsLabel: 'Skills',
+  prev: 'Previous role',
+  next: 'Next role',
 }
 
-export const experience: ExperienceItem[] = [
+export const roles: Role[] = [
   {
-    org: 'American College of Surgeons', short: 'ACS', url: 'https://www.facs.org/',
-    roles: [{ title: 'Associate Fellow', start: '2025-12', end: null }],
-    location: '', type: 'Fellowship', skills: [],
-    highlight: true, // professional honour, shown as a featured credential
-  },
-  {
-    org: 'Negele Arsi General Hospital and Medical College', short: 'NAGHMC',
+    id: 'naghmc-consultant',
+    title: 'Consultant General Surgeon',
+    shortTitle: 'Consultant Surgeon',
+    org: 'Negele Arsi General Hospital and Medical College',
+    orgShort: 'NAGHMC',
     location: 'Negele Arsi, Oromia, Ethiopia',
-    roles: [
-      {
-        title: 'Consultant General Surgeon', start: '2024-06', end: null,
-        highlights: [
-          'Oversees all surgical activities in the hospital, ensuring quality, safety and efficiency of care.',
-          'Member of the senior management team, shaping standards of care and short- and long-term strategy.',
-          'Trains surgical residents in the operating room and through structured workshops; lectures and runs skills sessions for medical students.',
-          'Member of the Institutional Review Board (IRB) and the hospital emergency response team, including community health education broadcasts.',
-        ],
-      },
-    ],
+    start: '2024-06',
+    end: null,
+    kind: 'role',
     skills: ['General Surgery', 'Laparoscopic Surgery', 'Trauma Surgery', 'Surgical Education'],
+    highlights: [
+      { icon: 'shieldCheck', title: 'Surgical oversight', text: 'Oversees all surgical activity in the hospital: quality, safety and efficient care.' },
+      { icon: 'hospital', title: 'Senior management', text: 'Shapes standards of care and short- and long-term hospital strategy.' },
+      { icon: 'graduation', title: 'Resident training', text: 'Trains residents in theatre and workshops; lectures and runs skills sessions.' },
+      { icon: 'users', title: 'IRB & emergency team', text: 'Member of the Institutional Review Board and the emergency response team.' },
+    ],
   },
   {
-    org: 'Madda Walabu University', short: 'MWU',
+    id: 'mwu-assistant-professor',
+    title: 'Assistant Professor of Surgery & General Surgeon',
+    shortTitle: 'Assistant Professor',
+    org: 'Madda Walabu University',
+    orgShort: 'MWU',
     location: 'Goba, Oromia, Ethiopia',
-    roles: [
-      {
-        title: 'Assistant Professor of Surgery & General Surgeon', start: '2024-02', end: '2025-02',
-        highlights: [
-          'Taught and mentored medical students and surgical residents in the Department of Surgery.',
-          'Hospital lead for an international study on patterns of cholecystectomy, and for the Global Surgical Case Mapping Initiative (MAGPIS).',
-          'Supervised surgical and medical services across health institutions in the Bale Zone.',
-          'Member of the College of Health Sciences Examination Committee; designed written exams, OSCEs and practical assessments.',
-        ],
-      },
-      {
-        title: 'General Practitioner & Lecturer', start: '2017-09', end: '2019-10',
-        highlights: [
-          'Served as Dean of the School of Medicine, leading 72 staff across four departments.',
-          'Head of the Department of Surgery, managing 22 staff.',
-          'Contributed to national curriculum development for the New Innovative Medical Education Initiative (NIMEI).',
-          "Delivered surgical care at rural hospitals under the Federal Ministry of Health's Saving Lives through Safe Surgery (SaLTS) initiative.",
-        ],
-      },
-    ],
+    start: '2024-02',
+    end: '2025-02',
+    kind: 'role',
     skills: ['General Surgery', 'Higher Education Teaching', 'Academic Leadership'],
+    highlights: [
+      { icon: 'graduation', title: 'Teaching & mentoring', text: 'Taught and mentored medical students and surgical residents in surgery.' },
+      { icon: 'flask', title: 'International research', text: 'Hospital lead for the cholecystectomy study and MAGPIS case mapping.' },
+      { icon: 'activity', title: 'Bale Zone supervision', text: 'Supervised surgical and medical services across Bale Zone institutions.' },
+      { icon: 'clipboard', title: 'Examination Committee', text: 'Designed written exams, OSCEs and practical assessments for the college.' },
+    ],
   },
   {
-    org: 'Arsi University, Asella Teaching and Referral Hospital', short: 'AU',
+    id: 'au-resident',
+    title: 'General Surgery Resident',
+    shortTitle: 'Surgery Resident',
+    org: 'Arsi University, Asella Teaching and Referral Hospital',
+    orgShort: 'AU',
     location: 'Asella, Oromia, Ethiopia',
-    roles: [
-      {
-        title: 'General Surgery Resident', start: '2019-10', end: '2024-01',
-        highlights: [
-          'Performed a wide range of emergency and elective surgical procedures.',
-          'Organised and led biweekly Morbidity & Mortality (M&M) educational sessions.',
-          'First responder during mass-casualty events, coordinating emergency surgical care and triage.',
-          'Taught medical students through bedside teaching, lectures and case-based discussions.',
-        ],
-      },
+    start: '2019-10',
+    end: '2024-01',
+    kind: 'training',
+    skills: ['General Surgery', 'Trauma Surgery', 'Surgical Education'],
+    highlights: [
+      { icon: 'activity', title: 'Emergency & elective', text: 'Performed a wide range of emergency and elective surgical procedures.' },
+      { icon: 'book', title: 'M&M sessions', text: 'Organised and led biweekly Morbidity & Mortality teaching sessions.' },
+      { icon: 'shieldCheck', title: 'Mass-casualty response', text: 'First responder in mass-casualty events, coordinating triage and surgical care.' },
+      { icon: 'graduation', title: 'Bedside teaching', text: 'Taught medical students at the bedside, in lectures and case discussions.' },
     ],
-    skills: [],
+  },
+  {
+    id: 'mwu-gp-dean',
+    title: 'General Practitioner, Lecturer & Dean of Medicine',
+    shortTitle: 'GP, Lecturer & Dean',
+    org: 'Madda Walabu University',
+    orgShort: 'MWU',
+    location: 'Goba, Oromia, Ethiopia',
+    start: '2017-09',
+    end: '2019-10',
+    kind: 'role',
+    skills: ['Higher Education Teaching', 'Academic Leadership'],
+    highlights: [
+      { icon: 'hospital', title: 'Dean of Medicine', text: 'Led the School of Medicine: 72 staff across four departments.' },
+      { icon: 'users', title: 'Head of Surgery', text: 'Headed the Department of Surgery, managing 22 staff.' },
+      { icon: 'book', title: 'National curriculum', text: 'Contributed to the national NIMEI medical curriculum.' },
+      { icon: 'heart', title: 'Rural safe surgery', text: "Delivered surgical care at rural hospitals under the FMoH's SaLTS initiative." },
+    ],
   },
 ]
 
@@ -572,7 +592,7 @@ export const contact = {
     newTab: '(opens in a new tab)',
     basedIn: 'Based in',
     country: 'ET', // shown as "[City], ET"
-    experience: 'Experience', // shown as "9+ yrs", computed from `experience`
+    experience: 'Experience', // shown as "9+ yrs", computed from `roles`
     years: 'yrs',
   },
 }

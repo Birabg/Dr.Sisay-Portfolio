@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { impact, sections, type ImpactCategory } from '../content'
+import { useCountUp } from '../lib/useCountUp'
 import { sectionNo } from '../lib/visible'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -16,8 +17,6 @@ const cardBase =
   'h-full rounded-[28px] transition-opacity duration-300'
 const lightCard = `${cardBase} border border-[#E6E9F4] bg-white`
 
-const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 /** Small uppercase category label with a coloured dot. */
 function CategoryLabel({ dot, className, children }: { dot: string; className: string; children: ReactNode }) {
   return (
@@ -26,38 +25,6 @@ function CategoryLabel({ dot, className, children }: { dot: string; className: s
       {children}
     </p>
   )
-}
-
-/** Counts up from 0 the first time it scrolls into view (900ms, ease-out). Final value straight away with reduced motion. */
-function useCountUp(target: number) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  const [value, setValue] = useState(() => (prefersReducedMotion() || !('IntersectionObserver' in window) ? target : 0))
-  useEffect(() => {
-    const el = ref.current
-    if (!el || value === target) return
-    let raf = 0
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        io.disconnect()
-        const t0 = performance.now()
-        const tick = (t: number) => {
-          const p = Math.min(1, (t - t0) / 900)
-          setValue(Math.round(target * (1 - (1 - p) ** 3)))
-          if (p < 1) raf = requestAnimationFrame(tick)
-        }
-        raf = requestAnimationFrame(tick)
-      },
-      { threshold: 0.5 },
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      cancelAnimationFrame(raf)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once
-  }, [target])
-  return { ref, value }
 }
 
 /* ── Decorations (all aria-hidden) ─────────────────────────────────────────────────────────── */
@@ -190,7 +157,7 @@ function Route({ sites, label }: { sites: string[]; label: string }) {
 /* ── Cards ─────────────────────────────────────────────────────────────────────────────────── */
 function FeaturedCard() {
   const f = impact.featured
-  const { ref, value } = useCountUp(f.stat.value)
+  const { ref, value } = useCountUp<HTMLParagraphElement>(f.stat.value)
   return (
     <article
       className={`${cardBase} relative isolate flex flex-col overflow-hidden bg-[linear-gradient(135deg,#1B2A6B_0%,#24368A_55%,#2E46A8_100%)] p-7 text-white sm:p-9 lg:min-h-[480px]`}

@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react'
-import { about, experience, journey, sections, type StatementSegment } from '../content'
-import { earliest } from '../lib/dates'
+import { about, journey, sections, type StatementSegment } from '../content'
 import { isFilled } from '../lib/filled'
-import { languages, mark, sectionNo } from '../lib/visible'
+import { firstStart, languages, mark, sectionNo } from '../lib/visible'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -27,8 +26,7 @@ function Segment({ s }: { s: StatementSegment }) {
 
 const label = 'text-[12px] font-semibold tracking-[0.12em] uppercase'
 
-// "Practising since 2017": the earliest start date anywhere in Experience.
-const firstStart = earliest(experience.flatMap((e) => e.roles.map((r) => r.start)))
+// "Practising since 2017": the earliest start date in Experience.
 const sinceYear = firstStart ? firstStart.slice(0, 4) : ''
 
 // Degree cards come from the journey items that carry a `degree`.

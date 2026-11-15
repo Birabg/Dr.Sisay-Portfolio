@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL as DEFAULT_SITE_URL } from './src/site'
-import { about, certifications, contact, issuerNames, organizationLinks, experience, nameWithPostNominals, profile, seo as meta } from './src/content'
+import { about, certifications, contact, issuerNames, organizationLinks, roles, nameWithPostNominals, profile, seo as meta } from './src/content'
 
 // Node APIs without @types/node: reached through globalThis.process.
 type NodeProcess = { env: Record<string, string | undefined>; getBuiltinModule?: (id: string) => unknown }
@@ -20,8 +20,7 @@ const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;
 
 /** schema.org Person + Physician, built from content.ts. */
 function jsonLd() {
-  const work = experience.find((e) => e.short === 'NAGHMC')
-  const acs = experience.find((e) => e.short === 'ACS')
+  const work = roles.find((r) => r.end === null && r.kind === 'role')
   const city = profile.location.split(',')[0].trim()
   const address = { '@type': 'PostalAddress', addressLocality: city, addressRegion: 'Oromia', addressCountry: 'ET' }
   const data = {
@@ -39,10 +38,10 @@ function jsonLd() {
     image: `${SITE_URL}/og-image.jpg`,
     address,
     ...(work && {
-      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.short, address },
+      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.orgShort, address },
     }),
     alumniOf: meta.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
-    ...(acs && { memberOf: { '@type': 'Organization', name: acs.org, ...(acs.url ? { url: acs.url } : {}) } }),
+    memberOf: { '@type': 'Organization', name: profile.memberOf.name, url: profile.memberOf.url },
     knowsLanguage: about.languages.map((l) => l.name),
     hasCredential: certifications.map((c) => {
       const issuers = issuerNames(c.issuer)
