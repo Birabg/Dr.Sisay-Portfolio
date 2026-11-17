@@ -8,9 +8,7 @@ import Experience from './components/Experience'
 import Certifications from './components/Certifications'
 import Impact from './components/Impact'
 import Moments from './components/Moments'
-import Now from './components/Now'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import WhatsNext from './components/WhatsNext'
 import { PageSwooshes } from './components/Swooshes'
 
 /**
@@ -48,10 +46,9 @@ export default function App() {
           <Certifications />
           <Impact />
           <Moments />
-          <Now />
-          <Contact />
         </main>
-        <Footer />
+        {/* Closing chapter: now → next → contact, with the site footer at its bottom */}
+        <WhatsNext />
       </div>
     </>
   )

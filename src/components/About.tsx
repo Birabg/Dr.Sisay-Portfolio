@@ -197,7 +197,7 @@ export default function About() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,42,107,0.1)_1px,transparent_1.5px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_top_right,black_15%,transparent_65%)]"
       />
 
-      <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
+      <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
         <Reveal>
           <Eyebrow id="about-title" asHeading number={sectionNo.about} label={sections.about.label} suffix={about.heading} />
         </Reveal>

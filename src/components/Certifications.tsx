@@ -150,7 +150,7 @@ function CertCard({ cert, delay, onOpen }: CardProps) {
   const featured = !!cert.featured
   const hasImage = !!cert.image
 
-  const shell = featured ? 'bg-[linear-gradient(135deg,#1B2A6B,#2B3E95)] text-white' : 'border border-[#E6E9F4] bg-white text-ink'
+  const shell = featured ? 'bg-[linear-gradient(135deg,#1B2A6B,#2B3E95)] text-white' : 'border border-line bg-white text-ink'
 
   return (
     <article
@@ -317,7 +317,7 @@ export default function Certifications() {
         className="pointer-events-none absolute top-[60%] left-1/2 -z-10 h-[75%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(142,162,245,0.28),rgba(142,162,245,0.1)_55%,transparent)]"
       />
 
-      <div className="mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
+      <div className="section-rule mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
             <Eyebrow number={sectionNo.certifications} label={sections.certifications.label} />

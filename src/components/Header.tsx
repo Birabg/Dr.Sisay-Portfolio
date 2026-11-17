@@ -246,7 +246,7 @@ export default function Header() {
 
               <div className="flex items-center justify-self-end">
                 <a
-                  href="#contact"
+                  href="#whats-next"
                   className="hidden min-h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-700 lg:inline-flex"
                 >
                   {ui.headerCta}

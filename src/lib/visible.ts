@@ -1,7 +1,7 @@
 // What the site shows, after hiding unfilled placeholder content.
 // On the live site unfilled items are removed; in dev they stay, marked with
 // a dashed outline and a "placeholder" tag (the .is-placeholder class).
-import { about, contact, roles, journey, moments, now, ui } from '../content'
+import { about, contact, roles, journey, moments, ui } from '../content'
 import { earliest, fullYearsSince } from './dates'
 import { isFilled } from './filled'
 
@@ -29,11 +29,6 @@ export const momentItems = moments
   .map((m) => ({ ...m, filled: isFilled(m.title) && (m.caption === '' || isFilled(m.caption)) }))
   .filter((m) => keep(m.filled))
 
-// Now: cards need a real title and text.
-export const nowItems = now.items
-  .map((item) => ({ ...item, filled: isFilled(item.title) && isFilled(item.text) }))
-  .filter((item) => keep(item.filled))
-
 export const languages = about.languages.filter((l) => keep(isFilled(l.name)))
 
 // Sections that disappear when they have nothing to show, and the nav that follows them.
@@ -49,11 +44,15 @@ export const yearsInPractice = firstStart ? fullYearsSince(firstStart) : 0
 // "Download CV" shows only once the file is actually in /public (checked at build time).
 export const cvHref = contact.cv && __CV_AVAILABLE__ ? contact.cv : ''
 
+// The role he holds today (end: null), or the most recent one.
+export const currentRole = roles.find((r) => r.end === null) ?? roles[0]
+
 // Distinct workplaces in the role list.
 export const institutions = new Set(roles.map((r) => r.org)).size
 
 // Section numbers ("01", "02"…) follow the sections actually shown, so hiding one leaves no gap.
-const order = ['about', 'journey', 'experience', 'certifications', 'impact', 'moments', 'now', 'contact'] as const
+const order = ['about', 'journey', 'experience', 'certifications', 'impact', 'moments', 'whatsNext'] as const
+const sectionId = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`) // whatsNext → whats-next
 export const sectionNo = Object.fromEntries(
-  order.filter((key) => sectionVisible[`#${key}`] ?? true).map((key, i) => [key, String(i + 1).padStart(2, '0')]),
+  order.filter((key) => sectionVisible[`#${sectionId(key)}`] ?? true).map((key, i) => [key, String(i + 1).padStart(2, '0')]),
 ) as Record<(typeof order)[number], string>

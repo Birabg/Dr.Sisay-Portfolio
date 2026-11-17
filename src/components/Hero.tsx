@@ -97,7 +97,7 @@ const photoHeight = 'h-[min(135vw,560px)] md:h-[clamp(520px,64vh,700px)] lg:h-[c
 /**
  * Hero: a white card (continuing from the header) sitting on a navy band.
  * The cutout photo is bottom-anchored and runs down to the band's bottom edge,
- * with layered depth behind it and floating cards in front.
+ * with layered depth behind it and info cards in front.
  * --band is the visible height of the navy band below the card.
  */
 export default function Hero() {
@@ -255,8 +255,7 @@ export default function Hero() {
                       <li key={`${b.title}-${i}`} className={`depth-badge absolute ${badgePositions[i]}`}>
                         <div className="anim-badge" style={{ '--delay': `${750 + i * 140}ms` } as CSSProperties}>
                           <div
-                            className="anim-float flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 backdrop-blur-md"
-                            style={{ '--float-dur': `${5 + i}s`, '--float-delay': `${-i * 1.7}s` } as CSSProperties}
+                            className="flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 backdrop-blur-md"
                           >
                             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
                               <Icon name={b.icon} />

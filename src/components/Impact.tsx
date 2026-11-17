@@ -15,7 +15,7 @@ const ORDER: ImpactCategory[] = ['leadership', 'research', 'service']
 
 const cardBase =
   'h-full rounded-[28px] transition-opacity duration-300'
-const lightCard = `${cardBase} border border-[#E6E9F4] bg-white`
+const lightCard = `${cardBase} border border-line bg-white`
 
 /** Small uppercase category label with a coloured dot. */
 function CategoryLabel({ dot, className, children }: { dot: string; className: string; children: ReactNode }) {
@@ -332,7 +332,7 @@ export default function Impact() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,42,107,0.1)_1px,transparent_1.5px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom_left,black_10%,transparent_55%)]"
       />
 
-      <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
+      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
             <Eyebrow number={sectionNo.impact} label={sections.impact.label} />

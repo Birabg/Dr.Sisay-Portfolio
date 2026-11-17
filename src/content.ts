@@ -12,6 +12,8 @@ export const profile = {
   fullName: 'Sisay Girma Feyisa',
   postNominals: 'MD, A-FACS',
   shortName: 'Dr. Sisay',
+  // Huge name at the very bottom of the page (split in two lines on phones, at the middle space).
+  wordmark: 'Dr. Sisay G. Feyisa',
   // Small italic line above the headline.
   role: 'General Surgeon',
   // Line under the hero headline.
@@ -20,12 +22,12 @@ export const profile = {
   // Big hero headline. The accent part is shown in navy.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
-  // Career goal: the ONE source for this message. Shown in full in Now
-  // ("Working on") and as the short status on the Contact card.
+  // Career goal: the ONE source for this message (used by the "What's next" chapter).
   goal: {
-    title: 'Subspecialty training',
-    text: 'Pursuing a fellowship in Hepato-Pancreato-Biliary (HPB) Surgery or Minimal Access Surgery (MAS).',
-    short: 'Seeking HPB or MAS subspecialty training',
+    title: 'Subspecialty fellowship',
+    areas: 'Hepato-Pancreato-Biliary or Minimal Access Surgery',
+    // Same, with abbreviations (used in the lede sentence).
+    areasLong: 'Hepato-Pancreato-Biliary (HPB) or Minimal Access Surgery (MAS)',
     tags: ['HPB Surgery', 'Minimal Access Surgery'],
   },
   // Quote shown on the right of the hero (below the text on tablet/mobile).
@@ -38,7 +40,7 @@ export const profile = {
   photo: '/doctor.png', // PNG fallback
   photoWebp: '/doctor.webp', // 718px wide
   photoWebpMedium: '/doctor-540.webp', // 540px wide (phones)
-  photoWebpSmall: '/doctor-360.webp', // used for the small Contact avatar
+  photoWebpSmall: '/doctor-360.webp', // 360px wide
   photoWidth: 718,
   photoHeight: 1380,
   // Professional body he belongs to (used in the search-engine data).
@@ -69,11 +71,10 @@ export const ui = {
     { href: '#certifications', label: 'Certifications' },
     { href: '#impact', label: 'Impact' },
     { href: '#moments', label: 'Moments' },
-    { href: '#now', label: 'Now' },
-    { href: '#contact', label: 'Contact' },
+    { href: '#whats-next', label: 'Contact' },
   ],
   // On mid-size screens (1024–1279px) only these show in the header; the rest go under "More".
-  navPrimary: ['#about', '#experience', '#certifications', '#moments', '#contact'],
+  navPrimary: ['#about', '#experience', '#certifications', '#moments', '#whats-next'],
   navMore: 'More',
   headerCta: 'Get in touch',
   heroCta: 'View my journey',
@@ -106,8 +107,7 @@ export const sections = {
   certifications: { label: 'Certifications' },
   impact: { label: 'Impact' },
   moments: { label: 'Proud moments' },
-  now: { label: 'Now' },
-  contact: { label: 'Contact' },
+  whatsNext: { label: "What's next" },
 }
 
 // Statement styles: 'normal' | 'bold' (semibold navy) |
@@ -536,43 +536,24 @@ export const moments: Moment[] = [
   },
 ]
 
-export type NowIcon = 'flask' | 'book' | 'stethoscope' | 'graduation'
-export type NowItem = { label: string; icon: NowIcon; title: string; text: string; tags?: string[] }
-
-export const now = {
-  heading: "What I'm doing",
-  headingAccent: 'right now', // shown with a gradient
-  updatedLabel: 'Updated',
-  updated: '[Month Year]', // e.g. 'June 2026'. Leave '' to hide the pill.
-  currentLabel: 'Current role',
-  currentBadge: 'Current',
-  // Featured card. `since`: its first 4-digit year is also shown as a large outlined number.
-  current: {
-    position: 'Consultant General Surgeon',
-    place: 'Negele Arsi General Hospital and Medical College', // second line, after now.atLabel
-    location: 'Negele Arsi, Ethiopia',
-    since: 'Jun 2024',
-    text: '', // optional: one or two lines on the role day to day ('' hides it)
-  },
-  sinceLabel: 'Since', // shown as "Since Jun 2024"
-  atLabel: 'at', // shown before current.place
-  items: [
-    { label: 'Working on', icon: 'flask', ...profile.goal }, // from profile.goal
-    {
-      label: 'Currently learning', // hidden until filled in
-      icon: 'book',
-      title: '[Topic or course]',
-      text: '[One line on why it matters to him]',
-      tags: ['[Course or book]'],
-    },
-  ] as NowItem[],
+// ── What's next: the closing chapter (now → next → contact) ──────────
+// "Now" comes from the current role in `roles` (end: null); "Next" from profile.goal.
+export const whatsNext = {
+  heading: 'Building toward',
+  headingAccent: 'HPB & minimal access surgery', // gradient, on its own line
+  // {areas} = profile.goal.areasLong, {city} = the current role's city.
+  lede: "I'm pursuing subspecialty fellowship training in {areas}, while continuing to lead surgical care at {city}.",
+  nowTag: 'Now',
+  nextTag: 'Next · Seeking',
+  sinceLabel: 'Since', // "Since Jun 2024"
 }
 
 export const contact = {
   heading: "Let's",
-  headingAccent: 'connect.', // shown in semibold
-  text: 'For professional enquiries, collaborations or opportunities.',
-  replyTime: 'I usually reply within [2 days].', // leave '' to hide
+  headingAccent: 'connect.', // shown in semibold navy
+  text: 'For fellowship opportunities, collaborations or professional enquiries.',
+  openToLabel: 'Open to',
+  openTo: ['Fellowship programs', 'Research collaborations', 'Professional enquiries'],
   // sisaygirm@gmail.com, stored in two parts and joined in the browser after the page
   // loads, so the full address never appears as one string for spam scrapers.
   email: { user: 'sisaygirm', domain: 'gmail.com' },
@@ -580,20 +561,20 @@ export const contact = {
   telegram: '', // e.g. 'https://t.me/username'
   // The Download CV buttons appear automatically once this file exists in /public.
   cv: '/cv.pdf',
-  status: profile.goal.short, // shown with a green dot on the profile card; '' hides it
   labels: {
-    copy: 'Copy',
+    copy: 'Copy email',
     copied: 'Copied',
     copiedAnnouncement: 'Email address copied to the clipboard',
     copyAria: 'Copy email address',
     linkedin: 'LinkedIn',
+    sendEmail: 'Send an email',
     telegram: 'Telegram',
     cv: 'Download CV',
     newTab: '(opens in a new tab)',
     basedIn: 'Based in',
-    country: 'ET', // shown as "[City], ET"
-    experience: 'Experience', // shown as "9+ yrs", computed from `roles`
-    years: 'yrs',
+    experience: 'Experience', // shown as "9+ years", computed from `roles`
+    years: 'years',
+    languages: 'Languages', // the first three of about.languages
   },
 }
 

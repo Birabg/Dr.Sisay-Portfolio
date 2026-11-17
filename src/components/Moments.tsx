@@ -27,7 +27,7 @@ export default function Moments() {
         className="pointer-events-none absolute top-[58%] left-1/2 -z-10 h-[70%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(142,162,245,0.32),rgba(142,162,245,0.12)_55%,transparent)]"
       />
 
-      <div className="mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
+      <div className="section-rule mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
         <Reveal className="text-center">
           <Eyebrow center number={sectionNo.moments} label={sections.moments.label} />
           <h2

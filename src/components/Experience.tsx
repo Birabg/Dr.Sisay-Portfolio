@@ -389,7 +389,7 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="bg-page">
-      <div className="mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-[150px] xl:px-14">
+      <div className="section-rule mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-6">
             <Eyebrow number={sectionNo.experience} label={sections.experience.label} />

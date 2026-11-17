@@ -12,7 +12,7 @@ const optional: Row[] = []
 // Where each top-level export shows up on the site.
 const where: Record<string, string> = {
   profile: 'Hero', heroBadges: 'Hero', about: 'About', journey: 'Journey', experience: 'Experience',
-  certifications: 'Certifications', impact: 'Impact', moments: 'Proud moments', now: 'Now', contact: 'Contact',
+  certifications: 'Certifications', impact: 'Impact', moments: 'Proud moments', whatsNext: "What's next", contact: "What's next",
 }
 
 function walk(value: unknown, path: string) {
