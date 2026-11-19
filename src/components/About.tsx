@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { about, journey, sections, type StatementSegment } from '../content'
 import { isFilled } from '../lib/filled'
 import { firstStart, languages, mark, sectionNo } from '../lib/visible'
@@ -85,6 +85,17 @@ function Story() {
           {p}
         </p>
       ))}
+      {about.alsoWrittenAs.length > 0 && (
+        <p className="mt-5 text-sm text-muted">
+          Also written as{' '}
+          {about.alsoWrittenAs.map((n, i) => (
+            <Fragment key={n.text}>
+              {i > 0 && ' · '}
+              <span lang={n.lang}>{n.text}</span>
+            </Fragment>
+          ))}
+        </p>
+      )}
 
       {degrees.length > 0 && (
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:mt-auto xl:pt-10">

@@ -14,12 +14,12 @@ export const profile = {
   shortName: 'Dr. Sisay',
   // Huge name at the very bottom of the page (split in two lines on phones, at the middle space).
   wordmark: 'Dr. Sisay G. Feyisa',
-  // Small italic line above the headline.
+  // Shown in navy inside the hero h1, after his full name.
   role: 'General Surgeon',
   // Line under the hero headline.
   subtitle: 'Consultant General Surgeon · Assistant Professor of Surgery',
   location: 'Negele Arsi, Oromia, Ethiopia',
-  // Big hero headline. The accent part is shown in navy.
+  // Small italic line above the hero h1.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
   // Career goal: the ONE source for this message (used by the "What's next" chapter).
@@ -49,8 +49,7 @@ export const profile = {
   photoHeight: 1380,
   // Professional body he belongs to (used in the search-engine data).
   memberOf: { name: 'American College of Surgeons', url: 'https://www.facs.org/' },
-  photoAlt:
-    'Dr. Sisay G. Feyisa smiling with arms crossed, wearing a white coat over navy scrubs with a stethoscope around his neck',
+  photoAlt: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general surgeon',
 }
 
 /** "Dr. Sisay G. Feyisa, MD, A-FACS" */
@@ -59,9 +58,9 @@ export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 // Search engines and link previews (<title>, meta description, Open Graph, JSON-LD).
 // The site's address is SITE_URL in src/site.ts.
 export const seo = {
-  title: 'Dr. Sisay Girma Feyisa — General Surgeon in Negele Arsi, Ethiopia', // ≤ 65 characters
+  title: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa) — General Surgeon', // ≤ 65 characters
   description: // 150–160 characters
-    'Dr. Sisay Girma Feyisa, MD, A-FACS, consultant general surgeon at Negele Arsi General Hospital in Oromia, Ethiopia. ATLS Instructor with laparoscopic training.',
+    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general surgeon at Negele Arsi General Hospital in Oromia, Ethiopia, and an ATLS Instructor.',
   siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
   imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
   themeColor: '#1B2A6B',
@@ -71,7 +70,17 @@ export const seo = {
   givenName: 'Sisay',
   additionalName: 'Girma', // father's name
   familyName: 'Feyisa', // grandfather's name (og profile:last_name)
-  alternateNames: ['Sisay Girma', 'Dr. Sisay Girma', 'Sisay G. Feyisa'],
+  // Every common form of his name, incl. Amharic (Ge'ez script) and Afaan Oromo (Qubee) spellings
+  alternateNames: [
+    'Dr. Sisay Girma Feyisa',
+    'Dr. Sisay G. Feyisa',
+    'Sisay G. Feyisa',
+    'Dr. Sisay Girma',
+    'Sisay Girma',
+    'Sisay Feyisa',
+    'ሲሳይ ግርማ ፈይሳ',
+    'Sisaay Girmaa Fayyisaa',
+  ],
   jobTitle: 'Consultant General Surgeon',
   alumniOf: ['University of Gondar', 'Arsi University'],
   region: 'Oromia',
@@ -143,7 +152,7 @@ export const about = {
   heading: 'Who I am', // shown after the eyebrow label
   statement: [
     { text: "I'm ", style: 'normal' },
-    { text: 'Dr. Sisay G. Feyisa', style: 'bold' },
+    { text: 'Dr. Sisay Girma Feyisa', style: 'bold' },
     { text: ', a ', style: 'normal' },
     { text: 'general surgeon', style: 'highlight' },
     { text: ' and assistant professor of surgery in Oromia, ', style: 'normal' },
@@ -152,6 +161,12 @@ export const about = {
     { text: '.', style: 'normal' },
   ] as StatementSegment[],
   storyLabel: 'My story',
+  // Small muted line at the end of the story: other ways his name is written
+  alsoWrittenAs: [
+    { text: 'Sisay G. Feyisa' },
+    { text: 'ሲሳይ ግርማ ፈይሳ', lang: 'am' },
+    { text: 'Sisaay Girmaa Fayyisaa', lang: 'om' },
+  ] as { text: string; lang?: string }[],
   paragraphs: [
     "I'm a medical doctor and specialist in general surgery. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, as well as laparoscopic surgery.",
     "Alongside clinical practice, I'm deeply committed to surgical education, leadership and mentorship: teaching medical students and residents in the operating room and the classroom, and always working toward the highest standard of patient care.",

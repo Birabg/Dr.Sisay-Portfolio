@@ -128,19 +128,22 @@ export default function Hero() {
           <div className="relative mx-auto grid max-w-[1432px] px-5 sm:px-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:gap-x-8 lg:grid-cols-[minmax(0,46fr)_minmax(0,31fr)_minmax(0,23fr)] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-8 xl:px-14">
             {/* Text */}
             <div className="relative z-20 self-center pt-6 pb-10 @container sm:pt-8 md:col-start-1 md:row-start-1 md:pt-12 md:pb-8 lg:row-start-2 lg:self-start lg:py-8">
-              {/* The page's one h1: who he is (small line) + the headline */}
-              <h1 id="hero-title">
-                <span className="hero-rise block text-base font-normal text-muted italic" style={{ animationDelay: '250ms' }}>
-                  {`${profile.name} · ${profile.role}`}
-                </span>
-                <span
-                  className="hero-rise mt-4 block font-display text-[clamp(2.25rem,9.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-ink md:text-[clamp(2.5rem,5.4vw,3.5rem)] lg:text-[clamp(40px,min(5.6vw,10.9cqi),92px)] lg:whitespace-nowrap"
-                  style={{ animationDelay: '330ms' }}
-                >
-                  {profile.headline}{' '}
-                  <span className="text-brand-600 lg:block">{profile.headlineAccent}</span>
-                </span>
+              {/* Small italic line, then the page's one h1: his full name + role (navy) */}
+              <p className="hero-rise text-base text-muted italic" style={{ animationDelay: '250ms' }}>
+                {`${profile.headline} ${profile.headlineAccent}`}
+              </p>
+              <h1
+                id="hero-title"
+                className="hero-rise mt-4 font-display text-[clamp(2.25rem,9.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-ink md:text-[clamp(2.5rem,5.4vw,3.5rem)] lg:text-[clamp(40px,min(5.6vw,10cqi),92px)] lg:whitespace-nowrap"
+                style={{ animationDelay: '330ms' }}
+              >
+                <span className="block">{`Dr. ${profile.fullName}`}</span>{' '}
+                <span className="block text-brand-600">{profile.role}</span>
               </h1>
+              {/* The short form of his name that people use */}
+              <p className="hero-rise mt-4 text-sm text-muted sm:text-base" style={{ animationDelay: '370ms' }}>
+                {`${profile.name} · ${profile.role}`}
+              </p>
               {profile.subtitle && (
                 <Rise delay={410}>
                   {/* Each title stays whole; if the line wraps, it breaks after a "·" */}

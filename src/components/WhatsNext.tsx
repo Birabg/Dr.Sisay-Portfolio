@@ -361,7 +361,7 @@ function PanelFooter() {
       </Reveal>
       <div className="flex flex-col items-center gap-5 border-t border-white/10 py-8 text-sm text-[#C9D1F5] md:flex-row md:justify-between">
         <p className="text-center">
-          © {year} {profile.fullName}, {profile.postNominals}
+          {`© ${year} Dr. ${profile.fullName} (${profile.name.replace(/^Dr. /, '')}), ${profile.postNominals}`}
         </p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
