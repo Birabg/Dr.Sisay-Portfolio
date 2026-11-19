@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { about, contact, footer, profile, sections, whatsNext as t } from '../content'
 import { formatMonth } from '../lib/dates'
 import { isFilled } from '../lib/filled'
-import { currentRole, cvHref, navItems, sectionNo, SHOW_PLACEHOLDERS, yearsInPractice } from '../lib/visible'
+import { currentRole, cvHref, navItems, sectionNo, SHOW_PLACEHOLDERS, yearsInPracticeAt } from '../lib/visible'
+import { useToday } from '../lib/today'
 import FitText from './FitText'
 import Icon from './Icon'
 import Reveal from './Reveal'
@@ -199,6 +200,9 @@ function ConnectCard() {
   const email = useEmail()
   return (
     <div className="rounded-[32px] bg-white p-7 text-ink shadow-[0_40px_80px_-30px_rgba(4,8,30,0.6)] sm:p-12">
+      <p className="mb-4 text-[12px] font-medium tracking-[0.14em] text-muted uppercase">
+        {`${contact.label} Dr. ${profile.fullName}`}
+      </p>
       <h3 className="font-display text-[clamp(40px,4.4vw,56px)] leading-[1.02] font-light tracking-[-0.02em]">
         {contact.heading} <span className="font-semibold text-brand-600">{contact.headingAccent}</span>
       </h3>
@@ -266,6 +270,7 @@ function ConnectCard() {
 }
 
 function ProfileCard() {
+  const yearsInPractice = yearsInPracticeAt(useToday())
   const facts = [
     { label: contact.labels.basedIn, value: cityCountry },
     { label: contact.labels.experience, value: `${yearsInPractice}+ ${contact.labels.years}` },
@@ -289,7 +294,12 @@ function ProfileCard() {
       {profile.photo && (
         <picture>
           <source
-            srcSet={`${profile.photoWebpMedium} 540w, ${profile.photoWebp} ${profile.photoWidth}w`}
+            srcSet={`${profile.photoAvifSmall} 360w, ${profile.photoAvifMedium} 540w, ${profile.photoAvif} ${profile.photoWidth}w`}
+            sizes="240px"
+            type="image/avif"
+          />
+          <source
+            srcSet={`${profile.photoWebpSmall} 360w, ${profile.photoWebpMedium} 540w, ${profile.photoWebp} ${profile.photoWidth}w`}
             sizes="240px"
             type="image/webp"
           />
@@ -333,7 +343,7 @@ const wordmarkFont = 'font-display font-semibold tracking-[-0.04em] pr-[0.04em]'
 const wordmarkFill = 'bg-[linear-gradient(180deg,rgba(214,222,255,0.22),rgba(214,222,255,0))] bg-clip-text pb-[0.14em] text-transparent'
 
 function PanelFooter() {
-  const year = new Date().getFullYear()
+  const year = useToday().getFullYear()
   return (
     <footer className="mt-20 lg:mt-28">
       {/* Same width as the footer bar below, so its edges line up with the © text and "Back to top" */}
@@ -383,7 +393,7 @@ export default function WhatsNext() {
         {/* Depth: line grid fading from the top centre + two glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px] bg-center [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"
+          className="pointer-events-none absolute inset-0 -z-10 tex-grid-light [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"
         />
         <div aria-hidden="true" className="pointer-events-none absolute -top-[620px] left-1/2 -z-10 h-[1200px] w-[1400px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(70,96,220,0.5),rgba(70,96,220,0.16)_55%,transparent)]" />
         <div aria-hidden="true" className="pointer-events-none absolute top-[38%] -right-[420px] -z-10 h-[1000px] w-[1000px] rounded-full bg-[radial-gradient(closest-side,rgba(59,91,219,0.28),rgba(59,91,219,0.09)_55%,transparent)]" />

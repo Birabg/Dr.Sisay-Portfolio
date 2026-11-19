@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 export const mod = (n: number, m: number) => ((n % m) + m) % m
 
 function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+  // false on the server and during hydration (so the HTML matches); the effect reads the real value.
+  const [matches, setMatches] = useState(false)
   useEffect(() => {
     const mq = window.matchMedia(query)
     const onChange = () => setMatches(mq.matches)

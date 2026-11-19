@@ -906,3 +906,33 @@ body {
     transition: none;
   }
 }
+
+/* Decorative textures as tiny SVG tiles: same look as the old repeating CSS gradients, but painted
+   as an image instead of thousands of gradient tiles (much cheaper to rasterise on phones). */
+.tex-dots {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.25' fill='%231B2A6B' fill-opacity='.1'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
+}
+.tex-dots-hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.25' fill='%231B2A6B' fill-opacity='.07'/%3E%3C/svg%3E");
+  background-size: 22px 22px;
+}
+.tex-grid-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' stroke='%23fff' stroke-opacity='.035'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  background-position: center;
+}
+
+/* Below-the-fold chapters: the browser skips their layout and paint until they near the viewport
+   (faster first render on phones). `auto` remembers each section's real height once rendered.
+   Content stays in the DOM: crawlers, find-in-page and screen readers still see all of it. */
+#about,
+#journey,
+#experience,
+#certifications,
+#impact,
+#moments,
+#whats-next {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}

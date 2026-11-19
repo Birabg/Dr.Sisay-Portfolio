@@ -1,4 +1,4 @@
-// Straightens the certificate photos in public/CERTIFICATES and writes web versions to public/certificates-web.
+// Straightens the certificate photos in source-images/certificates (never deployed) and writes web versions to public/certificates-web.
 // Run: npm run certificates   (originals are never modified)
 //
 // How it works, per photo:
@@ -35,7 +35,7 @@ const jobs: Job[] = [
   { file: 'GLAP.jpeg', slug: 'glap', isPaper: (r, g, b) => lum(r, g, b) > 150 && Math.max(r, g, b) - Math.min(r, g, b) < 70, inset: 0.008 },
 ]
 
-const SRC = 'public/CERTIFICATES'
+const SRC = 'source-images/certificates'
 const OUT = 'public/certificates-web'
 const DEBUG = process.env.CERT_DEBUG // optional folder for corner-overlay previews
 const THUMB_W = 900

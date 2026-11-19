@@ -1,19 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 
-const reduced = () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Counts up from 0 the first time the element is half in view (ease-out). Shows the final value straight away with reduced motion. */
+/**
+ * Counts up from 0 the first time the element is half in view (ease-out).
+ * The prerendered HTML (and the first client render) hold the real number, so crawlers and
+ * no-JS visitors read it; the count-up is armed after hydration. Off with reduced motion.
+ */
 export function useCountUp<T extends HTMLElement>(target: number, duration = 900) {
   const ref = useRef<T>(null)
-  const [value, setValue] = useState(() => (reduced() || !('IntersectionObserver' in window) ? target : 0))
+  const [value, setValue] = useState(target)
   useEffect(() => {
     const el = ref.current
-    if (!el || value === target) return
+    if (!el || reduced() || !('IntersectionObserver' in window)) return
     let raf = 0
+    let first = true
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return
+        const wasFirst = first
+        first = false
+        if (!entry.isIntersecting) {
+          if (wasFirst) setValue(0) // off screen at load: count up when it scrolls in
+          return
+        }
         io.disconnect()
+        if (wasFirst) return // on screen at load: leave the number as it is
         const t0 = performance.now()
         const tick = (t: number) => {
           const p = Math.min(1, (t - t0) / duration)

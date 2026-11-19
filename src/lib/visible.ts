@@ -39,7 +39,7 @@ export const navItems = ui.nav.filter((l) => sectionVisible[l.href] ?? true)
 
 // "9+" years in practice, from the earliest role start.
 export const firstStart = earliest(roles.map((r) => r.start))
-export const yearsInPractice = firstStart ? fullYearsSince(firstStart) : 0
+export const yearsInPracticeAt = (today: Date) => (firstStart ? fullYearsSince(firstStart, today) : 0)
 
 // "Download CV" shows only once the file is actually in /public (checked at build time).
 export const cvHref = contact.cv && __CV_AVAILABLE__ ? contact.cv : ''

@@ -46,8 +46,8 @@ function ArchPhoto() {
       <div className="relative h-[360px] overflow-hidden rounded-[200px_200px_28px_28px] bg-[linear-gradient(170deg,#E4E9FB_0%,#C3CDF2_55%,#9FAEE6_100%)] sm:h-[480px] xl:h-full xl:min-h-[520px]">
         <img
           src={p.src}
-          srcSet={`${p.srcSmall} 480w, ${p.src} ${p.width}w`}
-          sizes="(min-width: 1280px) 380px, 420px"
+          srcSet={`${p.srcSmall} 480w, ${p.srcMedium} 640w, ${p.src} ${p.width}w`}
+          sizes="(min-width: 1280px) 380px, min(420px, calc(100vw - 48px))"
           width={p.width}
           height={p.height}
           alt={p.alt}
@@ -194,7 +194,7 @@ export default function About() {
       {/* Dot-grid texture, fading out towards the top-right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,42,107,0.1)_1px,transparent_1.5px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_top_right,black_15%,transparent_65%)]"
+        className="pointer-events-none absolute inset-0 tex-dots [mask-image:linear-gradient(to_top_right,black_15%,transparent_65%)]"
       />
 
       <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">

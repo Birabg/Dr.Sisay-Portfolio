@@ -329,7 +329,7 @@ export default function Impact() {
       {/* Faint dot grid, fading out from the top-right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,42,107,0.1)_1px,transparent_1.5px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom_left,black_10%,transparent_55%)]"
+        className="pointer-events-none absolute inset-0 tex-dots [mask-image:linear-gradient(to_bottom_left,black_10%,transparent_55%)]"
       />
 
       <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">

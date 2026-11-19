@@ -1,11 +1,12 @@
 import { useState, type CSSProperties } from 'react'
 import { mod, useCarousel } from '../hooks/useCarousel'
 import Icon from './Icon'
-import Lightbox from './Lightbox'
+import Lightbox from './LazyLightbox'
 
 export type CarouselItem = {
   src: string // WebP, full size
   srcSmall?: string // WebP, ~480px wide
+  srcMedium?: string // WebP, ~640px wide
   fallback?: string // JPEG/PNG for browsers without WebP
   width: number
   height: number
@@ -36,6 +37,12 @@ const LOOP_MIN = 5 // fewer items than this: no infinite loop (avoids visible du
 const pad = (n: number) => String(n).padStart(2, '0')
 const isPortrait = (item: CarouselItem) => item.height > item.width
 
+/** WebP srcset from the available widths (small / medium / full). */
+const srcSetOf = (item: CarouselItem) =>
+  item.srcSmall
+    ? [`${item.srcSmall} 480w`, item.srcMedium && `${item.srcMedium} 640w`, `${item.src} ${item.width}w`].filter(Boolean).join(', ')
+    : undefined
+
 function Picture({
   item,
   eager = false,
@@ -47,7 +54,7 @@ function Picture({
   fit?: 'cover' | 'contain'
   sizes: string
 }) {
-  const webpSet = item.srcSmall ? `${item.srcSmall} 480w, ${item.src} ${item.width}w` : item.src
+  const webpSet = srcSetOf(item) ?? item.src
   return (
     <picture>
       <source type="image/webp" srcSet={webpSet} sizes={sizes} />
@@ -251,7 +258,7 @@ export default function Carousel({ items, labels }: { items: CarouselItem[]; lab
         open={lightboxOpen}
         item={{
           src: current.src,
-          srcSet: current.srcSmall ? `${current.srcSmall} 480w, ${current.src} ${current.width}w` : undefined,
+          srcSet: srcSetOf(current),
           sizes: '(min-width: 640px) 853px, 100vw',
           fallback: current.fallback,
           width: current.width,

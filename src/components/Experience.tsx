@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { experienceIntro as t, roles, sections, type Role } from '../content'
 import { formatMonth, formatRange, parseYearMonth, toYearMonth } from '../lib/dates'
 import { useCountUp } from '../lib/useCountUp'
-import { firstStart, institutions, sectionNo, yearsInPractice } from '../lib/visible'
+import { firstStart, institutions, sectionNo, yearsInPracticeAt } from '../lib/visible'
+import { useToday } from '../lib/today'
 import Icon from './Icon'
 import Monogram from './Monogram'
 import Reveal from './Reveal'
@@ -14,34 +15,37 @@ const yearOf = (ym: string) => ym.slice(0, 4)
 const period = (r: Role) => `${yearOf(r.start)} – ${r.end ? yearOf(r.end) : t.presentLabel}`
 
 /* ── Timeline geometry: Jan of the first year → Jan of next year ─────────────────────────────── */
-const today = toYearMonth(new Date())
-const axisStart = Number(yearOf(firstStart ?? roles.at(-1)!.start))
-const axisEnd = today.year + 1
-const totalMonths = (axisEnd - axisStart) * 12
-const monthIndex = (ym: { year: number; month: number }) => (ym.year - axisStart) * 12 + ym.month - 1
-const pct = (m: number) => (m / totalMonths) * 100
-const nowPct = pct(monthIndex(today) + 0.5)
-// Year labels; the closing year is left off so it doesn't collide with the NOW tag.
-const years = Array.from({ length: axisEnd - axisStart }, (_, i) => axisStart + i)
+function timelineGeometry(todayDate: Date) {
+  const today = toYearMonth(todayDate)
+  const axisStart = Number(yearOf(firstStart ?? roles.at(-1)!.start))
+  const axisEnd = today.year + 1
+  const totalMonths = (axisEnd - axisStart) * 12
+  const monthIndex = (ym: { year: number; month: number }) => (ym.year - axisStart) * 12 + ym.month - 1
+  const pct = (m: number) => (m / totalMonths) * 100
+  const nowPct = pct(monthIndex(today) + 0.5)
+  // Year labels; the closing year is left off so it doesn't collide with the NOW tag.
+  const years = Array.from({ length: axisEnd - axisStart }, (_, i) => axisStart + i)
 
-type Bar = { role: Role; index: number; lane: number; left: number; width: number; order: number }
+  type Bar = { role: Role; index: number; lane: number; left: number; width: number; order: number }
 
-/** Oldest first; a role goes in the first lane where it doesn't overlap the previous bar. */
-const bars: Bar[] = (() => {
-  const laneEnds: number[] = []
-  return roles
-    .map((role, index) => ({ role, index }))
-    .sort((a, b) => a.role.start.localeCompare(b.role.start))
-    .map(({ role, index }, order) => {
-      const s = monthIndex(parseYearMonth(role.start))
-      const e = role.end ? monthIndex(parseYearMonth(role.end)) : monthIndex(today) + 1
-      let lane = laneEnds.findIndex((end) => end <= s)
-      if (lane === -1) lane = laneEnds.length
-      laneEnds[lane] = e
-      return { role, index, lane, left: pct(s), width: pct(e - s), order }
-    })
-})()
-const laneCount = Math.max(1, ...bars.map((b) => b.lane + 1))
+  /** Oldest first; a role goes in the first lane where it doesn't overlap the previous bar. */
+  const bars: Bar[] = (() => {
+    const laneEnds: number[] = []
+    return roles
+      .map((role, index) => ({ role, index }))
+      .sort((a, b) => a.role.start.localeCompare(b.role.start))
+      .map(({ role, index }, order) => {
+        const s = monthIndex(parseYearMonth(role.start))
+        const e = role.end ? monthIndex(parseYearMonth(role.end)) : monthIndex(today) + 1
+        let lane = laneEnds.findIndex((end) => end <= s)
+        if (lane === -1) lane = laneEnds.length
+        laneEnds[lane] = e
+        return { role, index, lane, left: pct(s), width: pct(e - s), order }
+      })
+  })()
+  const laneCount = Math.max(1, ...bars.map((b) => b.lane + 1))
+  return { axisStart, years, pct, nowPct, bars, laneCount }
+}
 
 /* ── Header stats ─────────────────────────────────────────────────────────────────────────── */
 function Stat({ value, suffix = '', label }: { value: number; suffix?: string; label: string }) {
@@ -65,6 +69,8 @@ function Stat({ value, suffix = '', label }: { value: number; suffix?: string; l
 
 /* ── Career timeline ──────────────────────────────────────────────────────────────────────── */
 function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: number) => void }) {
+  const today = useToday()
+  const { axisStart, years, pct, nowPct, bars, laneCount } = useMemo(() => timelineGeometry(today), [today])
   return (
     <Reveal className="hidden rounded-[28px] border border-line bg-white p-6 sm:block lg:p-8">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -271,6 +277,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
     return () => ro.disconnect()
   }, [])
 
+  const today = useToday()
   const r = roles[shown]
   const current = r.end === null
   const last = roles.length - 1
@@ -315,7 +322,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
               <span aria-hidden="true" className="text-brand-600">
                 <Icon name="calendar" size={15} />
               </span>
-              {formatRange(r.start, r.end, new Date(), t.presentLabel)}
+              {formatRange(r.start, r.end, today, t.presentLabel)}
             </li>
             {r.location && (
               <li className="inline-flex items-center gap-2 rounded-full border border-line bg-[#F6F7FB] px-3 py-1.5">
@@ -386,6 +393,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
 /* ── Section ──────────────────────────────────────────────────────────────────────────────── */
 export default function Experience() {
   const [selected, setSelected] = useState(defaultIndex)
+  const yearsInPractice = yearsInPracticeAt(useToday())
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="bg-page">

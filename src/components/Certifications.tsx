@@ -2,7 +2,8 @@ import { Fragment, useRef, useState, type CSSProperties, type MouseEvent as Reac
 import { certifications, certificationsIntro as t, contact, issuerNames, organizationLinks, sections, type Certification } from '../content'
 import { sectionNo } from '../lib/visible'
 import Icon from './Icon'
-import Lightbox, { type LightboxItem } from './Lightbox'
+import Lightbox from './LazyLightbox'
+import type { LightboxItem } from './Lightbox'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
 

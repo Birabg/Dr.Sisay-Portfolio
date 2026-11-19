@@ -2,7 +2,8 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL as DEFAULT_SITE_URL } from './src/site'
-import { about, certifications, contact, issuerNames, organizationLinks, roles, nameWithPostNominals, profile, seo as meta } from './src/content'
+import { contact, profile, seo as meta } from './src/content'
+import { structuredData } from './src/lib/structured-data'
 
 // Node APIs without @types/node: reached through globalThis.process.
 type NodeProcess = { env: Record<string, string | undefined>; getBuiltinModule?: (id: string) => unknown }
@@ -16,49 +17,14 @@ const CV_AVAILABLE = !!contact.cv && !!fs?.existsSync(`public${contact.cv}`)
 // A SITE_URL env var (if set) overrides src/site.ts, e.g. for a local preview audit.
 const SITE_URL = (env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 
+// One date for the whole build: sitemap lastmod, ProfilePage dateModified and the
+// "today" of the prerendered HTML (durations, years in practice, ©).
+const BUILD_DATE = new Date().toISOString().slice(0, 10)
+
 const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-/** schema.org Person + Physician, built from content.ts. */
-function jsonLd() {
-  const work = roles.find((r) => r.end === null && r.kind === 'role')
-  const city = profile.location.split(',')[0].trim()
-  const address = { '@type': 'PostalAddress', addressLocality: city, addressRegion: 'Oromia', addressCountry: 'ET' }
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': ['Person', 'Physician'],
-    '@id': `${SITE_URL}/#person`,
-    name: profile.name,
-    alternateName: profile.fullName,
-    givenName: 'Sisay',
-    honorificPrefix: 'Dr.',
-    honorificSuffix: profile.postNominals,
-    jobTitle: meta.jobTitle,
-    description: meta.description,
-    url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-image.jpg`,
-    address,
-    ...(work && {
-      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.orgShort, address },
-    }),
-    alumniOf: meta.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
-    memberOf: { '@type': 'Organization', name: profile.memberOf.name, url: profile.memberOf.url },
-    knowsLanguage: about.languages.map((l) => l.name),
-    hasCredential: certifications.map((c) => {
-      const issuers = issuerNames(c.issuer)
-        .map((name) => ({ '@type': 'Organization', name, ...(organizationLinks[name] && { url: organizationLinks[name] }) }))
-      return {
-        '@type': 'EducationalOccupationalCredential',
-        name: c.title,
-        ...(c.acronym !== c.title && { alternateName: c.acronym }),
-        credentialCategory: c.featured ? 'Fellowship' : 'Certificate',
-        recognizedBy: issuers.length === 1 ? issuers[0] : issuers,
-        ...(c.url && { url: c.url }),
-      }
-    }),
-    ...(contact.linkedin && { sameAs: [contact.linkedin] }),
-  }
-  return JSON.stringify(data).replace(/</g, '\\u003c')
-}
+const jsonLd = () =>
+  JSON.stringify(structuredData({ siteUrl: SITE_URL, buildDate: BUILD_DATE })).replace(/</g, '\\u003c')
 
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 
@@ -66,18 +32,36 @@ const sitemap = () =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    `  <url><loc>${SITE_URL}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`,
+    `  <url><loc>${SITE_URL}/</loc><lastmod>${BUILD_DATE}</lastmod></url>`,
     '</urlset>',
     '',
   ].join('\n')
 
-// Font files worth preloading: the hero headline (Urbanist 300) and body text (Montserrat 400).
-// Urbanist 600 is the splash monogram.
-const PRELOAD_FONTS = [
-  /urbanist-latin-300-normal-[\w-]+\.woff2$/,
-  /urbanist-latin-600-normal-[\w-]+\.woff2$/,
-  /montserrat-latin-400-normal-[\w-]+\.woff2$/,
-]
+const manifest = () =>
+  JSON.stringify(
+    {
+      name: meta.siteName,
+      short_name: profile.shortName,
+      description: meta.description,
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      lang: 'en',
+      theme_color: meta.themeColor,
+      background_color: meta.backgroundColor,
+      icons: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    null,
+    2,
+  )
+
+// Preloaded font files: the two weights the first screen needs
+// (Urbanist 300: headings; Montserrat 400: body text).
+const PRELOAD_FONTS = [/urbanist-latin-300-normal-[\w-]+\.woff2$/, /montserrat-latin-400-normal-[\w-]+\.woff2$/]
 
 function seo(): Plugin {
   return {
@@ -90,7 +74,11 @@ function seo(): Plugin {
           .replaceAll('__TITLE__', escapeHtml(meta.title))
           .replaceAll('__DESCRIPTION__', escapeHtml(meta.description))
           .replaceAll('__IMAGE_ALT__', escapeHtml(meta.imageAlt))
-          .replaceAll('__SITE_NAME__', escapeHtml(nameWithPostNominals))
+          .replaceAll('__SITE_NAME__', escapeHtml(meta.siteName))
+          .replaceAll('__AUTHOR__', escapeHtml(`Dr. ${profile.fullName}`))
+          .replaceAll('__FIRST_NAME__', escapeHtml(meta.givenName))
+          .replaceAll('__LAST_NAME__', escapeHtml(meta.familyName))
+          .replaceAll('__THEME_COLOR__', meta.backgroundColor)
           // ?splash=1 (force the intro) only works on the dev server
           .replaceAll('__SPLASH_DEV__', ctx.server ? 'true' : 'false')
           .replace('<!-- JSON-LD -->', `<script type="application/ld+json">${jsonLd()}</script>`)
@@ -103,8 +91,10 @@ function seo(): Plugin {
       },
     },
     generateBundle() {
+      if (this.environment?.config.build.ssr) return // the prerender bundle needs no crawl files
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots() })
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
+      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: manifest() })
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -115,13 +105,21 @@ function seo(): Plugin {
         } else if (url === '/sitemap.xml') {
           res.setHeader('Content-Type', 'application/xml')
           res.end(sitemap())
+        } else if (url === '/site.webmanifest') {
+          res.setHeader('Content-Type', 'application/manifest+json')
+          res.end(manifest())
         } else next()
       })
     },
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), seo()],
-  define: { __CV_AVAILABLE__: JSON.stringify(CV_AVAILABLE) },
-})
+  define: {
+    __CV_AVAILABLE__: JSON.stringify(CV_AVAILABLE),
+    __BUILD_DATE__: JSON.stringify(BUILD_DATE),
+  },
+  // The prerender bundle (npm run build, step 2) only needs the code, not /public.
+  build: { copyPublicDir: !isSsrBuild },
+}))

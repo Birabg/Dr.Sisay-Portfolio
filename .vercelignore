@@ -1,0 +1,3 @@
+# Never uploaded to Vercel: originals and files that must not be deployed
+source-images/
+_excluded/

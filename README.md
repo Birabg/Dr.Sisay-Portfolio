@@ -16,15 +16,15 @@ npm run build    # production build in dist/
 
 All text is in **`src/content.ts`**. Replace every `[bracketed]` value. A field set to `''` is hidden.
 
-Put these files in **`public/`**:
+Put `cv.pdf` (a version without personal details) in **`public/`** and the Download CV buttons appear on the next build.
 
-| File | What it's for |
-| --- | --- |
-| `photo.jpg` | Headshot, portrait 4:5 (e.g. 800×1000). Then set `photo: '/photo.jpg'` |
-| `cv.pdf` | His CV for the "Download CV" button |
-| `og-image.jpg` | 1200×630 preview image shown when the link is shared on Telegram/WhatsApp/LinkedIn |
+## SEO
 
-Also update the `<title>` and meta tags in **`index.html`**.
+- **Set the domain** in `src/site.ts` (`SITE_URL`). It feeds the canonical URL, Open Graph tags, JSON-LD, `robots.txt` and `sitemap.xml`.
+- Title, description and structured-data details live in the `seo` block of `src/content.ts`.
+- `npm run build` prerenders the page to static HTML (`scripts/prerender.ts`), so crawlers and link previews see every section without JavaScript. The build fails if the heading structure breaks or a file that must never be deployed ends up in `dist/`.
+- `npm run og-image` regenerates `public/og-image.jpg` from `content.ts`; `npm run icons` regenerates the favicon set from `public/favicon.svg`.
+- Original photos live in `source-images/` (never deployed); only optimised versions go in `public/`.
 
 ## Change the look
 

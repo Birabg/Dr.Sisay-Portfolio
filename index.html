@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>__TITLE__</title>
     <meta name="description" content="__DESCRIPTION__" />
-    <meta name="theme-color" content="#F7F9FD" />
+    <meta name="author" content="__AUTHOR__" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="__THEME_COLOR__" />
     <link rel="canonical" href="__SITE_URL__/" />
 
-    <!-- Open Graph / Twitter (link previews). The double-underscore tokens are filled at build time from src/site.ts and the `seo` block in src/content.ts. -->
+    <!-- Open Graph / Twitter (link previews). The double-underscore tokens are filled at build time
+         (vite.config.ts) from src/site.ts and the `seo` block in src/content.ts. -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="__SITE_NAME__" />
     <meta property="og:locale" content="en_US" />
@@ -16,29 +19,38 @@
     <meta property="og:title" content="__TITLE__" />
     <meta property="og:description" content="__DESCRIPTION__" />
     <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:secure_url" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="__IMAGE_ALT__" />
-    <meta property="profile:first_name" content="Sisay" />
-    <meta property="profile:last_name" content="Girma" />
+    <meta property="profile:first_name" content="__FIRST_NAME__" />
+    <meta property="profile:last_name" content="__LAST_NAME__" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="__TITLE__" />
     <meta name="twitter:description" content="__DESCRIPTION__" />
     <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
     <meta name="twitter:image:alt" content="__IMAGE_ALT__" />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Hero photo: fetched first (the <picture> in Hero.tsx picks the same WebP) -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Hero photo: fetched first (the <picture> in Hero.tsx picks the same AVIF; browsers without
+         AVIF skip this preload and load the WebP from the <picture> instead) -->
     <link
       rel="preload"
       as="image"
-      type="image/webp"
-      imagesrcset="/doctor-540.webp 540w, /doctor.webp 718w"
+      type="image/avif"
+      imagesrcset="/dr-sisay-girma-feyisa-general-surgeon-540.avif 540w, /dr-sisay-girma-feyisa-general-surgeon.avif 718w"
       imagesizes="(min-width: 1024px) 470px, (min-width: 768px) 365px, 292px"
       fetchpriority="high"
     />
     <!-- Splash: decided before first paint, so returning visitors never see a navy flash.
-         Shown once per session; never with reduced motion. ?splash=1 forces it (dev server only). -->
+         Shown once per session; never with reduced motion, to crawlers / link-preview bots /
+         headless browsers (incl. Lighthouse), or on Save-Data and 2G/3G connections, so it never
+         delays the content there. ?splash=1 forces it (dev server only).
+         If you edit this script, nothing else to do: its CSP hash is computed at build time. -->
     <script>
       ;(function () {
         var d = document.documentElement
@@ -47,7 +59,11 @@
         try {
           force = __SPLASH_DEV__ && /[?&]splash=1(&|$)/.test(location.search)
           var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          show = force || (!reduce && !sessionStorage.getItem('sg-splash-seen'))
+          var n = navigator
+          var c = n.connection || {}
+          var bot = n.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|linkedin|skype|discord|pagespeed/i.test(n.userAgent)
+          var slow = c.saveData || /2g|3g/.test(c.effectiveType || '')
+          show = force || (!reduce && !bot && !slow && !sessionStorage.getItem('sg-splash-seen'))
         } catch (e) {}
         d.classList.add(show ? 'splash-pending' : 'no-splash')
         if (show) window.__splashT0 = performance.now()
@@ -114,7 +130,7 @@
   </head>
   <body>
     <div id="splash-pre" class="splash-bg" aria-hidden="true"></div>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

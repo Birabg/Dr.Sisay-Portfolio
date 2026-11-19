@@ -20,7 +20,7 @@ export default function Moments() {
       {/* Dot-grid texture and a soft periwinkle glow behind the carousel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(27,42,107,0.1)_1px,transparent_1.5px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,transparent_30%,black_75%)]"
+        className="pointer-events-none absolute inset-0 -z-10 tex-dots [mask-image:radial-gradient(ellipse_at_center,transparent_30%,black_75%)]"
       />
       <div
         aria-hidden="true"

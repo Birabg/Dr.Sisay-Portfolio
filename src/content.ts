@@ -37,10 +37,14 @@ export const profile = {
   quoteAuthor: 'Dr. Sisay G. Feyisa',
   // Transparent-background PNG in /public, cropped so the coat touches the
   // bottom edge. Leave '' to show a placeholder.
-  photo: '/doctor.png', // PNG fallback
-  photoWebp: '/doctor.webp', // 718px wide
-  photoWebpMedium: '/doctor-540.webp', // 540px wide (phones)
-  photoWebpSmall: '/doctor-360.webp', // 360px wide
+  photo: '/dr-sisay-girma-feyisa-general-surgeon.png', // PNG fallback
+  photoWebp: '/dr-sisay-girma-feyisa-general-surgeon.webp', // 718px wide
+  photoWebpMedium: '/dr-sisay-girma-feyisa-general-surgeon-540.webp', // 540px wide (phones)
+  photoWebpSmall: '/dr-sisay-girma-feyisa-general-surgeon-360.webp', // 360px wide
+  // AVIF versions (smaller; offered first, WebP and PNG are the fallbacks)
+  photoAvif: '/dr-sisay-girma-feyisa-general-surgeon.avif', // 718px wide
+  photoAvifMedium: '/dr-sisay-girma-feyisa-general-surgeon-540.avif', // 540px wide
+  photoAvifSmall: '/dr-sisay-girma-feyisa-general-surgeon-360.avif', // 360px wide
   photoWidth: 718,
   photoHeight: 1380,
   // Professional body he belongs to (used in the search-engine data).
@@ -52,14 +56,32 @@ export const profile = {
 /** "Dr. Sisay G. Feyisa, MD, A-FACS" */
 export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 
-// Search engines and link previews (title, description, JSON-LD).
+// Search engines and link previews (<title>, meta description, Open Graph, JSON-LD).
+// The site's address is SITE_URL in src/site.ts.
 export const seo = {
-  title: `${nameWithPostNominals} — ${profile.role}`,
-  description:
-    'Dr. Sisay G. Feyisa, MD, A-FACS: Consultant General Surgeon at Negele Arsi General Hospital and Medical College (NAGHMC), Oromia, Ethiopia, and Associate Fellow of the American College of Surgeons.',
-  imageAlt: `${nameWithPostNominals}, ${profile.role}, Negele Arsi, Ethiopia`,
+  title: 'Dr. Sisay Girma Feyisa — General Surgeon in Negele Arsi, Ethiopia', // ≤ 65 characters
+  description: // 150–160 characters
+    'Dr. Sisay Girma Feyisa, MD, A-FACS, consultant general surgeon at Negele Arsi General Hospital in Oromia, Ethiopia. ATLS Instructor with laparoscopic training.',
+  siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
+  imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
+  themeColor: '#1B2A6B',
+  backgroundColor: '#F7F9FD',
+  // Person in the structured data
+  // Ethiopian naming: given name, father's name, grandfather's name.
+  givenName: 'Sisay',
+  additionalName: 'Girma', // father's name
+  familyName: 'Feyisa', // grandfather's name (og profile:last_name)
+  alternateNames: ['Sisay Girma', 'Dr. Sisay Girma', 'Sisay G. Feyisa'],
   jobTitle: 'Consultant General Surgeon',
   alumniOf: ['University of Gondar', 'Arsi University'],
+  region: 'Oromia',
+  country: 'ET',
+  knowsAbout: ['General surgery', 'Laparoscopic surgery', 'Trauma surgery', 'Surgical education'],
+  // Other public profiles (e.g. ORCID, Google Scholar, ResearchGate). LinkedIn is added from contact.linkedin.
+  sameAs: [] as string[],
+  // false keeps the email out of the HTML (it is assembled in the browser to stop spam scrapers).
+  // true adds it to the structured data, where search engines (and scrapers) can read it.
+  emailInStructuredData: false,
 }
 
 // Labels for the header, buttons and other small interface text.
@@ -115,7 +137,7 @@ export const sections = {
 export type StatementSegment = { text: string; style: 'normal' | 'bold' | 'highlight' | 'muted' }
 
 // CEFR levels from his CV. score = filled segments out of 6 (A1 A2 B1 B2 C1 C2; native = 6).
-export type Language = { name: string; code?: string; level: string; score: number }
+export type Language = { name: string; lang: string; code?: string; level: string; score: number } // lang: ISO 639-1
 
 export const about = {
   heading: 'Who I am', // shown after the eyebrow label
@@ -136,8 +158,9 @@ export const about = {
   ],
   // Photo in the arch (a different portrait from the hero) and the chip over its corner.
   photo: {
-    src: '/about/sisay.webp',
-    srcSmall: '/about/sisay-480.webp',
+    src: '/about/dr-sisay-girma-feyisa-portrait.webp',
+    srcSmall: '/about/dr-sisay-girma-feyisa-portrait-480.webp',
+    srcMedium: '/about/dr-sisay-girma-feyisa-portrait-640.webp',
     width: 852,
     height: 1280,
     alt: 'Dr. Sisay G. Feyisa smiling with arms crossed, in a white coat over navy scrubs with a stethoscope around his neck.',
@@ -148,10 +171,10 @@ export const about = {
   languagesLabel: 'Languages',
   languagesValue: 'Speaks', // shown as "Speaks 4" (the number is counted from the list)
   languages: [
-    { name: 'Afaan Oromo', level: 'Native', score: 6 },
-    { name: 'Amharic', code: 'C2', level: 'Proficient', score: 6 },
-    { name: 'English', code: 'C1–C2', level: 'Advanced', score: 5 },
-    { name: 'Kiswahili', code: 'A1–A2', level: 'Basic', score: 2 },
+    { name: 'Afaan Oromo', lang: 'om', level: 'Native', score: 6 },
+    { name: 'Amharic', lang: 'am', code: 'C2', level: 'Proficient', score: 6 },
+    { name: 'English', lang: 'en', code: 'C1–C2', level: 'Advanced', score: 5 },
+    { name: 'Kiswahili', lang: 'sw', code: 'A1–A2', level: 'Basic', score: 2 },
   ] as Language[],
   languagesNote: 'Levels on the CEFR scale (A1–C2)',
   certifiedIn: {
@@ -470,12 +493,13 @@ export const impact = {
 }
 
 // ── Proud moments (image carousel) ───────────────────────────────────
-// src / srcSmall are WebP (853px / 480px wide) in /public/moments; fallback is the
+// src / srcMedium / srcSmall are WebP (853 / 640 / 480px wide) in /public/moments; fallback is the
 // original JPEG. width/height are the original's pixel size (sets the frame shape:
 // portrait photos get a 4:5 frame). A slide is hidden until its title is filled in.
 export type Moment = {
   src: string
   srcSmall: string
+  srcMedium?: string
   fallback: string
   width: number
   height: number
@@ -502,9 +526,10 @@ export const momentsIntro = {
 
 export const moments: Moment[] = [
   {
-    src: '/moments/5971783740688547788.webp',
-    srcSmall: '/moments/5971783740688547788-480.webp',
-    fallback: '/5971783740688547788.jpg',
+    src: '/moments/dr-sisay-graduation-holding-cap.webp',
+    srcSmall: '/moments/dr-sisay-graduation-holding-cap-480.webp',
+    srcMedium: '/moments/dr-sisay-graduation-holding-cap-640.webp',
+    fallback: '/moments/dr-sisay-graduation-holding-cap.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay G. Feyisa smiling in a black and red graduation gown, holding his graduation cap, against a pale lavender backdrop.',
@@ -513,9 +538,10 @@ export const moments: Moment[] = [
     date: '', // e.g. 'June 2024'
   },
   {
-    src: '/moments/5971783740688547790.webp',
-    srcSmall: '/moments/5971783740688547790-480.webp',
-    fallback: '/5971783740688547790.jpg',
+    src: '/moments/dr-sisay-graduation-seated.webp',
+    srcSmall: '/moments/dr-sisay-graduation-seated-480.webp',
+    srcMedium: '/moments/dr-sisay-graduation-seated-640.webp',
+    fallback: '/moments/dr-sisay-graduation-seated.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay G. Feyisa seated in a black and red graduation gown and cap with a red tassel, smiling against a pale lavender backdrop.',
@@ -524,9 +550,10 @@ export const moments: Moment[] = [
     date: '', // e.g. 'June 2024'
   },
   {
-    src: '/moments/5971783740688547795.webp',
-    srcSmall: '/moments/5971783740688547795-480.webp',
-    fallback: '/5971783740688547795.jpg',
+    src: '/moments/dr-sisay-graduation-chin-on-hand.webp',
+    srcSmall: '/moments/dr-sisay-graduation-chin-on-hand-480.webp',
+    srcMedium: '/moments/dr-sisay-graduation-chin-on-hand-640.webp',
+    fallback: '/moments/dr-sisay-graduation-chin-on-hand.jpg',
     width: 853,
     height: 1280,
     alt: 'Dr. Sisay G. Feyisa in a graduation gown and cap, resting his chin on his hand and smiling against a white backdrop.',
@@ -549,6 +576,7 @@ export const whatsNext = {
 }
 
 export const contact = {
+  label: 'Contact', // small line above the heading: "Contact Dr. Sisay Girma Feyisa"
   heading: "Let's",
   headingAccent: 'connect.', // shown in semibold navy
   text: 'For fellowship opportunities, collaborations or professional enquiries.',
