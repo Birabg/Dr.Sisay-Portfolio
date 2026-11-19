@@ -121,5 +121,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     __BUILD_DATE__: JSON.stringify(BUILD_DATE),
   },
   // The prerender bundle (npm run build, step 2) only needs the code, not /public.
+  base: '/', // served from the domain root (sisaygirma.me) on GitHub Pages and Vercel
   build: { copyPublicDir: !isSsrBuild },
 }))

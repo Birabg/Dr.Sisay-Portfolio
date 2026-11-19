@@ -54,11 +54,14 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
+  'upgrade-insecure-requests',
+  // frame-ancestors is ignored in a <meta> CSP; it is only set as a header (vercel.json)
 ].join('; ')
-html = html.replace(/(<meta charset="UTF-8" \/>)/i, `$1\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`)
+html = html.replace(/(<meta charset="UTF-8" \/>)/i, `$1\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />`)
 writeFileSync(join(DIST, 'index.html'), html)
 
-// 3. 404 page (served by Vercel for unknown URLs). Static, no JS.
+// 3. 404 page at the dist/ root: GitHub Pages (and Vercel) serve it for unknown URLs. Static, no JS.
 const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? ''
 const name = title.split(' — ')[0]
 const icons = html.match(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g)?.join('\n    ') ?? ''
@@ -70,6 +73,8 @@ writeFileSync(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found · ${name}</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="noindex" />
     ${icons}
     <style>
@@ -115,6 +120,10 @@ for (const m of app.matchAll(/<h([1-6])[\s>]/g)) {
 for (const id of ['about', 'journey', 'experience', 'certifications', 'impact', 'whats-next']) {
   if (!new RegExp(`<section[^>]*id="${id}"[^>]*aria-labelledby=`).test(app)) fail(`section #${id} missing or without aria-labelledby`)
 }
+// GitHub Pages: the custom domain file and the 404 page must sit at the dist/ root
+if (!existsSync(join(DIST, 'CNAME'))) fail('dist/CNAME is missing (public/CNAME holds the custom domain)')
+if (!existsSync(join(DIST, '404.html'))) fail('dist/404.html is missing')
+
 // Files that must never be deployed: anything from _excluded/ or source-images/, and raw originals.
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [relative(DIST, join(dir, f))]))
