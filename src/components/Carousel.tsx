@@ -43,7 +43,7 @@ const srcSetOf = (item: CarouselItem) =>
     ? [`${item.srcSmall} 480w`, item.srcMedium && `${item.srcMedium} 640w`, `${item.src} ${item.width}w`].filter(Boolean).join(', ')
     : undefined
 
-function Picture({
+export function Picture({
   item,
   eager = false,
   fit = 'cover',

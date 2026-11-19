@@ -199,7 +199,7 @@ function CertCard({ cert, delay, onOpen }: CardProps) {
             href={cert.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`pointer-events-auto mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 transition-colors ${
+            className={`pointer-events-auto mt-3 inline-flex items-center gap-1 text-[15px] font-medium underline underline-offset-4 transition-colors ${
               featured ? 'text-white decoration-white/40 hover:decoration-white' : 'text-brand-600 decoration-brand-200 hover:decoration-brand-600'
             }`}
           >
@@ -318,7 +318,7 @@ export default function Certifications() {
         className="pointer-events-none absolute top-[60%] left-1/2 -z-10 h-[75%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(142,162,245,0.28),rgba(142,162,245,0.1)_55%,transparent)]"
       />
 
-      <div className="section-rule mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
+      <div className="section-rule mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
             <Eyebrow number={sectionNo.certifications} label={sections.certifications.label} />
@@ -332,7 +332,7 @@ export default function Certifications() {
           {t.subtitle && <p className="text-lg leading-relaxed text-muted lg:col-span-5 lg:pb-2">{t.subtitle}</p>}
         </Reveal>
 
-        <ul aria-label={t.listLabel} className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        <ul aria-label={t.listLabel} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((c, i) => {
             const delay = (i % 3) * 90
             return (

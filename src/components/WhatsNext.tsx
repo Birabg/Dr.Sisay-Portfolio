@@ -280,45 +280,34 @@ function ProfileCard() {
     <div className="wn-photo-card relative isolate flex flex-col overflow-hidden rounded-[32px] border border-white/12 bg-white/[0.06] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-10">
       <p className="relative z-10 text-[12px] font-medium tracking-[0.16em] text-[#C9D1F5] uppercase">{profile.name}</p>
       <p className="relative z-10 mt-2 font-display text-[clamp(24px,2.4vw,28px)] leading-tight font-medium text-white">
-        {profile.role}, {profile.postNominals}
+        {profile.role}, <span className="whitespace-nowrap">{profile.postNominals}</span>
       </p>
 
-      {/* Back to front: halo → white circle → outer ring → cutout photo (all behind the text) */}
+      {/* Back to front: halo → white circle (a rim around the photo) → outer ring → round photo */}
       <div aria-hidden="true" className="wn-halo pointer-events-none absolute -right-24 -bottom-28 -z-10 rounded-full" />
-      {profile.photo && (
+      {profile.avatar.src && (
         <>
           <div aria-hidden="true" className="wn-circle pointer-events-none absolute -z-10 rounded-full" />
           <div aria-hidden="true" className="wn-ring pointer-events-none absolute -z-10 rounded-full" />
+          <picture>
+            <source srcSet={`${profile.avatar.srcSmall} 256w, ${profile.avatar.src} 512w`} sizes="252px" type="image/webp" />
+            <img
+              src={profile.avatar.fallback}
+              alt=""
+              width={512}
+              height={512}
+              loading="lazy"
+              decoding="async"
+              className="wn-avatar pointer-events-none absolute -z-10 rounded-full object-cover"
+            />
+          </picture>
         </>
-      )}
-      {profile.photo && (
-        <picture>
-          <source
-            srcSet={`${profile.photoAvifSmall} 360w, ${profile.photoAvifMedium} 540w, ${profile.photoAvif} ${profile.photoWidth}w`}
-            sizes="240px"
-            type="image/avif"
-          />
-          <source
-            srcSet={`${profile.photoWebpSmall} 360w, ${profile.photoWebpMedium} 540w, ${profile.photoWebp} ${profile.photoWidth}w`}
-            sizes="240px"
-            type="image/webp"
-          />
-          <img
-            src={profile.photo}
-            alt=""
-            width={profile.photoWidth}
-            height={profile.photoHeight}
-            loading="lazy"
-            decoding="async"
-            className="wn-photo pointer-events-none absolute right-0 bottom-0 -z-10 w-auto max-w-none drop-shadow-[0_24px_40px_rgba(4,8,30,0.55)]"
-          />
-        </picture>
       )}
 
       <dl className="wn-facts relative z-10 mt-auto space-y-4 pt-10">
         {facts.map((f) => (
           <div key={f.label}>
-            <dt className="text-[11px] font-medium tracking-[0.16em] text-[#AFBBEA] uppercase">{f.label}</dt>
+            <dt className="text-[12px] font-medium tracking-[0.16em] text-[#AFBBEA] uppercase">{f.label}</dt>
             <dd className="mt-1 font-display text-[17px] leading-snug font-semibold text-white">{f.value}</dd>
           </div>
         ))}
@@ -399,7 +388,7 @@ export default function WhatsNext() {
         <div aria-hidden="true" className="pointer-events-none absolute top-[38%] -right-[420px] -z-10 h-[1000px] w-[1000px] rounded-full bg-[radial-gradient(closest-side,rgba(59,91,219,0.28),rgba(59,91,219,0.09)_55%,transparent)]" />
 
         <div className="mx-auto max-w-[1432px] px-5 sm:px-10 xl:px-14">
-          <section id="whats-next" aria-labelledby="whats-next-title" className="pt-20 sm:pt-24 lg:pt-32">
+          <section id="whats-next" aria-labelledby="whats-next-title" className="pt-16 md:pt-20 lg:pt-30">
             <ChapterHeader />
             <Path />
             <Connect />

@@ -187,7 +187,7 @@ function FeaturedCard() {
       <dl className="mt-8 grid gap-3 sm:grid-cols-3">
         {f.also.map((a) => (
           <div key={a.label} className="rounded-[18px] border border-white/12 bg-white/[0.08] px-4 py-3.5 backdrop-blur-sm">
-            <dt className="text-[11px] font-semibold tracking-[0.14em] text-[#AFBBEA] uppercase">{a.label}</dt>
+            <dt className="text-[12px] font-semibold tracking-[0.14em] text-[#AFBBEA] uppercase">{a.label}</dt>
             <dd className="mt-1 text-sm leading-snug text-white">{a.value}</dd>
           </div>
         ))}
@@ -219,10 +219,10 @@ function ResearchCard() {
             </span>
             <div className="min-w-0 flex-1">
               <h4 className="font-semibold leading-snug text-ink">{s.title}</h4>
-              <p className="mt-0.5 text-sm leading-snug text-muted">{s.text}</p>
-              <span className="mt-2 inline-block rounded-full bg-[#EAF2FE] px-2.5 py-1 text-[12px] font-medium text-[#1D4ED8] sm:hidden">{s.role}</span>
+              <p className="mt-0.5 text-[15px] leading-snug text-muted">{s.text}</p>
+              <span className="mt-2 inline-block rounded-full bg-[#EAF2FE] px-2.5 py-1 text-[13px] font-medium text-[#1D4ED8] sm:hidden">{s.role}</span>
             </div>
-            <span className="hidden shrink-0 rounded-full bg-[#EAF2FE] px-2.5 py-1 text-[12px] font-medium whitespace-nowrap text-[#1D4ED8] sm:inline-block">{s.role}</span>
+            <span className="hidden shrink-0 rounded-full bg-[#EAF2FE] px-2.5 py-1 text-[13px] font-medium whitespace-nowrap text-[#1D4ED8] sm:inline-block">{s.role}</span>
             </div>
           </li>
         ))}
@@ -332,7 +332,7 @@ export default function Impact() {
         className="pointer-events-none absolute inset-0 tex-dots [mask-image:linear-gradient(to_bottom_left,black_10%,transparent_55%)]"
       />
 
-      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
+      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
             <Eyebrow number={sectionNo.impact} label={sections.impact.label} />
@@ -371,7 +371,7 @@ export default function Impact() {
         </Reveal>
 
         {/* Bento */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:mt-16 lg:grid-cols-12">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
           <Reveal className="h-full md:col-span-2 lg:col-span-7">
             <Dim off={dim(['leadership'])}>
               <FeaturedCard />

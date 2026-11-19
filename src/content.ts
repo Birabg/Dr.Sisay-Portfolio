@@ -35,7 +35,7 @@ export const profile = {
   // Quote shown on the right of the hero (below the text on tablet/mobile).
   // Leave quote as '' to hide it.
   quote:
-    'With a dedication to surgical excellence and continuous professional development, I aim to contribute meaningfully to patient care and surgical innovation.',
+    'Safe surgery, lifelong learning, better care for every patient.',
   quoteAuthor: 'Dr. Sisay G. Feyisa',
   // Transparent-background PNG in /public, cropped so the coat touches the
   // bottom edge. Leave '' to show a placeholder.
@@ -52,6 +52,12 @@ export const profile = {
   // Professional body he belongs to (used in the search-engine data).
   memberOf: { name: 'American College of Surgeons', url: 'https://www.facs.org/' },
   photoAlt: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general surgeon',
+  // Round photo in the contact card (a different photo from the hero; see npm run moments)
+  avatar: {
+    src: '/dr-sisay-girma-feyisa-graduation-avatar-512.webp',
+    srcSmall: '/dr-sisay-girma-feyisa-graduation-avatar-256.webp',
+    fallback: '/dr-sisay-girma-feyisa-graduation-avatar.jpg',
+  },
 }
 
 /** "Dr. Sisay G. Feyisa, MD, A-FACS" */
@@ -65,6 +71,8 @@ export const seo = {
     'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general surgeon at Negele Arsi General Hospital in Oromia, Ethiopia, and an ATLS Instructor.',
   siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
   imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
+  // Photo of him in the structured data (Google may show it next to his name): the studio portrait
+  image: { src: '/about/dr-sisay-girma-feyisa-portrait.webp', width: 852, height: 1280, caption: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general surgeon, in a white coat with a stethoscope' },
   themeColor: '#1B2A6B',
   backgroundColor: '#F7F9FD',
   // Person in the structured data
@@ -129,7 +137,7 @@ export type HeroBadge = { icon: HeroBadgeIcon; title: string; text: string }
 export const heroBadges: HeroBadge[] = [
   { icon: 'graduation', title: 'MD', text: 'University of Gondar' },
   { icon: 'hospital', title: 'Currently at', text: 'NAGHMC, Negele Arsi' },
-  { icon: 'shieldCheck', title: 'A-FACS', text: 'American College of Surgeons' },
+  { icon: 'shieldCheck', title: 'ATLS Instructor', text: 'American College of Surgeons' },
 ]
 
 // Section eyebrows: "01 ── ABOUT · Who I am". Numbers are automatic (hidden sections leave no gap).
@@ -174,13 +182,14 @@ export const about = {
     "Alongside clinical practice, I'm deeply committed to surgical education, leadership and mentorship: teaching medical students and residents in the operating room and the classroom, and always working toward the highest standard of patient care.",
   ],
   // Photo in the arch (a different portrait from the hero) and the chip over its corner.
+  // A different photo from the hero's studio portrait (cleaned graduation photo, see npm run moments).
   photo: {
-    src: '/about/dr-sisay-girma-feyisa-portrait.webp',
-    srcSmall: '/about/dr-sisay-girma-feyisa-portrait-480.webp',
-    srcMedium: '/about/dr-sisay-girma-feyisa-portrait-640.webp',
-    width: 852,
+    src: '/moments/dr-sisay-graduation-holding-cap.webp',
+    srcSmall: '/moments/dr-sisay-graduation-holding-cap-480.webp',
+    srcMedium: '/moments/dr-sisay-graduation-holding-cap-640.webp',
+    width: 853,
     height: 1280,
-    alt: 'Dr. Sisay G. Feyisa smiling with arms crossed, in a white coat over navy scrubs with a stethoscope around his neck.',
+    alt: 'Dr. Sisay Girma Feyisa smiling in a black and red graduation gown, holding his graduation cap.',
   },
   place: 'Negele Arsi, Oromia',
   practisingSince: 'Practising since {year}', // {year} = earliest start date in Experience
@@ -509,7 +518,7 @@ export const impact = {
   },
 }
 
-// ── Proud moments (image carousel) ───────────────────────────────────
+// ── Proud moments (static grid below 5 photos, carousel from 5) ───────────────────────────────────
 // src / srcMedium / srcSmall are WebP (853 / 640 / 480px wide) in /public/moments; fallback is the
 // original JPEG. width/height are the original's pixel size (sets the frame shape:
 // portrait photos get a 4:5 frame). A slide is hidden until its title is filled in.

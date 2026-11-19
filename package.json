@@ -11,7 +11,8 @@
     "placeholders": "node scripts/placeholders.ts",
     "certificates": "node scripts/certificates.ts",
     "og-image": "node scripts/og-image.ts",
-    "icons": "node scripts/icons.ts"
+    "icons": "node scripts/icons.ts",
+    "moments": "node scripts/moments.ts"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.0",

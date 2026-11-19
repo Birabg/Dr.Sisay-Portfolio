@@ -56,7 +56,7 @@ function Stat({ value, suffix = '', label }: { value: number; suffix?: string; l
         {shown}
         {suffix}
       </p>
-      <p className="mt-2 text-sm leading-snug text-muted">
+      <p className="mt-2 text-[15px] leading-snug text-muted">
         <span className="sr-only">
           {value}
           {suffix}{' '}
@@ -77,7 +77,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
         <h3 className="text-[12px] font-semibold tracking-[0.12em] text-brand-600 uppercase">
           {t.timelineLabel} <span aria-hidden="true">·</span> <span className="text-muted">{t.timelineRange.replace('{start}', String(axisStart))}</span>
         </h3>
-        <ul aria-hidden="true" className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted">
+        <ul aria-hidden="true" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
           <li className="flex items-center gap-2">
             <span className="h-3 w-5 rounded-[5px] bg-[linear-gradient(90deg,#2E46A8,#1B2A6B)]" />
             {t.legend.selected}
@@ -123,7 +123,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
                           }`}
                         >
                           <span className="min-w-0 flex-1 truncate">
-                            {b.role.shortTitle} <span className={active ? 'text-white/70' : 'text-brand-600/60'}>· {b.role.orgShort}</span>
+                            {b.role.shortTitle} <span className={active ? 'text-white/80' : 'text-brand-600/80'}>· {b.role.orgShort}</span>
                           </span>
                           {current && (
                             <span aria-hidden="true" className="relative grid h-2.5 w-2.5 shrink-0 place-items-center">
@@ -135,7 +135,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
                         <span
                           id={tipId}
                           role="tooltip"
-                          className={`tl-tip pointer-events-none absolute bottom-full ${tipPos} z-10 mb-2 rounded-lg bg-ink px-2.5 py-1.5 text-[12px] whitespace-nowrap text-white`}
+                          className={`tl-tip pointer-events-none absolute bottom-full ${tipPos} z-10 mb-2 rounded-lg bg-ink px-2.5 py-1.5 text-[13px] whitespace-nowrap text-white`}
                         >
                           {b.role.title} · {b.role.orgShort} · {formatMonth(b.role.start)} – {b.role.end ? formatMonth(b.role.end) : t.presentLabel}
                         </span>
@@ -149,7 +149,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
           {/* Axis */}
           <div aria-hidden="true" className="relative mt-3 h-6 border-t border-line">
             {years.map((y) => (
-              <span key={y} className="absolute top-0 text-[12px] text-muted tabular-nums" style={{ left: `${pct((y - axisStart) * 12)}%` }}>
+              <span key={y} className="absolute top-0 text-[13px] text-muted tabular-nums" style={{ left: `${pct((y - axisStart) * 12)}%` }}>
                 <span className="absolute top-0 left-0 h-1.5 w-px bg-[#D7DEF3]" />
                 <span className={`absolute top-2 ${y === axisStart ? 'left-0' : '-translate-x-1/2'}`}>{y}</span>
               </span>
@@ -161,7 +161,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
             <span className="absolute top-0 bottom-7 left-0 w-0.5 -translate-x-1/2 rounded-full bg-brand-600" />
             {/* Near the right edge the tag hangs left of the line so it stays inside the card */}
             <span
-              className={`absolute bottom-0 left-0 rounded-md bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-white uppercase ${
+              className={`absolute bottom-0 left-0 rounded-md bg-brand-600 px-1.5 py-0.5 text-[12px] font-semibold tracking-[0.1em] text-white uppercase ${
                 nowPct > 92 ? '-translate-x-[calc(100%-1px)]' : '-translate-x-1/2'
               }`}
             >
@@ -231,7 +231,7 @@ function Tabs({ selected, onSelect }: { selected: number; onSelect: (i: number) 
             <Monogram short={r.orgShort} size={48} tone={active ? 'solid' : 'outline'} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[16px] leading-snug font-semibold text-ink lg:whitespace-normal">{r.title}</span>
-              <span className="mt-0.5 block truncate text-[13.5px] text-muted">
+              <span className="mt-0.5 block truncate text-sm text-muted">
                 {r.orgShort} · {period(r)}
               </span>
             </span>
@@ -309,7 +309,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
             ) : (
               <span />
             )}
-            <span className="text-[13px] text-muted tabular-nums">
+            <span className="text-sm text-muted tabular-nums">
               {shown + 1} / {roles.length}
             </span>
           </div>
@@ -317,7 +317,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
           <h3 className="mt-5 max-w-[30ch] font-display text-[clamp(26px,2.6vw,36px)] leading-[1.15] font-medium tracking-[-0.015em] text-ink">{r.title}</h3>
           <p className="mt-2 text-[17px] text-body">{r.org}</p>
 
-          <ul className="mt-5 flex flex-wrap gap-2 text-[13.5px] text-body">
+          <ul className="mt-5 flex flex-wrap gap-2 text-sm text-body">
             <li className="inline-flex items-center gap-2 rounded-full border border-line bg-[#F6F7FB] px-3 py-1.5">
               <span aria-hidden="true" className="text-brand-600">
                 <Icon name="calendar" size={15} />
@@ -334,7 +334,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
             )}
           </ul>
 
-          <ul className="mt-8 grid gap-3 md:grid-cols-2">
+          <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {r.highlights.map((h) => (
               <li key={h.title} className="flex gap-4 rounded-[20px] border border-[#EEF0F7] bg-[#FAFBFE] p-5">
                 <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
@@ -342,7 +342,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
                 </span>
                 <span>
                   <span className="block font-semibold leading-snug text-ink">{h.title}</span>
-                  <span className="mt-1 block text-sm leading-snug text-muted">{h.text}</span>
+                  <span className="mt-1 block text-[15px] leading-snug text-muted">{h.text}</span>
                 </span>
               </li>
             ))}
@@ -397,7 +397,7 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="bg-page">
-      <div className="section-rule mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
+      <div className="section-rule mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-6">
             <Eyebrow number={sectionNo.experience} label={sections.experience.label} />
@@ -414,7 +414,7 @@ export default function Experience() {
           </div>
         </Reveal>
 
-        <div className="mt-14 lg:mt-16">
+        <div className="mt-12">
           <Timeline selected={selected} onSelect={setSelected} />
         </div>
 

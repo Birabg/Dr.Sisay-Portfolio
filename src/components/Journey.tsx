@@ -97,7 +97,7 @@ export default function Journey() {
         className="pointer-events-none absolute bottom-[-260px] left-1/2 h-[760px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(184,194,236,0.5),rgba(184,194,236,0.18)_55%,transparent)]"
       />
 
-      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
+      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center number={sectionNo.journey} label={sections.journey.label} />
           <h2

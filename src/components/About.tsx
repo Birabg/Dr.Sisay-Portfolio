@@ -18,7 +18,7 @@ function Segment({ s }: { s: StatementSegment }) {
       )
     case 'muted':
       // #7E86A6: lightest grey that still passes 3:1 for large text on the #F7F9FD page
-      return <span className="text-[#7E86A6]">{s.text}</span>
+      return <span className="text-[#5A6180]">{s.text}</span>
     default:
       return <>{s.text}</>
   }
@@ -66,7 +66,7 @@ function ArchPhoto() {
         </span>
         <span>
           <span className="block text-[15px] leading-tight font-semibold text-ink">{about.place}</span>
-          {sinceYear && <span className="mt-0.5 block text-[13px] leading-tight text-muted">{about.practisingSince.replace('{year}', sinceYear)}</span>}
+          {sinceYear && <span className="mt-0.5 block text-sm leading-tight text-muted">{about.practisingSince.replace('{year}', sinceYear)}</span>}
         </span>
       </div>
     </Reveal>
@@ -106,11 +106,11 @@ function Story() {
                 aria-label={`${d.short} ${d.year}, ${d.school}, ${d.text}. ${about.educationLink}`}
                 className="block h-full rounded-[20px] border border-line bg-white p-5 transition-colors hover:border-brand-200"
               >
-                <span className="inline-block rounded-full bg-brand-50 px-2.5 py-1 text-[12px] font-semibold tracking-[0.06em] text-brand-600 tabular-nums">
+                <span className="inline-block rounded-full bg-brand-50 px-2.5 py-1 text-[13px] font-semibold tracking-[0.06em] text-brand-600 tabular-nums">
                   {d.short} · {d.year}
                 </span>
                 <span className="mt-3 block font-display text-[19px] leading-snug font-medium text-ink">{d.school}</span>
-                <span className="mt-0.5 block text-sm text-muted">{d.text}</span>
+                <span className="mt-0.5 block text-[15px] text-muted">{d.text}</span>
               </a>
             </li>
           ))}
@@ -170,7 +170,7 @@ function FactCard() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[12px] text-muted">{about.languagesNote}</p>
+            <p className="mt-5 text-sm text-muted">{about.languagesNote}</p>
           </section>
         )}
 
@@ -208,7 +208,7 @@ export default function About() {
         className="pointer-events-none absolute inset-0 tex-dots [mask-image:linear-gradient(to_top_right,black_15%,transparent_65%)]"
       />
 
-      <div className="relative mx-auto max-w-[1432px] px-6 py-24 sm:px-10 lg:py-28 xl:px-14">
+      <div className="relative mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <Reveal>
           <Eyebrow id="about-title" asHeading number={sectionNo.about} label={sections.about.label} suffix={about.heading} />
         </Reveal>

@@ -13,7 +13,7 @@ function Quote() {
       <svg width="64" height="50" viewBox="0 0 52 40" className="text-brand-600/20" fill="currentColor" aria-hidden="true">
         <path d="M0 40V24.6C0 10.9 6.6 2.7 19.7 0l2.4 5.2C15 7.6 11.4 12.1 11.1 18.7h9.6V40H0Zm29.3 0V24.6C29.3 10.9 35.9 2.7 49 0l2.4 5.2c-7.1 2.4-10.7 6.9-11 13.5H50V40H29.3Z" />
       </svg>
-      <blockquote className="mt-5 text-lg leading-relaxed text-body italic">
+      <blockquote className="mt-5 text-lg leading-relaxed font-normal text-ink italic">
         <p>{profile.quote}</p>
       </blockquote>
       <figcaption className="mt-6">
@@ -284,7 +284,7 @@ export default function Hero() {
                               <Icon name={b.icon} />
                             </span>
                             <span className="min-w-0 leading-snug">
-                              <span className="block text-sm font-medium text-ink">{b.title}</span>
+                              <span className="block text-[15px] font-medium text-ink">{b.title}</span>
                               <span className="block text-sm text-body">{b.text}</span>
                             </span>
                           </div>
