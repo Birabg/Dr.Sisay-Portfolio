@@ -17,7 +17,9 @@ export const profile = {
   // Shown in navy inside the hero h1, after his full name.
   role: 'General Surgeon',
   // Line under the hero headline.
-  subtitle: 'Consultant General Surgeon · Assistant Professor of Surgery',
+  subtitle: 'Consultant surgeon at Negele Arsi General Hospital & Medical College · Assistant Professor of Surgery',
+  // Shorter version shown on phones (below 480px)
+  subtitleShort: 'Consultant surgeon at NAGHMC · Assistant Professor of Surgery',
   location: 'Negele Arsi, Oromia, Ethiopia',
   // Small italic line above the hero h1.
   headline: 'Caring for people,',

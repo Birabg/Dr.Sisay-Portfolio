@@ -24,7 +24,20 @@ function Quote() {
   )
 }
 
-const subtitleParts = profile.subtitle.split(' · ').filter(Boolean)
+/** Subtitle titles joined by " · ". Short titles stay whole, so a wrapped line breaks after a "·";
+ *  long ones (e.g. the full hospital name) wrap normally. */
+function SubtitleText({ text }: { text: string }) {
+  const parts = text.split(' · ').filter(Boolean)
+  return parts.map((part, i) => (
+    <Fragment key={part}>
+      <span className={part.length <= 40 ? 'whitespace-nowrap' : undefined}>
+        {part}
+        {i < parts.length - 1 && ' ·'}
+      </span>
+      {i < parts.length - 1 && ' '}
+    </Fragment>
+  ))
+}
 
 /* ── Entrance ───────────────────────────────────────── */
 
@@ -146,17 +159,20 @@ export default function Hero() {
               </p>
               {profile.subtitle && (
                 <Rise delay={410}>
-                  {/* Each title stays whole; if the line wraps, it breaks after a "·" */}
-                  <p className="mt-6 max-w-[28rem] text-base leading-relaxed text-muted sm:text-[17px]">
-                    {subtitleParts.map((part, i) => (
-                      <Fragment key={part}>
-                        <span className="whitespace-nowrap">
-                          {part}
-                          {i < subtitleParts.length - 1 && ' ·'}
+                  {/* Full version from 480px; the shorter one (hospital acronym) on phones */}
+                  <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-muted sm:text-[17px]">
+                    {profile.subtitleShort ? (
+                      <>
+                        <span className="min-[480px]:hidden">
+                          <SubtitleText text={profile.subtitleShort} />
+                        </span>{' '}
+                        <span className="max-[480px]:hidden">
+                          <SubtitleText text={profile.subtitle} />
                         </span>
-                        {i < subtitleParts.length - 1 && ' '}
-                      </Fragment>
-                    ))}
+                      </>
+                    ) : (
+                      <SubtitleText text={profile.subtitle} />
+                    )}
                   </p>
                 </Rise>
               )}
