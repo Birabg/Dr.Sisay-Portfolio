@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px; /* clears the compact sticky header */
+  scroll-padding-top: 96px; /* clears the floating pill nav (fixed, top 12–16px, ~60px tall) */
 }
 
 body {
@@ -273,17 +273,18 @@ body {
   pointer-events: none;
 }
 
-/* Compact sticky header slides in after the hero */
-.header-stuck {
-  animation: header-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Mobile menu card drops down from the floating pill */
+.menu-drop:not([hidden]) {
+  animation: menu-drop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes header-in {
+@keyframes menu-drop {
   from {
-    transform: translateY(-110%);
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .header-stuck {
+  .menu-drop:not([hidden]) {
     animation: none;
   }
 }

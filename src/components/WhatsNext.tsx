@@ -378,7 +378,7 @@ function PanelFooter() {
 export default function WhatsNext() {
   return (
     <div className="px-3 pt-6 pb-3 sm:px-6 sm:pb-6">
-      <div className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[#0F1A47] text-white sm:rounded-[44px]">
+      <div data-nav-dark className="on-dark relative isolate overflow-hidden rounded-[32px] bg-[#0F1A47] text-white sm:rounded-[44px]">
         {/* Depth: line grid fading from the top centre + two glows */}
         <div
           aria-hidden="true"

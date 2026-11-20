@@ -120,18 +120,18 @@ export default function Hero() {
   const scrollToAbout = () => document.getElementById('about')?.scrollIntoView({ block: 'start' })
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="px-3 sm:px-6">
+    <section id="top" aria-labelledby="hero-title" className="px-3 pt-3 sm:px-6 sm:pt-6">
       <div
         ref={stackRef}
         className="relative overflow-hidden rounded-b-[28px] pb-[var(--band)] [clip-path:inset(0_-160px_-200px_-160px)] [--band:96px] sm:rounded-b-[40px] md:[--band:120px] lg:[--band:168px]"
       >
         {/* Navy base: its top is hidden behind the card, so it shows in the card's rounded corners */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[calc(var(--band)+64px)] bg-brand-600">
+        <div data-nav-dark aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[calc(var(--band)+64px)] bg-brand-600">
           <BandSwooshes />
         </div>
 
         {/* White card */}
-        <div className="relative z-10 rounded-b-[28px] bg-white sm:rounded-b-[40px]">
+        <div className="relative z-10 rounded-[28px] bg-white pt-[68px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(27,42,107,0.18)] sm:rounded-[40px] sm:pt-[72px] lg:pt-[76px]">
           {/* Subtle dot texture, faded out towards the header seam */}
           <div
             aria-hidden="true"

@@ -156,6 +156,7 @@ function CertCard({ cert, delay, onOpen }: CardProps) {
   return (
     <article
       {...(hasImage ? tilt : {})}
+      data-nav-dark={featured || undefined}
       className={`cert-card group relative isolate flex h-full min-h-[340px] w-full flex-col overflow-hidden rounded-[24px] p-7 text-left lg:min-h-[400px] ${shell} ${
         hasImage ? 'is-interactive cursor-pointer' : ''
       }`}

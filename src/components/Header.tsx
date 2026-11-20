@@ -1,89 +1,33 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { profile, ui } from '../content'
 import { navItems } from '../lib/visible'
 import Icon from './Icon'
 
+// useLayoutEffect warns during the prerender (renderToString); it only matters in the browser.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 type NavLink = (typeof navItems)[number]
-const isPrimary = (l: NavLink) => ui.navPrimary.includes(l.href)
-const linkClass = (active: boolean) =>
-  `relative inline-block py-1 whitespace-nowrap transition-colors hover:text-brand-600 after:absolute after:-bottom-1.5 after:left-1/2 after:h-1.5 after:w-1.5 after:-translate-x-1/2 after:rounded-full after:bg-brand-600 after:transition-[opacity,scale] after:duration-300 ${
-    active ? 'font-medium text-brand-600 after:scale-100 after:opacity-100' : 'after:scale-0 after:opacity-0'
-  }`
+const idOf = (l: NavLink) => l.href.slice(1)
+const primary = navItems.filter((l) => ui.navPrimary.includes(l.href))
+const more = navItems.filter((l) => !ui.navPrimary.includes(l.href))
+const MORE_KEY = '__more'
 
-/** "More ▾" dropdown for the links that don't fit on mid-size screens (1024–1279px). */
-function MoreMenu({ items, active }: { items: NavLink[]; active: string | null }) {
-  const [open, setOpen] = useState(false)
-  const id = useId()
-  const wrap = useRef<HTMLDivElement>(null)
-  const button = useRef<HTMLButtonElement>(null)
-  const hasActive = items.some((l) => l.href.slice(1) === active)
+// "SG": same monogram as the intro splash
+const initials = profile.name
+  .replace(/^Dr\.?\s+/i, '')
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase()
 
-  useEffect(() => {
-    if (!open) return
-    const close = () => setOpen(false)
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        close()
-        button.current?.focus()
-      }
-    }
-    const onPointer = (e: PointerEvent) => {
-      if (!wrap.current?.contains(e.target as Node)) close()
-    }
-    const wide = window.matchMedia('(min-width: 1280px)')
-    window.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onPointer)
-    wide.addEventListener('change', close)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.removeEventListener('pointerdown', onPointer)
-      wide.removeEventListener('change', close)
-    }
-  }, [open])
-
-  return (
-    <div ref={wrap} className="relative">
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-        className={`${linkClass(hasActive)} inline-flex items-center gap-1`}
-      >
-        {ui.navMore}
-        <span className={`transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
-          <Icon name="chevronDown" size={16} strokeWidth={2} />
-        </span>
-      </button>
-      {open && (
-        <ul
-          id={id}
-          className="absolute top-full right-0 z-10 mt-4 min-w-[12rem] rounded-2xl bg-white p-2 shadow-[0_20px_48px_-16px_rgba(27,42,107,0.35)] ring-1 ring-[#E6E9F4]"
-        >
-          {items.map((l) => {
-            const isActive = active === l.href.slice(1)
-            return (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 whitespace-nowrap hover:bg-brand-50 hover:text-brand-600 ${
-                    isActive ? 'font-medium text-brand-600' : 'text-ink'
-                  }`}
-                >
-                  {l.label}
-                  {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
-  )
-}
+// Glass surface shared by the pill, the "More" card and the mobile menu card. It sits on its own layer
+// (never on an ancestor of another glass surface), so every backdrop-filter blurs the page behind it.
+const GLASS =
+  'border border-[rgba(27,42,107,0.08)] shadow-[0_1px_2px_rgba(27,42,107,0.06),0_12px_32px_-12px_rgba(27,42,107,0.25)] backdrop-blur-[16px] backdrop-saturate-[1.4]'
+// Menu cards hold a list of links over any part of the page: nearly opaque so they always read cleanly.
+const CARD = `${GLASS} bg-white/[0.97]`
+const FOCUSABLE = 'a[href], button:not([disabled])'
 
 /** Scrollspy: the id of the section crossing the middle band of the viewport. */
 function useActiveSection(ids: string[]) {
@@ -113,22 +57,70 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-/** True once the hero has scrolled out of view; drives the compact sticky header. */
-function useStuck(offset = 80) {
-  const [stuck, setStuck] = useState(false)
+/** Hide-on-scroll: hidden while scrolling down past the hero, shown again on any scroll up. */
+function useHiddenOnScroll(paused: boolean) {
+  const [hidden, setHidden] = useState(false)
   useEffect(() => {
-    const hero = document.getElementById('top')
-    if (!hero) return
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting), { rootMargin: `-${offset}px 0px 0px 0px` })
-    io.observe(hero)
-    return () => io.disconnect()
-  }, [offset])
-  return stuck
+    if (paused) {
+      setHidden(false)
+      return
+    }
+    let lastY = window.scrollY
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = window.scrollY
+      const hero = document.getElementById('top')
+      const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - 120 : 400
+      if (y < heroEnd) setHidden(false)
+      else if (y > lastY + 4) setHidden(true)
+      else if (y < lastY - 4) setHidden(false)
+      if (Math.abs(y - lastY) > 4) lastY = y
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [paused])
+  return hidden
 }
 
-/** Thin navy bar at the very top showing how far the page has been read. */
+/** True while the pill floats over a navy surface ([data-nav-dark]); the pill then turns (almost) solid white. */
+function useOverDark() {
+  const [dark, setDark] = useState(false)
+  useEffect(() => {
+    const els = [...document.querySelectorAll<HTMLElement>('[data-nav-dark]')]
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = 40 // the pill's vertical middle
+      setDark(els.some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top <= y && r.bottom >= y
+      }))
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+  return dark
+}
+
+/** 2px navy reading-progress line along the pill's bottom edge (clipped by its radius). */
 function ScrollProgress() {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     let raf = 0
     const update = () => {
@@ -149,148 +141,330 @@ function ScrollProgress() {
       cancelAnimationFrame(raf)
     }
   }, [])
+  return <span ref={ref} style={{ transform: 'scaleX(0)' }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand-600" />
+}
+
+function Logo() {
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      style={{ transform: 'scaleX(0)' }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-brand-600"
-    />
+    <a
+      href="#top"
+      aria-label={`Dr. ${profile.fullName} — home`}
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-600 font-display text-[17px] font-semibold tracking-[0.04em] text-white no-underline transition-colors hover:bg-brand-700"
+    >
+      <span aria-hidden="true">{initials}</span>
+    </a>
+  )
+}
+
+const linkBase =
+  'relative z-10 inline-flex items-center rounded-xl px-4 py-2.5 text-[15px] leading-5 font-medium whitespace-nowrap transition-colors duration-300 motion-reduce:transition-none'
+const linkTone = (active: boolean) => (active ? 'text-brand-600' : 'text-[#2A3150] hover:text-brand-600')
+
+/** "More ▾": a menu-button dropdown for the secondary sections. */
+function MoreMenu({ active, onOpenChange }: { active: string | null; onOpenChange: (open: boolean) => void }) {
+  const [open, setOpenState] = useState(false)
+  const id = useId()
+  const wrap = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const focusOnOpen = useRef<'first' | 'last' | null>(null)
+  const hasActive = more.some((l) => idOf(l) === active)
+
+  const setOpen = useCallback(
+    (v: boolean) => {
+      setOpenState(v)
+      onOpenChange(v)
+    },
+    [onOpenChange],
+  )
+  const items = () => [...(list.current?.querySelectorAll<HTMLAnchorElement>('a') ?? [])]
+
+  useEffect(() => {
+    if (!open) return
+    if (focusOnOpen.current) {
+      const all = items()
+      ;(focusOnOpen.current === 'first' ? all[0] : all.at(-1))?.focus()
+      focusOnOpen.current = null
+    }
+    const onPointer = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    const onFocus = (e: FocusEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('focusin', onFocus)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('focusin', onFocus)
+    }
+  }, [open, setOpen])
+
+  const onKeyDown = (e: ReactKeyboardEvent) => {
+    const all = items()
+    const i = all.indexOf(document.activeElement as HTMLAnchorElement)
+    if (e.key === 'Escape' && open) {
+      e.preventDefault()
+      setOpen(false)
+      button.current?.focus()
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const down = e.key === 'ArrowDown'
+      if (!open) {
+        focusOnOpen.current = down ? 'first' : 'last'
+        setOpen(true)
+      } else all[(i + (down ? 1 : -1) + all.length) % all.length]?.focus()
+    } else if (open && (e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault()
+      ;(e.key === 'Home' ? all[0] : all.at(-1))?.focus()
+    }
+  }
+
+  return (
+    <div ref={wrap} className="relative" onKeyDown={onKeyDown}>
+      <button
+        ref={button}
+        type="button"
+        data-key={MORE_KEY}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className={`${linkBase} ${linkTone(hasActive)} gap-1`}
+      >
+        {ui.navMore}
+        {hasActive && <span className="sr-only">{` (${more.find((l) => idOf(l) === active)?.label}, current section)`}</span>}
+        <span aria-hidden="true" className={`transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
+          <Icon name="chevronDown" size={16} strokeWidth={2} />
+        </span>
+      </button>
+      <div id={id} hidden={!open} className="absolute top-full right-0 mt-3 min-w-[13rem]">
+        <div aria-hidden="true" className={`absolute inset-0 rounded-[20px] ${CARD}`} />
+        <ul ref={list} className="relative p-2">
+          {more.map((l) => {
+            const isActive = active === idOf(l)
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium whitespace-nowrap transition-colors hover:bg-brand-50 hover:text-brand-600 ${
+                    isActive ? 'bg-brand-50 text-brand-600' : 'text-[#2A3150]'
+                  }`}
+                >
+                  {l.label}
+                  {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/** Desktop links with one soft pill behind the active one that slides from link to link. */
+function DesktopNav({ active, onMoreOpenChange }: { active: string | null; onMoreOpenChange: (open: boolean) => void }) {
+  const listRef = useRef<HTMLUListElement>(null)
+  const indRef = useRef<HTMLSpanElement>(null)
+  const key = active === null ? null : more.some((l) => idOf(l) === active) ? MORE_KEY : active
+
+  useIsoLayoutEffect(() => {
+    const list = listRef.current
+    const ind = indRef.current
+    if (!list || !ind) return
+    const place = () => {
+      const el = key ? list.querySelector<HTMLElement>(`[data-key="${key}"]`) : null
+      if (!el) {
+        ind.style.opacity = '0'
+        return
+      }
+      const fromHidden = ind.style.opacity !== '1'
+      if (fromHidden) ind.style.transition = 'none' // appear in place, then slide from there on
+      // Measured against the list (not offsetLeft: "More" sits inside its own positioned wrapper)
+      const left = el.getBoundingClientRect().left - list.getBoundingClientRect().left - list.clientLeft
+      ind.style.width = `${el.offsetWidth}px`
+      ind.style.transform = `translateX(${Math.round(left)}px)`
+      ind.style.opacity = '1'
+      if (fromHidden) {
+        void ind.offsetWidth
+        ind.style.transition = ''
+      }
+    }
+    place()
+    const ro = new ResizeObserver(place) // fonts loading, window resizing
+    ro.observe(list)
+    return () => ro.disconnect()
+  }, [key])
+
+  return (
+    <nav aria-label="Main" className="hidden lg:block">
+      <ul ref={listRef} className="relative flex items-center">
+        <span
+          ref={indRef}
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+          className="absolute top-0 bottom-0 left-0 rounded-xl bg-[#EEF2FB] transition-[transform,width,opacity] duration-300 ease-in-out motion-reduce:transition-none"
+        />
+        {primary.map((l) => {
+          const isActive = active === idOf(l)
+          return (
+            <li key={l.href}>
+              <a href={l.href} data-key={idOf(l)} aria-current={isActive ? 'location' : undefined} className={`${linkBase} ${linkTone(isActive)}`}>
+                {l.label}
+              </a>
+            </li>
+          )
+        })}
+        {more.length > 0 && (
+          <li>
+            <MoreMenu active={active} onOpenChange={onMoreOpenChange} />
+          </li>
+        )}
+      </ul>
+    </nav>
   )
 }
 
 /**
- * Top of the white hero card: name, centred nav, "Get in touch" pill.
- * After the hero, it becomes a compact sticky bar (its in-flow height is kept, so nothing jumps).
+ * Floating pill navigation, fixed below the top edge. Desktop: logo · links (+ "More") · "Get in touch".
+ * Phones/tablets: logo · menu button, opening a glass card with every section.
+ * Slides out of view while scrolling down past the hero; any scroll up (or keyboard focus) brings it back.
  */
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [focusWithin, setFocusWithin] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
-  const [flowHeight, setFlowHeight] = useState<number>()
-  const stuck = useStuck()
-  const active = useActiveSection(navItems.map((l) => l.href.slice(1)))
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const active = useActiveSection(navItems.map(idOf))
+  const hidden = useHiddenOnScroll(open || moreOpen) && !focusWithin
+  const overDark = useOverDark()
 
-  // Mobile menu closes on Escape, a tap outside the header, scrolling away, or widening to the desktop nav.
+  const unlockScroll = () => {
+    document.documentElement.style.overflow = ''
+  }
+
+  // Mobile menu: focus trapped inside the header, Esc / outside tap / widening to desktop close it, page scroll locked.
   useEffect(() => {
     if (!open) return
-    const close = () => setOpen(false)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
-    const onPointer = (e: PointerEvent) => {
-      if (!headerRef.current?.contains(e.target as Node)) close()
+    const html = document.documentElement
+    html.style.overflow = 'hidden'
+    cardRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
+    const close = (refocus: boolean) => {
+      setOpen(false)
+      if (refocus) menuButton.current?.focus()
     }
-    const startY = window.scrollY
-    const onScroll = () => Math.abs(window.scrollY - startY) > 80 && close()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close(true)
+      } else if (e.key === 'Tab' && headerRef.current) {
+        const all = [...headerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null)
+        const first = all[0]
+        const last = all.at(-1)
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
+      }
+    }
+    const onPointer = (e: PointerEvent) => !headerRef.current?.contains(e.target as Node) && close(false)
     const wide = window.matchMedia('(min-width: 1024px)')
-    window.addEventListener('keydown', onKey)
+    const onWide = () => close(false)
+    document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    wide.addEventListener('change', close)
+    wide.addEventListener('change', onWide)
     return () => {
-      window.removeEventListener('keydown', onKey)
+      html.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
-      window.removeEventListener('scroll', onScroll)
-      wide.removeEventListener('change', close)
+      wide.removeEventListener('change', onWide)
     }
   }, [open])
 
-  // Remember the header's in-flow height while it is in place.
-  useEffect(() => {
-    const el = headerRef.current
-    if (!el || stuck) return
-    const ro = new ResizeObserver(() => setFlowHeight(el.offsetHeight))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [stuck])
+  // A link in the mobile menu: unlock scrolling before the browser follows the anchor.
+  const followLink = () => {
+    unlockScroll()
+    setOpen(false)
+  }
 
   return (
-    <>
-      <ScrollProgress />
-      <header ref={headerRef} className="relative px-3 pt-3 sm:px-6 sm:pt-6" style={stuck ? { height: flowHeight } : undefined}>
-        <div className={stuck ? 'header-stuck fixed inset-x-0 top-0 z-[60]' : ''}>
-          <div
-            className={`bg-white ${
-              stuck
-                ? 'border-b border-[#E6E9F4] px-3 shadow-[0_10px_30px_-14px_rgba(27,42,107,0.3)] sm:px-6'
-                : 'rounded-t-[28px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(27,42,107,0.18)] sm:rounded-t-[40px]'
-            }`}
-          >
-            <div
-              className={`mx-auto flex max-w-[1432px] items-center justify-between gap-4 px-5 sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] xl:px-14 ${
-                stuck ? 'py-3' : 'py-4 sm:py-6'
-              }`}
-            >
-              <a href="#top" className="justify-self-start font-display text-xl font-semibold whitespace-nowrap text-brand-600 no-underline">
-                {profile.name}
-              </a>
-
-              {/* Desktop nav: all links from 1280px; on 1024–1279px the secondary ones move under "More". Never wraps. */}
-              <nav aria-label="Main" className="hidden lg:block">
-                <ul className="flex items-center gap-6 text-[15px] whitespace-nowrap text-ink xl:gap-7 2xl:gap-9">
-                  {navItems.map((l) => {
-                    const isActive = active === l.href.slice(1)
-                    return (
-                      <li key={l.href} className={isPrimary(l) ? '' : 'hidden xl:block'}>
-                        <a href={l.href} aria-current={isActive ? 'location' : undefined} className={linkClass(isActive)}>
-                          {l.label}
-                        </a>
-                      </li>
-                    )
-                  })}
-                  {navItems.some((l) => !isPrimary(l)) && (
-                    <li className="xl:hidden">
-                      <MoreMenu items={navItems.filter((l) => !isPrimary(l))} active={active} />
-                    </li>
-                  )}
-                </ul>
-              </nav>
-
-              <div className="flex items-center justify-self-end">
-                <a
-                  href="#whats-next"
-                  className="hidden min-h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-700 lg:inline-flex"
-                >
-                  {ui.headerCta}
-                </a>
-                <button
-                  type="button"
-                  className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 lg:hidden"
-                  aria-label={open ? ui.menuClose : ui.menuOpen}
-                  aria-expanded={open}
-                  aria-controls="mobile-nav"
-                  onClick={() => setOpen((v) => !v)}
-                >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                    {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {open && (
-              <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line lg:hidden">
-                <ul className="flex flex-col px-5 py-2">
-                  {navItems.map((l) => {
-                    const isActive = active === l.href.slice(1)
-                    return (
-                      <li key={l.href}>
-                        <a
-                          href={l.href}
-                          aria-current={isActive ? 'location' : undefined}
-                          onClick={() => setOpen(false)}
-                          className={`flex items-center gap-2 py-3 text-base hover:text-brand-600 ${isActive ? 'font-medium text-brand-600' : 'text-body'}`}
-                        >
-                          {l.label}
-                          {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />}
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </nav>
-            )}
-          </div>
+    <header
+      ref={headerRef}
+      onFocus={() => setFocusWithin(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocusWithin(false)}
+      className={`pointer-events-none fixed inset-x-3 top-3 z-[60] flex justify-center transition-transform duration-300 ease-out motion-reduce:transition-none lg:inset-x-6 lg:top-4 ${
+        hidden ? '-translate-y-[calc(100%+24px)]' : ''
+      }`}
+    >
+      <div className="pointer-events-auto relative w-full lg:w-auto lg:max-w-[920px]">
+        {/* Glass layer (with the progress line clipped to its radius) */}
+        <div aria-hidden="true" className={`absolute inset-0 overflow-hidden rounded-[20px] transition-colors duration-300 motion-reduce:transition-none ${GLASS} ${overDark ? 'bg-white/[0.97]' : 'bg-white/85'}`}>
+          <ScrollProgress />
         </div>
-      </header>
-    </>
+
+        <div className="relative flex items-center justify-between gap-2 p-1.5 lg:justify-start lg:p-2">
+          <Logo />
+          <div className="lg:mx-2">
+            <DesktopNav active={active} onMoreOpenChange={setMoreOpen} />
+          </div>
+          <a
+            href="#whats-next"
+            className="hidden h-10 items-center rounded-xl bg-brand-600 px-5 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-brand-700 lg:inline-flex"
+          >
+            {ui.headerCta}
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-brand-50 lg:hidden"
+            aria-label={open ? ui.menuClose : ui.menuOpen}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile / tablet menu card */}
+        <div ref={cardRef} id="mobile-nav" hidden={!open} className="menu-drop absolute inset-x-0 top-full mt-2 lg:hidden">
+          <div aria-hidden="true" className={`absolute inset-0 rounded-[20px] ${CARD}`} />
+          <nav aria-label="Mobile" className="relative max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain p-2">
+            <ul>
+              {navItems.map((l) => {
+                const isActive = active === idOf(l)
+                return (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={followLink}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-brand-50 hover:text-brand-600 ${
+                        isActive ? 'bg-[#EEF2FB] text-brand-600' : 'text-[#2A3150]'
+                      }`}
+                    >
+                      {l.label}
+                      {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+            <a
+              href="#whats-next"
+              onClick={followLink}
+              className="mt-2 flex h-12 items-center justify-center rounded-xl bg-brand-600 text-[15px] font-medium text-white transition-colors hover:bg-brand-700"
+            >
+              {ui.headerCta}
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
   )
 }
