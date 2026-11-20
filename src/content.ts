@@ -20,7 +20,7 @@ export const profile = {
   subtitle: 'Consultant surgeon at Negele Arsi General Hospital & Medical College · Assistant Professor of Surgery',
   // Shorter version shown on phones (below 480px)
   subtitleShort: 'Consultant surgeon at NAGHMC · Assistant Professor of Surgery',
-  location: 'Negele Arsi, Oromia, Ethiopia',
+  location: 'Negele Arsi, Ethiopia',
   // Small italic line above the hero h1.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
@@ -68,7 +68,7 @@ export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 export const seo = {
   title: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa) — General Surgeon', // ≤ 65 characters
   description: // 150–160 characters
-    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general surgeon at Negele Arsi General Hospital in Oromia, Ethiopia, and an ATLS Instructor.',
+    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a consultant general surgeon at Negele Arsi General Hospital in Ethiopia and an ATLS Instructor.',
   siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
   imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
   // Photo of him in the structured data (Google may show it next to his name): the studio portrait
@@ -93,7 +93,6 @@ export const seo = {
   ],
   jobTitle: 'Consultant General Surgeon',
   alumniOf: ['University of Gondar', 'Arsi University'],
-  region: 'Oromia',
   country: 'ET',
   knowsAbout: ['General surgery', 'Laparoscopic surgery', 'Trauma surgery', 'Surgical education'],
   // Other public profiles (e.g. ORCID, Google Scholar, ResearchGate). LinkedIn is added from contact.linkedin.
@@ -165,7 +164,7 @@ export const about = {
     { text: 'Dr. Sisay Girma Feyisa', style: 'bold' },
     { text: ', a ', style: 'normal' },
     { text: 'general surgeon', style: 'highlight' },
-    { text: ' and assistant professor of surgery in Oromia, ', style: 'normal' },
+    { text: ' and assistant professor of surgery in Ethiopia, ', style: 'normal' },
     { text: 'committed to ', style: 'muted' },
     { text: 'safe surgery, strong teams and the next generation of surgeons', style: 'bold' },
     { text: '.', style: 'normal' },
@@ -191,7 +190,7 @@ export const about = {
     height: 1280,
     alt: 'Dr. Sisay Girma Feyisa smiling in a black and red graduation gown, holding his graduation cap.',
   },
-  place: 'Negele Arsi, Oromia',
+  place: 'Negele Arsi, Ethiopia',
   practisingSince: 'Practising since {year}', // {year} = earliest start date in Experience
   educationLink: 'See my journey', // accessible hint on the education cards (they link to #journey)
   languagesLabel: 'Languages',
@@ -266,7 +265,7 @@ export type Role = {
 export const experienceIntro = {
   heading: 'Where I',
   headingAccent: 'work', // shown in semibold navy
-  subtitle: 'Surgeon, educator and clinical leader across Oromia.',
+  subtitle: 'Surgeon, educator and clinical leader in Ethiopia.',
   stats: { years: 'years in practice', institutions: 'institutions', roles: 'roles' },
   // Fourth stat (a fixed number from the CV)
   extraStat: { value: 72, label: 'staff led as Dean' },
@@ -288,7 +287,7 @@ export const roles: Role[] = [
     shortTitle: 'Consultant Surgeon',
     org: 'Negele Arsi General Hospital and Medical College',
     orgShort: 'NAGHMC',
-    location: 'Negele Arsi, Oromia, Ethiopia',
+    location: 'Negele Arsi, Ethiopia',
     start: '2024-06',
     end: null,
     kind: 'role',
@@ -306,7 +305,7 @@ export const roles: Role[] = [
     shortTitle: 'Assistant Professor',
     org: 'Madda Walabu University',
     orgShort: 'MWU',
-    location: 'Goba, Oromia, Ethiopia',
+    location: 'Goba, Ethiopia',
     start: '2024-02',
     end: '2025-02',
     kind: 'role',
@@ -324,7 +323,7 @@ export const roles: Role[] = [
     shortTitle: 'Surgery Resident',
     org: 'Arsi University, Asella Teaching and Referral Hospital',
     orgShort: 'AU',
-    location: 'Asella, Oromia, Ethiopia',
+    location: 'Asella, Ethiopia',
     start: '2019-10',
     end: '2024-01',
     kind: 'training',
@@ -342,7 +341,7 @@ export const roles: Role[] = [
     shortTitle: 'GP, Lecturer & Dean',
     org: 'Madda Walabu University',
     orgShort: 'MWU',
-    location: 'Goba, Oromia, Ethiopia',
+    location: 'Goba, Ethiopia',
     start: '2017-09',
     end: '2019-10',
     kind: 'role',

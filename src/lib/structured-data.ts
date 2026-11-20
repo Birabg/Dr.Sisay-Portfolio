@@ -22,7 +22,6 @@ export function structuredData({ siteUrl, buildDate, email }: Options) {
   const address = {
     '@type': 'PostalAddress',
     addressLocality: city,
-    addressRegion: seo.region,
     addressCountry: seo.country,
   }
   const work = roles.find((r) => r.end === null && r.kind === 'role')
@@ -55,7 +54,7 @@ export function structuredData({ siteUrl, buildDate, email }: Options) {
     },
     ...(mail && { email: `mailto:${mail}` }),
     address,
-    homeLocation: { '@type': 'Place', name: `${city}, ${seo.region}, Ethiopia`, address },
+    homeLocation: { '@type': 'Place', name: `${city}, Ethiopia`, address },
     ...(work && {
       worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.orgShort, address },
     }),
