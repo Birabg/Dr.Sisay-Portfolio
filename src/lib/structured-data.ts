@@ -13,9 +13,27 @@ export function isoMonth(date?: string): string | undefined {
   return month ? `${m[2]}-${String(month).padStart(2, '0')}` : undefined
 }
 
-type Options = { siteUrl: string; buildDate: string; email?: string }
+/** Full ISO 8601 datetime with time zone, e.g. 2026-11-20T08:15:30.000Z. */
+export const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/
 
-export function structuredData({ siteUrl, buildDate, email }: Options) {
+/** Any date or timestamp → '2026-11-20T08:15:30.000Z' (UTC). Throws on an invalid value, failing the build. */
+export function isoDateTime(value: string | number | Date): string {
+  const d = new Date(value)
+  if (Number.isNaN(d.getTime())) throw new Error(`structured data: invalid date ${String(value)}`)
+  return d.toISOString()
+}
+
+/** 'Dec 2025' → '2025-12-01T00:00:00.000Z' (start of that month, UTC); undefined when unknown. */
+export function isoMonthStart(date?: string): string | undefined {
+  const month = isoMonth(date)
+  return month ? isoDateTime(`${month}-01T00:00:00Z`) : undefined
+}
+
+// buildTime: the build timestamp from vite.config.ts. The JSON-LD is written into the static HTML at
+// build time and React never renders or touches it, so the value stays fixed for that deploy.
+type Options = { siteUrl: string; buildTime: string | number | Date; email?: string }
+
+export function structuredData({ siteUrl, buildTime, email }: Options) {
   const url = `${siteUrl}/`
   const ids = { site: `${url}#website`, page: `${url}#profilepage`, person: `${url}#person` }
   const city = profile.location.split(',')[0].trim()
@@ -65,7 +83,7 @@ export function structuredData({ siteUrl, buildDate, email }: Options) {
     knowsLanguage: about.languages.map((l) => l.lang),
     hasCredential: certifications.map((c) => {
       const issuers = issuerNames(c.issuer).map(org)
-      const created = isoMonth(c.date)
+      const created = isoMonthStart(c.date)
       return {
         '@type': 'EducationalOccupationalCredential',
         name: c.title,
@@ -92,7 +110,7 @@ export function structuredData({ siteUrl, buildDate, email }: Options) {
         inLanguage: 'en',
         isPartOf: { '@id': ids.site },
         mainEntity: { '@id': ids.person },
-        dateModified: buildDate,
+        dateModified: isoDateTime(buildTime),
       },
       person,
     ],

@@ -1,10 +1,32 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { isoMonth, structuredData } from './structured-data.ts'
+import { ISO_DATETIME, isoDateTime, isoMonth, isoMonthStart, structuredData } from './structured-data.ts'
 import { certifications, contact, seo } from '../content.ts'
 
-const data = structuredData({ siteUrl: 'https://example.org', buildDate: '2026-11-18' })
-const byType = (t: string) => data['@graph'].find((n) => [n['@type']].flat().includes(t)) as Record<string, any>
+const data = structuredData({ siteUrl: 'https://example.org', buildTime: '2026-11-20T08:15:30.000Z' })
+const byTypeIn = (d: ReturnType<typeof structuredData>, t: string) =>
+  d['@graph'].find((n) => [n['@type']].flat().includes(t)) as Record<string, any>
+const byType = (t: string) => byTypeIn(data, t)
+
+test('every date in the JSON-LD is a full ISO 8601 datetime with time zone', () => {
+  // Search Console: "Invalid datetime value for dateModified" on date-only values
+  for (const buildTime of ['2026-11-20T08:15:30.000Z', Date.UTC(2026, 10, 20, 8, 15, 30), new Date('2026-11-20T11:15:30+03:00')]) {
+    const page = byTypeIn(structuredData({ siteUrl: 'https://example.org', buildTime }), 'ProfilePage')
+    assert.match(page.dateModified, ISO_DATETIME)
+    assert.equal(page.dateModified, '2026-11-20T08:15:30.000Z')
+  }
+  // dateModified, dateCreated, datePublished… anywhere in the graph
+  const dates = [...JSON.stringify(data).matchAll(/"(date[A-Z]\w*)":"([^"]*)"/g)]
+  assert.ok(dates.some(([, key]) => key === 'dateModified'))
+  for (const [, key, value] of dates) assert.match(value, ISO_DATETIME, key)
+  // The pattern itself rejects date-only, zone-less and locale-formatted values
+  assert.doesNotMatch('2026-11-20', ISO_DATETIME)
+  assert.doesNotMatch('2026-11-20T08:15:30', ISO_DATETIME)
+  assert.doesNotMatch('11/20/2026, 8:15:30 AM', ISO_DATETIME)
+  assert.equal(isoMonthStart('Dec 2025'), '2025-12-01T00:00:00.000Z')
+  assert.equal(isoMonthStart(''), undefined)
+  assert.throws(() => isoDateTime('not a date'))
+})
 
 test('isoMonth', () => {
   assert.equal(isoMonth('Dec 2025'), '2025-12')
@@ -21,7 +43,7 @@ test('one @graph with WebSite, ProfilePage and Person', () => {
   assert.ok(website && page && person)
   assert.equal(page.mainEntity['@id'], person['@id'])
   assert.equal(page.isPartOf['@id'], website['@id'])
-  assert.equal(page.dateModified, '2026-11-18')
+  assert.equal(page.dateModified, '2026-11-20T08:15:30.000Z')
   assert.equal(website.url, 'https://example.org/')
 })
 
@@ -54,7 +76,7 @@ test('Person details', () => {
     assert.equal(c['@type'], 'EducationalOccupationalCredential')
     assert.equal(c.credentialCategory, 'certification')
     assert.ok(c.name && c.recognizedBy)
-    if (c.dateCreated) assert.match(c.dateCreated, /^\d{4}-\d{2}$/)
+    if (c.dateCreated) assert.match(c.dateCreated, ISO_DATETIME)
   }
 })
 

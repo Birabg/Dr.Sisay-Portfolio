@@ -17,14 +17,16 @@ const CV_AVAILABLE = !!contact.cv && !!fs?.existsSync(`public${contact.cv}`)
 // A SITE_URL env var (if set) overrides src/site.ts, e.g. for a local preview audit.
 const SITE_URL = (env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 
-// One date for the whole build: sitemap lastmod, ProfilePage dateModified and the
-// "today" of the prerendered HTML (durations, years in practice, ©).
-const BUILD_DATE = new Date().toISOString().slice(0, 10)
+// One timestamp for the whole build. The JSON-LD dateModified gets the full ISO 8601 datetime
+// (UTC, "Z"; Search Console rejects date-only values there); its date part is the sitemap lastmod
+// and the "today" of the prerendered HTML (durations, years in practice, ©).
+const BUILD_TIME = new Date().toISOString()
+const BUILD_DATE = BUILD_TIME.slice(0, 10)
 
 const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 const jsonLd = () =>
-  JSON.stringify(structuredData({ siteUrl: SITE_URL, buildDate: BUILD_DATE })).replace(/</g, '\\u003c')
+  JSON.stringify(structuredData({ siteUrl: SITE_URL, buildTime: BUILD_TIME })).replace(/</g, '\\u003c')
 
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 
