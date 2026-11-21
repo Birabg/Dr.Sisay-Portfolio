@@ -304,8 +304,8 @@ body {
   }
 }
 
-/* ── Intro splash (src/components/Splash.tsx; base .splash-bg lives inline in index.html) ──
-   --k (≤ 1) compresses the intro when React mounted late, so the total stays ≤ 4.1s. */
+/* ── Intro splash (markup: src/components/Splash.tsx, prerendered; base .splash-bg + exit: index.html) ──
+   Pure CSS from first paint, so it plays even before the app JS arrives. (--k: optional speed factor.) */
 .splash-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -316,6 +316,17 @@ body {
 }
 .splash-tip {
   filter: drop-shadow(0 0 6px rgba(184, 194, 236, 0.9));
+}
+/* The dot: one zero-length dash (round cap = a dot) that travels 0 → 1 along the path, in step with the line */
+.splash-dot {
+  stroke-dasharray: 0 2;
+  stroke-dashoffset: 0;
+  animation: splash-dot calc(1400ms * var(--k, 1)) cubic-bezier(0.25, 0.6, 0.3, 1) forwards;
+}
+@keyframes splash-dot {
+  to {
+    stroke-dashoffset: -1;
+  }
 }
 .splash-mono {
   opacity: 0;

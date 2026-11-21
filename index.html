@@ -48,9 +48,12 @@
     />
     <!-- Splash: decided before first paint, so returning visitors never see a navy flash.
          Shown once per session; never with reduced motion, to crawlers / link-preview bots /
-         headless browsers (incl. Lighthouse), or on Save-Data and 2G/3G connections, so it never
-         delays the content there. ?splash=1 forces it (dev server only).
-         If you edit this script, nothing else to do: its CSP hash is computed at build time. -->
+         headless browsers (incl. Lighthouse), or with Data Saver / on 2G, so it never delays the
+         content there. (Not on "3g" either was too strict: Chrome reports 3g for any high-latency
+         link, which skipped it for most visitors in Ethiopia.) ?splash=1 forces it (dev server only).
+         The splash itself is static HTML + CSS (src/components/Splash.tsx, prerendered into
+         #splash-pre), so it plays from first paint without waiting for the app's JavaScript; this
+         script only runs its exit. If you edit it, nothing else to do: its CSP hash is computed at build time. -->
     <script>
       ;(function () {
         var d = document.documentElement
@@ -62,12 +65,104 @@
           var n = navigator
           var c = n.connection || {}
           var bot = n.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|linkedin|skype|discord|pagespeed/i.test(n.userAgent)
-          var slow = c.saveData || /2g|3g/.test(c.effectiveType || '')
+          var slow = c.saveData || /2g$/.test(c.effectiveType || '')
           show = force || (!reduce && !bot && !slow && !sessionStorage.getItem('sg-splash-seen'))
+          if (show && !force) sessionStorage.setItem('sg-splash-seen', '1')
         } catch (e) {}
-        d.classList.add(show ? 'splash-pending' : 'no-splash')
-        if (show) window.__splashT0 = performance.now()
-        if (force) (window.__splashForce = true), d.classList.add('splash-forced')
+        if (!show) return d.classList.add('no-splash')
+        d.classList.add('splash-on', 'splash-pending', 'splash-hold')
+        if (force) d.classList.add('splash-forced')
+
+        var PLANNED = 3000 // exit start once fonts + hero photo are ready…
+        var CAP = 3300 // …and at the latest (the CSS wipe delay below); + 800ms wipe = 4.1s
+        var WIPE = 800
+        var t0 = (window.__splashT0 = performance.now()) // main.tsx waits for the ECG line before hydrating
+        var revealed = false
+        var finished = false
+        var keyboard = false
+        var timers = []
+        var el = function () {
+          return document.getElementById('splash-pre')
+        }
+        var page = function () {
+          return document.querySelector('[data-page]')
+        }
+        // Page visible again: unlock scroll, start the hero entrance, give the page back to assistive tech.
+        function reveal() {
+          if (revealed) return
+          revealed = true
+          d.classList.remove('splash-pending', 'splash-hold')
+          var p = page()
+          if (p) p.removeAttribute('inert'), p.removeAttribute('aria-hidden')
+        }
+        function finish() {
+          if (finished) return
+          finished = true
+          reveal()
+          d.classList.remove('splash-on')
+          var s = el()
+          if (s) s.remove()
+          removeEventListener('keydown', onKey, true)
+          ;['pointerdown', 'wheel', 'touchmove'].forEach(function (t) {
+            removeEventListener(t, skip, true)
+          })
+          if (keyboard) {
+            var k = document.querySelector('a[href="#main"]')
+            if (k) k.focus({ preventScroll: true })
+          }
+        }
+        function at(ms, fn) {
+          timers.push(setTimeout(fn, Math.max(0, ms - performance.now())))
+        }
+        // Start the exit wipe at t0 + `ms` (or now, if that has passed); only ever earlier than planned.
+        function exitAt(ms) {
+          if (finished) return
+          var s = el()
+          var now = performance.now()
+          var start = Math.max(t0 + ms, now)
+          var a = s && s.getAnimations ? s.getAnimations().filter(function (x) { return x.animationName === 'splash-wipe' })[0] : null
+          if (a && a.startTime !== null) {
+            var begin = a.startTime + CAP // the CSS-scheduled start
+            if (now >= begin || start >= begin) return // already wiping, or scheduled sooner anyway
+            a.startTime = start - CAP
+          } else if (s) {
+            if (start > now) return at(start, function () { exitAt(0) })
+            s.classList.add('splash-leave') // forced mode (no scheduled wipe) or no Web Animations API
+          }
+          timers.forEach(clearTimeout)
+          timers = []
+          at(start, reveal)
+          at(start + WIPE + 50, finish)
+        }
+        function skip() {
+          exitAt(0)
+        }
+        function onKey(e) {
+          keyboard = true
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') e.preventDefault(), skip()
+        }
+        addEventListener('keydown', onKey, true)
+        ;['pointerdown', 'wheel', 'touchmove'].forEach(function (t) {
+          addEventListener(t, skip, { capture: true, passive: true })
+        })
+        if (!force) at(t0 + CAP, reveal), at(t0 + CAP + WIPE + 50, finish) // safety nets
+        // The page under the splash is first laid out only once the ECG line has drawn (~1.4s): its first
+        // style + layout is one long main-thread task that would otherwise freeze the line. The rest of
+        // the intro (opacity/transform) runs on the compositor and stays smooth. main.tsx hydrates then too.
+        setTimeout(function () {
+          d.classList.remove('splash-hold')
+        }, 1450)
+        document.addEventListener('DOMContentLoaded', function () {
+          if (finished) return
+          var p = page()
+          if (p && !revealed) p.setAttribute('inert', ''), p.setAttribute('aria-hidden', 'true')
+          if (force) return
+          var img = document.querySelector('#top img')
+          var fonts = document.fonts ? document.fonts.ready : Promise.resolve()
+          Promise.all([fonts, img && img.decode ? img.decode().catch(function () {}) : null]).then(function () {
+            exitAt(PLANNED)
+          })
+        })
       })()
     </script>
     <style>
@@ -109,13 +204,16 @@
       #splash-pre {
         display: none;
       }
-      .splash-pending #splash-pre {
+      .splash-on #splash-pre {
         display: block;
-        /* Safety net: if the app is slow to load, this screen still lifts away on time (4.1s total). */
+        /* Scheduled exit (4.1s total); the inline script only ever brings it forward. */
         animation: splash-wipe 800ms cubic-bezier(0.76, 0, 0.24, 1) 3300ms forwards;
       }
       .splash-forced #splash-pre {
         animation: none;
+      }
+      .splash-on #splash-pre.splash-leave {
+        animation: splash-wipe 800ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
       }
       @keyframes splash-wipe {
         to {
@@ -125,11 +223,14 @@
       html.splash-pending {
         overflow: hidden;
       }
+      .splash-hold #root {
+        content-visibility: hidden;
+      }
     </style>
     <!-- JSON-LD -->
   </head>
   <body>
-    <div id="splash-pre" class="splash-bg" aria-hidden="true"></div>
+    <!--splash-->
     <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

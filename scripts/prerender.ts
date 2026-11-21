@@ -20,11 +20,17 @@ const fail = (msg: string) => {
 }
 
 // 1. Render the app into the page
-const { render } = (await import(pathToFileURL(join(SSR, "entry-server.js")).href)) as { render: () => string }
+const { render, renderSplash } = (await import(pathToFileURL(join(SSR, 'entry-server.js')).href)) as {
+  render: () => string
+  renderSplash: () => string
+}
 const app = render()
 let html = readFileSync(join(DIST, 'index.html'), 'utf8')
 if (!html.includes('<!--app-->')) fail('no <!--app--> placeholder in dist/index.html')
 html = html.replace('<!--app-->', app)
+// The intro splash is static HTML + CSS (shown and dismissed by the inline script in index.html)
+if (!html.includes('<!--splash-->')) fail('no <!--splash--> placeholder in dist/index.html')
+html = html.replace('<!--splash-->', renderSplash())
 
 // 1b. Inline the stylesheet (~15 KB compressed): one fewer render-blocking request before first paint.
 //     Its font URLs are absolute (/assets/…), so they work unchanged inside the page.
