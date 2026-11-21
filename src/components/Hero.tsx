@@ -151,11 +151,13 @@ export default function Hero() {
                 style={{ animationDelay: '330ms' }}
               >
                 <span className="block">{`Dr. ${profile.fullName}`}</span>{' '}
-                <span className="block text-brand-600">{profile.role}</span>
+                {/* Role a step smaller than the name: "General & Laparoscopic Surgeon" stays on one line from lg */}
+                <span className="mt-[0.18em] block text-[0.72em] leading-[1.08] tracking-[-0.02em] text-brand-600 lg:text-[0.66em]">{profile.role}</span>
               </h1>
               {/* The short form of his name that people use */}
               <p className="hero-rise mt-4 text-sm text-muted sm:text-base" style={{ animationDelay: '370ms' }}>
-                {`${profile.name} · ${profile.role}`}
+                {`${profile.name} · `}
+                <span className="whitespace-nowrap">{profile.role}</span>
               </p>
               {profile.subtitle && (
                 <Rise delay={410}>

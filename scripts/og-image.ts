@@ -71,7 +71,9 @@ const tree = h(
         (certifications.find((c) => c.acronym === 'ATLS')?.title ?? profile.role).toUpperCase(),
       ]),
       h('div', { marginTop: 26, fontFamily: 'Urbanist', fontWeight: 600, fontSize: 74, lineHeight: 1.04, letterSpacing: -1.5, color: '#FFFFFF' }, `Dr. ${profile.fullName}`),
-      h('div', { marginTop: 18, fontFamily: 'Urbanist', fontWeight: 300, fontSize: 40, color: '#D6DEFF' }, `${profile.role} · ${profile.postNominals}`),
+      // Role and post-nominals on their own lines (a long role would leave a dangling "·")
+      h('div', { marginTop: 18, fontFamily: 'Urbanist', fontWeight: 300, fontSize: 40, lineHeight: 1.2, color: '#D6DEFF' }, profile.role),
+      h('div', { marginTop: 4, fontFamily: 'Urbanist', fontWeight: 300, fontSize: 40, lineHeight: 1.2, color: '#D6DEFF' }, profile.postNominals),
       h(
         'div',
         {

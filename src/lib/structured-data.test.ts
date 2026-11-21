@@ -65,7 +65,7 @@ test('Person details', () => {
   assert.equal(p.familyName, 'Feyisa')
   assert.equal(p.honorificPrefix, 'Dr.')
   assert.equal(p.honorificSuffix, 'MD, A-FACS')
-  assert.equal(p.jobTitle, 'Consultant General Surgeon')
+  assert.equal(p.jobTitle, 'Consultant General & Laparoscopic Surgeon')
   assert.match(p.image.url, /^https:\/\/example\.org\//)
   assert.equal(p.worksFor['@type'], 'Hospital')
   assert.equal(p.worksFor.address.addressCountry, 'ET')
@@ -85,14 +85,16 @@ test('email stays out of the HTML unless switched on', () => {
   assert.doesNotMatch(JSON.stringify(data), new RegExp(`${contact.email.user}@`))
 })
 
-test('title and description carry both name forms', () => {
+test('title and description: full name, short form and both specialties', () => {
   assert.ok(seo.title.length <= 65, `title is ${seo.title.length} characters`)
   assert.ok(seo.description.length >= 150 && seo.description.length <= 160, `description is ${seo.description.length} characters`)
   for (const s of [seo.title, seo.description]) {
     assert.match(s, /Dr\. Sisay Girma Feyisa/)
-    assert.match(s, /Sisay G\. Feyisa/)
+    assert.match(s, /laparoscopic surgeon/i)
   }
-  assert.match(seo.description, /general surgeon/)
+  assert.match(seo.title, /General & Laparoscopic Surgeon/)
+  assert.match(seo.description, /Sisay G\. Feyisa/)
+  assert.match(seo.description, /general and laparoscopic surgeon/)
   assert.match(seo.description, /Negele Arsi/)
   assert.match(seo.description, /ATLS Instructor/)
 })

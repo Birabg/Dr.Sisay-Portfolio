@@ -15,7 +15,7 @@ export const profile = {
   // Huge name at the very bottom of the page (split in two lines on phones, at the middle space).
   wordmark: 'Dr. Sisay G. Feyisa',
   // Shown in navy inside the hero h1, after his full name.
-  role: 'General Surgeon',
+  role: 'General & Laparoscopic Surgeon',
   // Line under the hero headline.
   subtitle: 'Consultant surgeon at Negele Arsi General Hospital & Medical College · Assistant Professor of Surgery',
   // Shorter version shown on phones (below 480px)
@@ -51,7 +51,7 @@ export const profile = {
   photoHeight: 1380,
   // Professional body he belongs to (used in the search-engine data).
   memberOf: { name: 'American College of Surgeons', url: 'https://www.facs.org/' },
-  photoAlt: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general surgeon',
+  photoAlt: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general and laparoscopic surgeon',
   // Round photo in the contact card (a different photo from the hero; see npm run moments)
   avatar: {
     src: '/dr-sisay-girma-feyisa-graduation-avatar-512.webp',
@@ -66,13 +66,13 @@ export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 // Search engines and link previews (<title>, meta description, Open Graph, JSON-LD).
 // The site's address is SITE_URL in src/site.ts.
 export const seo = {
-  title: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa) — General Surgeon', // ≤ 65 characters
+  title: 'Dr. Sisay Girma Feyisa — General & Laparoscopic Surgeon', // ≤ 65 characters (short form is in the description)
   description: // 150–160 characters
-    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a consultant general surgeon at Negele Arsi General Hospital in Ethiopia and an ATLS Instructor.',
+    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general and laparoscopic surgeon at Negele Arsi General Hospital in Ethiopia and an ATLS Instructor.',
   siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
   imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
   // Photo of him in the structured data (Google may show it next to his name): the studio portrait
-  image: { src: '/about/dr-sisay-girma-feyisa-portrait.webp', width: 852, height: 1280, caption: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general surgeon, in a white coat with a stethoscope' },
+  image: { src: '/about/dr-sisay-girma-feyisa-portrait.webp', width: 852, height: 1280, caption: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general and laparoscopic surgeon, in a white coat with a stethoscope' },
   themeColor: '#1B2A6B',
   backgroundColor: '#F7F9FD',
   // Person in the structured data
@@ -91,10 +91,10 @@ export const seo = {
     'ሲሳይ ግርማ ፈይሳ',
     'Sisaay Girmaa Fayyisaa',
   ],
-  jobTitle: 'Consultant General Surgeon',
+  jobTitle: 'Consultant General & Laparoscopic Surgeon',
   alumniOf: ['University of Gondar', 'Arsi University'],
   country: 'ET',
-  knowsAbout: ['General surgery', 'Laparoscopic surgery', 'Trauma surgery', 'Surgical education'],
+  knowsAbout: ['General surgery', 'Laparoscopic surgery', 'Minimally invasive surgery', 'Trauma surgery', 'Surgical education'],
   // Other public profiles (e.g. ORCID, Google Scholar, ResearchGate). LinkedIn is added from contact.linkedin.
   sameAs: [] as string[],
   // false keeps the email out of the HTML (it is assembled in the browser to stop spam scrapers).
@@ -163,7 +163,7 @@ export const about = {
     { text: "I'm ", style: 'normal' },
     { text: 'Dr. Sisay Girma Feyisa', style: 'bold' },
     { text: ', a ', style: 'normal' },
-    { text: 'general surgeon', style: 'highlight' },
+    { text: 'general and laparoscopic surgeon', style: 'highlight' },
     { text: ' and assistant professor of surgery in Ethiopia, ', style: 'normal' },
     { text: 'committed to ', style: 'muted' },
     { text: 'safe surgery, strong teams and the next generation of surgeons', style: 'bold' },
@@ -177,7 +177,7 @@ export const about = {
     { text: 'Sisaay Girmaa Fayyisaa', lang: 'om' },
   ] as { text: string; lang?: string }[],
   paragraphs: [
-    "I'm a medical doctor and specialist in general surgery. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, as well as laparoscopic surgery.",
+    "I'm a medical doctor and specialist in general and laparoscopic surgery. My work covers a wide range of emergency and elective procedures, including trauma, orthopaedic, paediatric and critical-care surgery, and laparoscopic (minimally invasive) surgery is a core part of my practice.",
     "Alongside clinical practice, I'm deeply committed to surgical education, leadership and mentorship: teaching medical students and residents in the operating room and the classroom, and always working toward the highest standard of patient care.",
   ],
   // Photo in the arch (a different portrait from the hero) and the chip over its corner.
@@ -283,7 +283,7 @@ export const experienceIntro = {
 export const roles: Role[] = [
   {
     id: 'naghmc-consultant',
-    title: 'Consultant General Surgeon',
+    title: 'Consultant General & Laparoscopic Surgeon',
     shortTitle: 'Consultant Surgeon',
     org: 'Negele Arsi General Hospital and Medical College',
     orgShort: 'NAGHMC',
