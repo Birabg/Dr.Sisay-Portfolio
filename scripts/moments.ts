@@ -4,7 +4,7 @@
 // little grain and a feathered edge so nothing shows.
 // Originals: source-images/moments/*-original.jpg (never deployed). Output: public/moments/.
 // Run: npm run moments
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readdirSync } from 'node:fs'
 import sharp from 'sharp'
 
 // The watermark on each photo, in full-size pixels (with a little margin)
@@ -58,6 +58,19 @@ for (const { name, box } of photos) {
   await clean.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(`${base}.jpg`)
   await clean.clone().webp({ quality: 78 }).toFile(`${base}.webp`)
   for (const w of [480, 640]) await clean.clone().resize({ width: w }).webp({ quality: 76 }).toFile(`${base}-${w}.webp`)
+  console.log(`✓ ${base}.{jpg,webp} + 480/640`)
+}
+
+// Work photos (theatre, team, portrait): no cleaning needed, just the web sizes.
+// Originals: source-images/moments/gallery/<name>.webp. Output: public/moments/dr-sisay-<name>*.
+const GALLERY = `${SRC}/gallery`
+for (const file of readdirSync(GALLERY).filter((f) => /\.(webp|jpe?g|png)$/i.test(f))) {
+  const name = file.replace(/\.[^.]+$/, '')
+  const src = sharp(`${GALLERY}/${file}`).rotate()
+  const base = `${OUT}/dr-sisay-${name}`
+  await src.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(`${base}.jpg`)
+  await src.clone().webp({ quality: 78 }).toFile(`${base}.webp`)
+  for (const w of [480, 640]) await src.clone().resize({ width: w }).webp({ quality: 76 }).toFile(`${base}-${w}.webp`)
   console.log(`✓ ${base}.{jpg,webp} + 480/640`)
 }
 

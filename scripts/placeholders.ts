@@ -11,7 +11,7 @@ const optional: Row[] = []
 
 // Where each top-level export shows up on the site.
 const where: Record<string, string> = {
-  profile: 'Hero', heroBadges: 'Hero', about: 'About', journey: 'Journey', experience: 'Experience',
+  profile: 'Hero', heroBadges: 'Hero', about: 'About', journey: 'Journey', experience: 'Experience', practice: 'Areas of practice',
   certifications: 'Certifications', impact: 'Impact', moments: 'Proud moments', whatsNext: "What's next", contact: "What's next",
 }
 
