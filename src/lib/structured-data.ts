@@ -1,7 +1,7 @@
 // schema.org JSON-LD for the page, built only from src/content.ts (so it never drifts from the site).
 // One @graph: WebSite → ProfilePage → Person (with Physician-style details).
 // Validate with https://validator.schema.org and https://search.google.com/test/rich-results
-import { about, certifications, contact, issuerNames, organizationLinks, profile, roles, seo } from '../content.ts'
+import { about, certifications, contact, issuerNames, organizationLinks, practice, profile, roles, seo } from '../content.ts'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -79,7 +79,7 @@ export function structuredData({ siteUrl, buildTime, email }: Options) {
     alumniOf: seo.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     memberOf: { '@type': 'Organization', name: profile.memberOf.name, url: profile.memberOf.url },
     medicalSpecialty: 'https://schema.org/Surgical',
-    knowsAbout: seo.knowsAbout,
+    knowsAbout: [...new Set([...seo.knowsAbout, ...practice.areas])],
     knowsLanguage: about.languages.map((l) => l.lang),
     hasCredential: certifications.map((c) => {
       const issuers = issuerNames(c.issuer).map(org)

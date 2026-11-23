@@ -123,7 +123,7 @@ for (const m of app.matchAll(/<h([1-6])[\s>]/g)) {
   if (level > prev + 1) fail(`heading level skipped: h${prev} → h${level} near "${app.slice(m.index!, m.index! + 80)}"`)
   prev = level
 }
-for (const id of ['about', 'journey', 'experience', 'certifications', 'impact', 'whats-next']) {
+for (const id of ['about', 'journey', 'experience', 'practice', 'certifications', 'impact', 'whats-next']) {
   if (!new RegExp(`<section[^>]*id="${id}"[^>]*aria-labelledby=`).test(app)) fail(`section #${id} missing or without aria-labelledby`)
 }
 // GitHub Pages: the custom domain file and the 404 page must sit at the dist/ root

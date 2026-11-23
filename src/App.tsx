@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Journey from './components/Journey'
 import Experience from './components/Experience'
+import Practice from './components/Practice'
 import Certifications from './components/Certifications'
 import Impact from './components/Impact'
 import Moments from './components/Moments'
@@ -31,6 +32,7 @@ export default function App() {
           <Suspense fallback={null}><About /></Suspense>
           <Suspense fallback={null}><Journey /></Suspense>
           <Suspense fallback={null}><Experience /></Suspense>
+          <Suspense fallback={null}><Practice /></Suspense>
           <Suspense fallback={null}><Certifications /></Suspense>
           <Suspense fallback={null}><Impact /></Suspense>
           <Suspense fallback={null}><Moments /></Suspense>

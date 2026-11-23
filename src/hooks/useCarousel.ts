@@ -33,15 +33,15 @@ export function useCarousel(count: number, { held = false, loop = true }: { held
   const autoplay = !reducedMotion && count > 1
 
   // Reasons to pause
+  // (Hovering does NOT pause: the slides keep moving under the mouse. The pause button stops them.)
   const [userPaused, setUserPaused] = useState(false)
-  const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [pageHidden, setPageHidden] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [dragX, setDragX] = useState(0)
 
-  const playing = autoplay && !userPaused && !hovered && !focused && !pageHidden && onScreen && !dragging && !held
+  const playing = autoplay && !userPaused && !focused && !pageHidden && onScreen && !dragging && !held
 
   const clamp = useCallback((p: number) => (loop ? p : Math.min(count - 1, Math.max(0, p))), [loop, count])
   const next = useCallback(() => setPosition((p) => clamp(p + 1)), [clamp])
@@ -81,10 +81,8 @@ export function useCarousel(count: number, { held = false, loop = true }: { held
     return () => io.disconnect()
   }, [])
 
-  // Hover / keyboard-focus pause handlers for the carousel root
+  // Keyboard-focus pause handlers for the carousel root (a keyboard user reading a slide keeps it)
   const rootHandlers = {
-    onPointerEnter: (e: ReactPointerEvent) => e.pointerType === 'mouse' && setHovered(true),
-    onPointerLeave: (e: ReactPointerEvent) => e.pointerType === 'mouse' && setHovered(false),
     onFocus: (e: React.FocusEvent) => setFocused((e.target as Element).matches(':focus-visible')),
     onBlur: (e: React.FocusEvent) => {
       if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)

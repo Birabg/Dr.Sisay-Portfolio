@@ -190,26 +190,43 @@ body {
 }
 
 /* ── Carousel (Carousel.tsx) ── */
-.carousel-stage {
-  --peek: 0.97;
-}
-@media (min-width: 640px) {
-  .carousel-stage {
-    --peek: 1;
-  }
-}
-.carousel-slide {
-  transform: translateX(calc(var(--rel) * var(--peek) * 100% + var(--drag, 0px))) scale(var(--scale));
+/* Moments gallery: photos crossfade with a slow settle-in zoom; captions crossfade */
+.gallery-layer {
+  opacity: 0;
   transition:
-    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+    opacity 800ms ease,
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.carousel-caption {
-  transition: opacity 450ms ease;
+.gallery-layer.is-active {
+  opacity: 1;
 }
-.carousel-stage.is-dragging .carousel-slide {
-  transition: none;
+.gallery-zoom {
+  transform: scale(1.06);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-layer.is-active .gallery-zoom {
+  transform: scale(1);
+  transition: transform 6000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-caption {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 450ms ease,
+    transform 450ms ease;
+}
+.gallery-caption.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 150ms;
+}
+/* Filmstrip: no scrollbar, soft fade at both ends */
+.gallery-rail {
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+.gallery-rail::-webkit-scrollbar {
+  display: none;
 }
 .carousel-progress {
   animation-name: carousel-progress;
@@ -238,13 +255,19 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   /* Instant moves, gentle fades */
-  .carousel-slide {
-    transition: opacity 250ms ease;
+  .gallery-zoom,
+  .gallery-layer.is-active .gallery-zoom {
+    transform: none;
+    transition: none;
+  }
+  .gallery-layer {
+    transition-duration: 250ms;
   }
   .carousel-fade {
     animation-duration: 250ms;
   }
-  .carousel-caption {
+  .gallery-caption {
+    transform: none;
     transition-duration: 200ms;
   }
 }
@@ -953,6 +976,7 @@ body {
 #about,
 #journey,
 #experience,
+#practice,
 #certifications,
 #impact,
 #moments,

@@ -108,6 +108,7 @@ export const ui = {
     { href: '#about', label: 'About' },
     { href: '#journey', label: 'Journey' },
     { href: '#experience', label: 'Experience' },
+    { href: '#practice', label: 'Practice' },
     { href: '#certifications', label: 'Certifications' },
     { href: '#impact', label: 'Impact' },
     { href: '#moments', label: 'Moments' },
@@ -144,6 +145,7 @@ export const sections = {
   about: { label: 'About' },
   journey: { label: 'Journey' },
   experience: { label: 'Experience' },
+  practice: { label: 'Practice' },
   certifications: { label: 'Certifications' },
   impact: { label: 'Impact' },
   moments: { label: 'Proud moments' },
@@ -366,6 +368,34 @@ export type CertificateImage = {
   orientation: 'portrait' | 'landscape'
 }
 
+// ── Areas of practice ────────────────────────────────────────────────
+// Numbered list after Experience. Order here = order on the page.
+// The areas are also added to the search-engine data (knowsAbout).
+export const practice = {
+  heading: 'Areas of',
+  headingAccent: 'practice', // shown in semibold navy
+  subtitle: 'The operations and care I provide, from planned surgery to emergencies and trauma.',
+  countLabel: 'areas of practice', // shown as "13 areas of practice"
+  areas: [
+    'Thyroid surgery',
+    'Laparoscopic surgery',
+    'Hepatobiliary & pancreatic surgery',
+    'Colorectal surgery',
+    'Urological surgery',
+    'Hernia surgery',
+    'Emergency surgery',
+    'Trauma surgery',
+    'Critical & acute care surgery',
+    'Tonsillectomy',
+    'Endoscopy & colonoscopy',
+    'AV fistula surgery',
+    'Perianal surgery',
+  ],
+  // Short list under the count, left column. Full credentials live in Certifications.
+  trainingsLabel: 'Trainings',
+  trainings: ['ATLS instructor', 'FLS trained'],
+}
+
 export type Certification = {
   acronym: string
   title: string
@@ -532,7 +562,18 @@ export type Moment = {
   title: string
   caption: string
   date: string
+  focus?: string // which part stays in view when the frame crops the photo (CSS object-position), e.g. '50% 30%'
 }
+
+// Work photos made by `npm run moments` from source-images/moments/gallery/<name>.webp
+const workPhoto = (name: string, width: number, height: number) => ({
+  src: `/moments/dr-sisay-${name}.webp`,
+  srcSmall: `/moments/dr-sisay-${name}-480.webp`,
+  srcMedium: `/moments/dr-sisay-${name}-640.webp`,
+  fallback: `/moments/dr-sisay-${name}.jpg`,
+  width,
+  height,
+})
 
 export const momentsIntro = {
   heading: "Moments I'm",
@@ -561,6 +602,7 @@ export const moments: Moment[] = [
     title: 'Completed General Surgery residency',
     caption: '',
     date: '', // e.g. 'June 2024'
+    focus: '50% 12%',
   },
   {
     src: '/moments/dr-sisay-graduation-seated.webp',
@@ -573,6 +615,7 @@ export const moments: Moment[] = [
     title: 'Graduation day at Arsi University',
     caption: '',
     date: '', // e.g. 'June 2024'
+    focus: '50% 30%',
   },
   {
     src: '/moments/dr-sisay-graduation-chin-on-hand.webp',
@@ -585,6 +628,99 @@ export const moments: Moment[] = [
     title: 'Becoming a General Surgeon',
     caption: '',
     date: '', // e.g. 'June 2024'
+    focus: '50% 34%',
+  },
+  {
+    ...workPhoto('white-coat-portrait', 853, 1280),
+    alt: 'Dr. Sisay Girma in a white coat embroidered "Dr. Sisay Girma, General Surgeon", arms crossed, standing by a wooden door.',
+    title: 'Consultant General Surgeon',
+    caption: '',
+    date: '',
+    focus: '50% 22%',
+  },
+  {
+    ...workPhoto('surgical-week-2025', 1280, 853),
+    alt: 'Four doctors in white coats and scrubs smiling together, with "Celebrating 30 years of excellence in surgery" posters above them.',
+    title: 'Learning from Dr. Gudeta Hinika',
+    caption: 'Surgical Week celebrations.',
+    date: 'May 2025',
+  },
+  {
+    ...workPhoto('theatre-team', 1280, 853),
+    alt: 'A surgeon in a blue and olive gown at the operating table, with the theatre team gathered around and a patient monitor behind.',
+    title: 'With the theatre team',
+    caption: '',
+    date: '',
+    focus: '50% 35%',
+  },
+  {
+    ...workPhoto('operating-focus', 1280, 853),
+    alt: 'A surgeon in cap, mask and gown bent over the operating table under a bright theatre light.',
+    title: 'Focused on every detail',
+    caption: '',
+    date: '',
+  },
+  {
+    ...workPhoto('operating-close', 1280, 853),
+    alt: 'Two surgeons in masks and gloves operating together under focused light.',
+    title: 'At work in the operating room',
+    caption: '',
+    date: '',
+  },
+  {
+    ...workPhoto('operating-lights', 1280, 853),
+    alt: 'A surgeon in a blue cap and mask operating, with an assistant passing instruments in the foreground.',
+    title: 'Steady hands under the lights',
+    caption: '',
+    date: '',
+  },
+  {
+    ...workPhoto('theatre-team-wide', 1280, 853),
+    alt: 'A full surgical team in caps and masks around the operating table, in a bright theatre with a large window.',
+    title: 'Surgery is a team effort',
+    caption: '',
+    date: '',
+    focus: '50% 35%',
+  },
+  {
+    ...workPhoto('theatre-window', 1280, 853),
+    alt: 'Surgeons operating beneath a large theatre light, with trees visible through the window behind them.',
+    title: 'Another day in theatre',
+    caption: '',
+    date: '',
+    focus: '50% 40%',
+  },
+  {
+    ...workPhoto('theatre-team-dark', 1280, 853),
+    alt: 'A surgical team in gowns and masks gathered around the operating table, one wearing a surgical headlight.',
+    title: 'Working side by side',
+    caption: '',
+    date: '',
+    focus: '50% 30%',
+  },
+  {
+    ...workPhoto('operating-headlight', 853, 1280),
+    alt: 'Two surgeons operating under a large theatre light, one wearing a surgical headlight and loupes.',
+    title: 'Learning from every case',
+    caption: '',
+    date: '',
+    focus: '50% 42%',
+  },
+  {
+    ...workPhoto('operating-together', 853, 1280),
+    alt: 'Three surgeons in masks and gowns operating together at the table.',
+    title: 'Operating together',
+    caption: '',
+    date: '',
+    focus: '50% 38%',
+  },
+  {
+    ...workPhoto('with-colleague', 1280, 853),
+    alt: 'Two surgeons in scrubs standing together and smiling in a hospital room, one with his arm around the other.',
+    title: 'Learning from Dr. Gudeta Hinnika',
+    caption: '',
+    date: '',
+    focus: '50% 30%',
   },
 ]
 

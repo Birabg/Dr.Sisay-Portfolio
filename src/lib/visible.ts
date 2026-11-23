@@ -51,7 +51,7 @@ export const currentRole = roles.find((r) => r.end === null) ?? roles[0]
 export const institutions = new Set(roles.map((r) => r.org)).size
 
 // Section numbers ("01", "02"…) follow the sections actually shown, so hiding one leaves no gap.
-const order = ['about', 'journey', 'experience', 'certifications', 'impact', 'moments', 'whatsNext'] as const
+const order = ['about', 'journey', 'experience', 'practice', 'certifications', 'impact', 'moments', 'whatsNext'] as const
 const sectionId = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`) // whatsNext → whats-next
 export const sectionNo = Object.fromEntries(
   order.filter((key) => sectionVisible[`#${sectionId(key)}`] ?? true).map((key, i) => [key, String(i + 1).padStart(2, '0')]),
