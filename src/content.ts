@@ -124,6 +124,8 @@ export const ui = {
   scrollLabel: 'Scroll down to the About section',
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
+  menuShort: 'Menu', // visible text on the phone menu button
+  menuCloseShort: 'Close',
   // Intro splash (first visit per session). The name and role on it come from profile.
   splashLabel: `Loading ${profile.name}'s portfolio`,
   splashSkip: 'Skip',
