@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px; /* clears the floating pill nav (fixed, top 12–16px, ~60px tall) */
+  scroll-padding-top: 96px; /* clears the fixed header (64–68px tall once scrolled) */
 }
 
 body {
