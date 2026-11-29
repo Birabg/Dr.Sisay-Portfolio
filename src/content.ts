@@ -17,10 +17,10 @@ export const profile = {
   // Shown in navy inside the hero h1, after his full name.
   role: 'General & Laparoscopic Surgeon',
   // Line under the hero headline.
-  subtitle: 'Consultant surgeon at Negele Arsi General Hospital & Medical College · Assistant Professor of Surgery',
+  subtitle: 'Consultant surgeon · Assistant Professor of Surgery',
   // Shorter version shown on phones (below 480px)
   subtitleShort: 'Consultant surgeon at NAGHMC · Assistant Professor of Surgery',
-  location: 'Negele Arsi, Ethiopia',
+  location: '', // city, country (left empty: no place is shown)
   // Small italic line above the hero h1.
   headline: 'Caring for people,',
   headlineAccent: 'one patient at a time',
@@ -68,15 +68,15 @@ export const nameWithPostNominals = `${profile.name}, ${profile.postNominals}`
 export const seo = {
   title: 'Dr. Sisay Girma Feyisa — General & Laparoscopic Surgeon', // ≤ 65 characters (short form is in the description)
   description: // 150–160 characters
-    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general and laparoscopic surgeon at Negele Arsi General Hospital in Ethiopia and an ATLS Instructor.',
+    'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), MD, A-FACS, is a general and laparoscopic surgeon, an assistant professor of surgery and an ATLS Instructor.',
   siteName: `Dr. ${profile.fullName}, ${profile.postNominals}`,
-  imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}, Negele Arsi, Ethiopia`,
+  imageAlt: `Dr. ${profile.fullName}, ${profile.role}, ${profile.postNominals}`,
   // Photo of him in the structured data (Google may show it next to his name): the studio portrait
   image: { src: '/about/dr-sisay-girma-feyisa-portrait.webp', width: 852, height: 1280, caption: 'Dr. Sisay Girma Feyisa (Sisay G. Feyisa), general and laparoscopic surgeon, in a white coat with a stethoscope' },
   themeColor: '#1B2A6B',
   backgroundColor: '#F7F9FD',
   // Person in the structured data
-  // Ethiopian naming: given name, father's name, grandfather's name.
+  // Naming order: given name, father's name, grandfather's name.
   givenName: 'Sisay',
   additionalName: 'Girma', // father's name
   familyName: 'Feyisa', // grandfather's name (og profile:last_name)
@@ -138,7 +138,7 @@ export type HeroBadge = { icon: HeroBadgeIcon; title: string; text: string }
 // Order sets position: 1 = upper left, 2 = lower right, 3 = lower left.
 export const heroBadges: HeroBadge[] = [
   { icon: 'graduation', title: 'MD', text: 'University of Gondar' },
-  { icon: 'hospital', title: 'Currently at', text: 'NAGHMC, Negele Arsi' },
+  { icon: 'hospital', title: 'Currently at', text: 'NAGHMC' },
   { icon: 'shieldCheck', title: 'ATLS Instructor', text: 'American College of Surgeons' },
 ]
 
@@ -168,7 +168,7 @@ export const about = {
     { text: 'Dr. Sisay Girma Feyisa', style: 'bold' },
     { text: ', a ', style: 'normal' },
     { text: 'general and laparoscopic surgeon', style: 'highlight' },
-    { text: ' and assistant professor of surgery in Ethiopia, ', style: 'normal' },
+    { text: ' and assistant professor of surgery, ', style: 'normal' },
     { text: 'committed to ', style: 'muted' },
     { text: 'safe surgery, strong teams and the next generation of surgeons', style: 'bold' },
     { text: '.', style: 'normal' },
@@ -194,7 +194,7 @@ export const about = {
     height: 1280,
     alt: 'Dr. Sisay Girma Feyisa smiling in a black and red graduation gown, holding his graduation cap.',
   },
-  place: 'Negele Arsi, Ethiopia',
+  place: '', // place shown on the photo chip (left empty: the chip shows only "Practising since")
   practisingSince: 'Practising since {year}', // {year} = earliest start date in Experience
   educationLink: 'See my journey', // accessible hint on the education cards (they link to #journey)
   languagesLabel: 'Languages',
@@ -269,7 +269,7 @@ export type Role = {
 export const experienceIntro = {
   heading: 'Where I',
   headingAccent: 'work', // shown in semibold navy
-  subtitle: 'Surgeon, educator and clinical leader in Ethiopia.',
+  subtitle: 'Surgeon, educator and clinical leader.',
   stats: { years: 'years in practice', institutions: 'institutions', roles: 'roles' },
   // Fourth stat (a fixed number from the CV)
   extraStat: { value: 72, label: 'staff led as Dean' },
@@ -289,9 +289,9 @@ export const roles: Role[] = [
     id: 'naghmc-consultant',
     title: 'Consultant General & Laparoscopic Surgeon',
     shortTitle: 'Consultant Surgeon',
-    org: 'Negele Arsi General Hospital and Medical College',
+    org: '',
     orgShort: 'NAGHMC',
-    location: 'Negele Arsi, Ethiopia',
+    location: '',
     start: '2024-06',
     end: null,
     kind: 'role',
@@ -309,7 +309,7 @@ export const roles: Role[] = [
     shortTitle: 'Assistant Professor',
     org: 'Madda Walabu University',
     orgShort: 'MWU',
-    location: 'Goba, Ethiopia',
+    location: 'Goba',
     start: '2024-02',
     end: '2025-02',
     kind: 'role',
@@ -327,7 +327,7 @@ export const roles: Role[] = [
     shortTitle: 'Surgery Resident',
     org: 'Arsi University, Asella Teaching and Referral Hospital',
     orgShort: 'AU',
-    location: 'Asella, Ethiopia',
+    location: 'Asella',
     start: '2019-10',
     end: '2024-01',
     kind: 'training',
@@ -345,7 +345,7 @@ export const roles: Role[] = [
     shortTitle: 'GP, Lecturer & Dean',
     org: 'Madda Walabu University',
     orgShort: 'MWU',
-    location: 'Goba, Ethiopia',
+    location: 'Goba',
     start: '2017-09',
     end: '2019-10',
     kind: 'role',
@@ -465,7 +465,7 @@ export const certifications: Certification[] = [
   {
     acronym: 'GLAP',
     title: 'Global Laparoscopic Advancement Program',
-    issuer: 'SAGES · Surgical Society of Ethiopia',
+    issuer: 'SAGES',
     sublabel: 'Black Lion Hospital, Addis Ababa',
     date: 'May 2025',
     image: { thumb: '/certificates-web/glap-900.webp', full: '/certificates-web/glap.webp', width: 1205, height: 904, orientation: 'landscape' },
@@ -731,8 +731,8 @@ export const moments: Moment[] = [
 export const whatsNext = {
   heading: 'Building toward',
   headingAccent: 'HPB & minimal access surgery', // gradient, on its own line
-  // {areas} = profile.goal.areasLong, {city} = the current role's city.
-  lede: "I'm pursuing subspecialty fellowship training in {areas}, while continuing to lead surgical care at {city}.",
+  // {areas} = profile.goal.areasLong, {city} = the current role's city (if any).
+  lede: "I'm pursuing subspecialty fellowship training in {areas}, while continuing to lead surgical care.",
   nowTag: 'Now',
   nextTag: 'Next · Seeking',
   sinceLabel: 'Since', // "Since Jun 2024"
