@@ -126,12 +126,12 @@ function Path() {
           {t.nowTag}
         </p>
         <h3 className="mt-6 font-display text-[clamp(26px,2.4vw,30px)] leading-tight font-medium text-white">{currentRole.title}</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#C9D1F5]">{currentRole.org}</p>
+        {currentRole.org && <p className="mt-2 text-[15px] leading-relaxed text-[#C9D1F5]">{currentRole.org}</p>}
         <ul className="mt-6 flex flex-wrap gap-2">
           <li className={`${glassPill} tabular-nums`}>
             {t.sinceLabel} {formatMonth(currentRole.start)}
           </li>
-          <li className={glassPill}>{cityCountry}</li>
+          {cityCountry && <li className={glassPill}>{cityCountry}</li>}
         </ul>
       </article>
 
@@ -275,7 +275,7 @@ function ProfileCard() {
     { label: contact.labels.basedIn, value: cityCountry },
     { label: contact.labels.experience, value: `${yearsInPractice}+ ${contact.labels.years}` },
     { label: contact.labels.languages, value: topLanguages },
-  ]
+  ].filter((f) => f.value) // no place given: the "Based in" row is left out
   return (
     <div className="wn-photo-card relative isolate flex flex-col overflow-hidden rounded-[32px] border border-white/12 bg-white/[0.06] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-10">
       <p className="relative z-10 text-[12px] font-medium tracking-[0.16em] text-[#C9D1F5] uppercase">{profile.name}</p>

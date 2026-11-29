@@ -315,7 +315,7 @@ function Panel({ selected, onSelect }: { selected: number; onSelect: (i: number)
           </div>
 
           <h3 className="mt-5 max-w-[30ch] font-display text-[clamp(26px,2.6vw,36px)] leading-[1.15] font-medium tracking-[-0.015em] text-ink">{r.title}</h3>
-          <p className="mt-2 text-[17px] text-body">{r.org}</p>
+          {r.org && <p className="mt-2 text-[17px] text-body">{r.org}</p>}
 
           <ul className="mt-5 flex flex-wrap gap-2 text-sm text-body">
             <li className="inline-flex items-center gap-2 rounded-full border border-line bg-[#F6F7FB] px-3 py-1.5">

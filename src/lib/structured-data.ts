@@ -37,11 +37,8 @@ export function structuredData({ siteUrl, buildTime, email }: Options) {
   const url = `${siteUrl}/`
   const ids = { site: `${url}#website`, page: `${url}#profilepage`, person: `${url}#person` }
   const city = profile.location.split(',')[0].trim()
-  const address = {
-    '@type': 'PostalAddress',
-    addressLocality: city,
-    addressCountry: seo.country,
-  }
+  // No place given (profile.location empty): no address in the data either.
+  const address = city ? { '@type': 'PostalAddress', addressLocality: city, addressCountry: seo.country } : undefined
   const work = roles.find((r) => r.end === null && r.kind === 'role')
   const org = (name: string) => ({
     '@type': 'Organization',
@@ -71,10 +68,9 @@ export function structuredData({ siteUrl, buildTime, email }: Options) {
       caption: seo.image.caption,
     },
     ...(mail && { email: `mailto:${mail}` }),
-    address,
-    homeLocation: { '@type': 'Place', name: `${city}, Ethiopia`, address },
-    ...(work && {
-      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.orgShort, address },
+    ...(address && { address, homeLocation: { '@type': 'Place', name: profile.location, address } }),
+    ...(work?.org && {
+      worksFor: { '@type': 'Hospital', name: work.org, alternateName: work.orgShort, ...(address && { address }) },
     }),
     alumniOf: seo.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     memberOf: { '@type': 'Organization', name: profile.memberOf.name, url: profile.memberOf.url },

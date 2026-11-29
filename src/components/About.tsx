@@ -60,15 +60,21 @@ function ArchPhoto() {
         <span aria-hidden="true" className="pointer-events-none absolute inset-6 rounded-[176px_176px_10px_10px] border border-brand-600/12" />
       </div>
 
-      <div className="about-chip absolute bottom-0 left-4 flex items-center gap-3 rounded-[18px] border border-white/70 bg-white/85 py-2.5 pr-5 pl-2.5 backdrop-blur-md sm:-left-4 xl:-bottom-6">
-        <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white">
-          <Icon name="mapPin" size={18} />
-        </span>
-        <span>
-          <span className="block text-[15px] leading-tight font-semibold text-ink">{about.place}</span>
-          {sinceYear && <span className="mt-0.5 block text-sm leading-tight text-muted">{about.practisingSince.replace('{year}', sinceYear)}</span>}
-        </span>
-      </div>
+      {(about.place || sinceYear) && (
+        <div className="about-chip absolute bottom-0 left-4 flex items-center gap-3 rounded-[18px] border border-white/70 bg-white/85 py-2.5 pr-5 pl-2.5 backdrop-blur-md sm:-left-4 xl:-bottom-6">
+          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white">
+            <Icon name={about.place ? 'mapPin' : 'calendar'} size={18} />
+          </span>
+          <span>
+            {about.place && <span className="block text-[15px] leading-tight font-semibold text-ink">{about.place}</span>}
+            {sinceYear && (
+              <span className={about.place ? 'mt-0.5 block text-sm leading-tight text-muted' : 'block text-[15px] leading-tight font-semibold text-ink'}>
+                {about.practisingSince.replace('{year}', sinceYear)}
+              </span>
+            )}
+          </span>
+        </div>
+      )}
     </Reveal>
   )
 }

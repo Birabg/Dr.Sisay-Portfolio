@@ -50,7 +50,7 @@
          Shown once per session; never with reduced motion, to crawlers / link-preview bots /
          headless browsers (incl. Lighthouse), or with Data Saver / on 2G, so it never delays the
          content there. (Not on "3g" either was too strict: Chrome reports 3g for any high-latency
-         link, which skipped it for most visitors in Ethiopia.) ?splash=1 forces it (dev server only).
+         link, which skipped it for most visitors.) ?splash=1 forces it (dev server only).
          The splash itself is static HTML + CSS (src/components/Splash.tsx, prerendered into
          #splash-pre), so it plays from first paint without waiting for the app's JavaScript; this
          script only runs its exit. If you edit it, nothing else to do: its CSP hash is computed at build time. -->
