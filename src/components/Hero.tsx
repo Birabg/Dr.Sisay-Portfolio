@@ -156,7 +156,7 @@ export default function Hero() {
               {profile.subtitle && (
                 <Rise delay={410}>
                   {/* Full version from 480px; the shorter one (hospital acronym) on phones */}
-                  <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-muted sm:text-[17px]">
+                  <p className="mt-2 max-w-[30rem] text-base leading-relaxed text-muted sm:text-[17px]">
                     {profile.subtitleShort ? (
                       <>
                         <span className="min-[480px]:hidden">
