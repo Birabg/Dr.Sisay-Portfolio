@@ -10,8 +10,19 @@ export default function Practice() {
   if (!areas.length) return null
 
   return (
-    <section id="practice" aria-labelledby="practice-title" className="bg-page">
-      <div className="section-rule mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
+    <section id="practice" aria-labelledby="practice-title" className="relative isolate overflow-hidden bg-page">
+      {/* Background photo, washed with the page colour so the text stays readable */}
+      <img
+        src="/practice/surgeon-operating.webp"
+        alt=""
+        width={1280}
+        height={853}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-page/85" />
+      <div className="section-rule relative mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
