@@ -1,7 +1,6 @@
-import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { heroBadges, profile, ui } from '../content'
+import { Fragment, useEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { profile, ui } from '../content'
 import { cvHref } from '../lib/visible'
-import Icon from './Icon'
 import Reveal from './Reveal'
 import { BandSwooshes } from './Swooshes'
 
@@ -98,9 +97,6 @@ function useParallax(ref: RefObject<HTMLElement | null>) {
 
 /* ── Hero ──────────────────────────────────────────────── */
 
-// Badge positions around the photo (xl+), relative to the full photo box.
-const badgePositions = ['top-[23%] left-0', 'top-[64%] -right-[12%]', 'top-[70%] -left-[16%]']
-
 // Rendered photo width per breakpoint (height-driven): matches photoHeight below and the preload in index.html.
 const HERO_SIZES = '(min-width: 1024px) 470px, (min-width: 768px) 365px, 292px'
 
@@ -110,14 +106,12 @@ const photoHeight = 'h-[min(135vw,560px)] md:h-[clamp(520px,64vh,700px)] lg:h-[c
 /**
  * Hero: a white card (continuing from the header) sitting on a navy band.
  * The cutout photo is bottom-anchored and runs down to the band's bottom edge,
- * with layered depth behind it and info cards in front.
+ * with layered depth behind it.
  * --band is the visible height of the navy band below the card.
  */
 export default function Hero() {
   const stackRef = useRef<HTMLDivElement>(null)
   useParallax(stackRef)
-
-  const scrollToAbout = () => document.getElementById('about')?.scrollIntoView({ block: 'start' })
 
   return (
     <section id="top" aria-labelledby="hero-title" className="px-3 pt-3 sm:px-6 sm:pt-6">
@@ -272,42 +266,6 @@ export default function Hero() {
                     <span className="text-sm font-medium">Add photo in content.ts</span>
                   </div>
                 )}
-
-                {/* Floating glass cards (desktop) */}
-                {heroBadges.length > 0 && (
-                  <ul aria-label={ui.heroBadgesLabel} className="absolute inset-x-0 top-0 hidden aspect-[718/1380] xl:block">
-                    {heroBadges.slice(0, 3).map((b, i) => (
-                      <li key={`${b.title}-${i}`} className={`depth-badge absolute ${badgePositions[i]}`}>
-                        <div className="anim-badge" style={{ '--delay': `${750 + i * 140}ms` } as CSSProperties}>
-                          <div
-                            className="flex w-max max-w-[16.5rem] items-center gap-3 rounded-2xl border border-white bg-white/75 p-2.5 pr-4 backdrop-blur-md"
-                          >
-                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
-                              <Icon name={b.icon} />
-                            </span>
-                            <span className="min-w-0 leading-snug">
-                              <span className="block text-[15px] font-medium text-ink">{b.title}</span>
-                              <span className="block text-sm text-body">{b.text}</span>
-                            </span>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {/* Scroll indicator, centred on the card / band boundary */}
-                <button
-                  type="button"
-                  onClick={scrollToAbout}
-                  aria-label={ui.scrollLabel}
-                  className="absolute bottom-0 left-[92%] z-30 grid h-12 w-12 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full bg-white text-brand-600 shadow-[0_8px_24px_-8px_rgba(18,29,77,0.45)] ring-1 ring-brand-100 transition-colors hover:bg-brand-50 md:left-[94%] lg:left-[calc(100%+3rem)]"
-                >
-                  <svg width="18" height="24" viewBox="0 0 18 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                    <rect x="1" y="1" width="16" height="22" rx="8" />
-                    <line className="mouse-wheel" x1="9" y1="6" x2="9" y2="10" strokeLinecap="round" strokeWidth="2" />
-                  </svg>
-                </button>
               </div>
             </div>
 
