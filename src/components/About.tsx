@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from 'react'
 import { about, journey, sections, type StatementSegment } from '../content'
 import { isFilled } from '../lib/filled'
 import { firstStart, languages, mark, sectionNo } from '../lib/visible'
+import { CutoutCopy } from './CharacterFlight'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { Eyebrow } from './SectionHeading'
@@ -38,23 +39,14 @@ const degrees = journey.flatMap((j) =>
 
 const SEGMENTS = 6
 
-/* ── Photo in an arch, with the location chip over its bottom-left edge ── */
+/* ── The hero's cutout photo lands in this arch (CharacterFlight.tsx), with the location chip over its bottom-left edge ── */
 function ArchPhoto() {
-  const p = about.photo
   return (
     <Reveal className="relative mx-auto h-full w-full max-w-[420px] pb-8 xl:max-w-none xl:pb-0">
-      <div className="relative h-[360px] overflow-hidden rounded-[200px_200px_28px_28px] bg-[linear-gradient(170deg,#E4E9FB_0%,#C3CDF2_55%,#9FAEE6_100%)] sm:h-[480px] xl:h-full xl:min-h-[520px]">
-        <img
-          src={p.src}
-          srcSet={`${p.srcSmall} 480w, ${p.srcMedium} 640w, ${p.src} ${p.width}w`}
-          sizes="(min-width: 1280px) 380px, min(420px, calc(100vw - 48px))"
-          width={p.width}
-          height={p.height}
-          alt={p.alt}
-          loading="lazy"
-          decoding="async"
-          className="about-arch-photo absolute inset-0 h-full w-full object-cover object-top"
-        />
+      <div data-arch className="relative h-[360px] overflow-hidden rounded-[200px_200px_28px_28px] bg-[linear-gradient(170deg,#E4E9FB_0%,#C3CDF2_55%,#9FAEE6_100%)] sm:h-[480px] xl:h-full xl:min-h-[520px]">
+        <div className="absolute inset-0 flex items-start justify-center pt-[9%] xl:items-end xl:pt-0">
+          <CutoutCopy className="arch-character h-auto w-[78%] max-w-none shrink-0 select-none xl:h-[93%] xl:w-auto" />
+        </div>
         {/* Two fine rings following the arch */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[188px_188px_18px_18px] border border-brand-600/12" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-6 rounded-[176px_176px_10px_10px] border border-brand-600/12" />
@@ -83,7 +75,7 @@ function ArchPhoto() {
 function Story() {
   const [lead, ...rest] = about.paragraphs
   return (
-    <Reveal delay={80} className="flex h-full flex-col">
+    <Reveal delay={80} className="relative z-[2] flex h-full flex-col">
       <h3 className={`${label} text-brand-600`}>{about.storyLabel}</h3>
       <p className="mt-5 text-[20px] leading-[1.6] text-[#2A3150]">{lead}</p>
       {rest.map((p, i) => (
@@ -129,7 +121,7 @@ function Story() {
 /* ── Languages + certified-in card ── */
 function FactCard() {
   return (
-    <Reveal delay={160} className="h-full">
+    <Reveal delay={160} className="relative z-[2] h-full">
       <div className="h-full rounded-[28px] border border-line bg-white p-8">
         {languages.length > 0 && (
           <section aria-labelledby="about-languages">
@@ -215,12 +207,14 @@ export default function About() {
       />
 
       <div className="relative mx-auto max-w-[1432px] px-6 py-16 sm:px-10 md:py-20 lg:py-30 xl:px-14">
-        <Reveal>
-          <Eyebrow id="about-title" asHeading number={sectionNo.about} label={sections.about.label} suffix={about.heading} />
+        <Reveal className="relative z-[2]">
+          <div data-flight-text className="w-fit">
+            <Eyebrow id="about-title" asHeading number={sectionNo.about} label={sections.about.label} suffix={about.heading} />
+          </div>
         </Reveal>
 
-        <Reveal delay={80}>
-          <p className="mt-10 max-w-[1180px] font-display text-[clamp(32px,3.4vw,56px)] leading-[1.22] font-light tracking-[-0.02em] text-ink">
+        <Reveal delay={80} className="relative z-[2]">
+          <p data-flight-text className="mt-10 max-w-[1180px] font-display text-[clamp(32px,3.4vw,56px)] leading-[1.22] font-light tracking-[-0.02em] text-ink">
             {about.statement.map((s, i) => (
               <Segment key={i} s={s} />
             ))}
