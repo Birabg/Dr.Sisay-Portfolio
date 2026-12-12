@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { profile, ui } from '../content'
 import { cvHref } from '../lib/visible'
+import { HERO_SIZES } from './CharacterFlight'
 import Reveal from './Reveal'
 import { BandSwooshes } from './Swooshes'
 
@@ -97,9 +98,6 @@ function useParallax(ref: RefObject<HTMLElement | null>) {
 
 /* ── Hero ──────────────────────────────────────────────── */
 
-// Rendered photo width per breakpoint (height-driven): matches photoHeight below and the preload in index.html.
-const HERO_SIZES = '(min-width: 1024px) 470px, (min-width: 768px) 365px, 292px'
-
 // Photo height per breakpoint. Width follows from the image's aspect ratio.
 const photoHeight = 'h-[min(135vw,560px)] md:h-[clamp(520px,64vh,700px)] lg:h-[clamp(560px,86vh,900px)]'
 
@@ -117,6 +115,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="px-3 pt-3 sm:px-6 sm:pt-6">
       <div
         ref={stackRef}
+        data-hero-stack
         className="relative overflow-hidden rounded-b-[28px] pb-[var(--band)] [clip-path:inset(0_-160px_-200px_-160px)] [--band:96px] sm:rounded-b-[40px] md:[--band:120px] lg:[--band:168px]"
       >
         {/* Navy base: its top is hidden behind the card, so it shows in the card's rounded corners */}
@@ -277,8 +276,10 @@ export default function Hero() {
 
       {/* Quote: below the navy band on mobile */}
       {profile.quote && (
-        <Reveal className="px-5 pt-10 pb-4 md:hidden" delay={120}>
-          <Quote />
+        <Reveal className="relative z-[2] px-5 pt-10 pb-4 md:hidden" delay={120}>
+          <div data-flight-text>
+            <Quote />
+          </div>
         </Reveal>
       )}
     </section>

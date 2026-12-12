@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import CharacterFlight from './components/CharacterFlight'
 import About from './components/About'
 import Journey from './components/Journey'
 import Experience from './components/Experience'
@@ -37,6 +38,7 @@ export default function App() {
           <Suspense fallback={null}><Impact /></Suspense>
           <Suspense fallback={null}><Moments /></Suspense>
         </main>
+        <CharacterFlight />
         {/* Closing chapter: now → next → contact, with the site footer at its bottom */}
         <Suspense fallback={null}><WhatsNext /></Suspense>
       </div>

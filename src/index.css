@@ -121,6 +121,21 @@ body {
   translate: calc(var(--px, 0) * 20px) calc(var(--py, 0) * 20px);
 }
 
+/* ── Character flight (CharacterFlight.tsx): the photo travels from the hero to the About arch.
+   Exactly one of the three copies shows at a time; opacity keeps the hero photo announced. */
+.character-flight {
+  visibility: hidden;
+  will-change: transform;
+  mask-composite: intersect;
+}
+[data-flight='air'] .character-flight {
+  visibility: visible;
+}
+:is([data-flight='air'], [data-flight='landed']) .depth-photo,
+:is([data-flight='hero'], [data-flight='air']) .arch-character {
+  opacity: 0;
+}
+
 /* Photo rises without fading (it can be the LCP element, so it is never invisible) */
 @keyframes hero-photo-in {
   from {
@@ -656,14 +671,7 @@ body {
   }
 }
 
-/* ── About: arch photo settles, chip slides in, language bars fill ─────────── */
-.about-arch-photo {
-  transform: scale(1.06);
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.is-visible .about-arch-photo {
-  transform: scale(1);
-}
+/* ── About: chip slides in, language bars fill ─────────── */
 .about-chip {
   opacity: 0;
   transform: translateX(-16px);
@@ -672,6 +680,11 @@ body {
 .reveal.is-visible .about-chip {
   opacity: 1;
   transform: none;
+}
+/* The chip waits until the hero's photo has landed (CharacterFlight.tsx) */
+:is([data-flight='hero'], [data-flight='air']) .reveal .about-chip {
+  opacity: 0;
+  transform: translateX(-16px);
 }
 .lang-seg-fill {
   transform: scaleX(0);
@@ -682,7 +695,6 @@ body {
   transform: scaleX(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-arch-photo,
   .about-chip,
   .lang-seg-fill {
     opacity: 1;
@@ -968,8 +980,8 @@ body {
 
 /* Below-the-fold chapters: the browser skips their layout and paint until they near the viewport
    (faster first render on phones). `auto` remembers each section's real height once rendered.
-   Content stays in the DOM: crawlers, find-in-page and screen readers still see all of it. */
-#about,
+   Content stays in the DOM: crawlers, find-in-page and screen readers still see all of it.
+   Not #about: its containment would stop the flying photo passing between its background and text. */
 #journey,
 #experience,
 #practice,
