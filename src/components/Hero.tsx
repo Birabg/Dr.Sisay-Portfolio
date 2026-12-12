@@ -126,12 +126,6 @@ export default function Hero() {
 
         {/* White card */}
         <div className="relative z-10 rounded-[28px] bg-white pt-[68px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(27,42,107,0.18)] sm:rounded-[40px] sm:pt-[72px] lg:pt-[76px]">
-          {/* Subtle dot texture, faded out towards the header seam */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-b-[inherit] tex-dots-hero [mask-image:linear-gradient(to_bottom,transparent,black_35%)]"
-          />
-
           <div className="relative mx-auto grid max-w-[1432px] px-5 sm:px-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:gap-x-8 lg:grid-cols-[minmax(0,46fr)_minmax(0,31fr)_minmax(0,23fr)] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-8 xl:px-14">
             {/* Text */}
             <div className="relative z-20 self-center pt-6 pb-10 @container sm:pt-8 md:col-start-1 md:row-start-1 md:pt-12 md:pb-8 lg:row-start-2 lg:self-start lg:py-8">
